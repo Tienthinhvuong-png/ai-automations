@@ -20,10 +20,14 @@ const helpers = between(read('server/http.js'), 'class HttpError', 'module.expor
 const sample = between(read('server/seed.js'), 'const P = ', 'function seed(');
 const mock = read('demo/mock-api.js');
 const icon = 'data:image/png;base64,' + fs.readFileSync(path.join(root, 'public/icons/icon-192.png')).toString('base64');
+const asData = (f, type) => `data:${type};base64,` + fs.readFileSync(path.join(root, f)).toString('base64');
+const emblem = asData('public/brand/emblem.webp', 'image/webp');
+const logo = asData('public/brand/logo.webp', 'image/webp');
 const favicon = 'data:image/png;base64,' + fs.readFileSync(path.join(root, 'public/icons/favicon-32.png')).toString('base64');
 
 let app = read('public/app.js');
 app = app.replaceAll('/icons/icon-192.png', icon);
+app = app.replaceAll('src="/brand/logo.webp"', 'src="${HP_LOGO}"'); // logo lớn chỉ nhúng một lần
 app = replaceOnce(app, "if ('serviceWorker' in navigator && window.isSecureContext) {", 'if (false) { // demo: khung artifact không cho service worker');
 
 const storageShim = `
@@ -58,6 +62,7 @@ const barCss = `
 
 const barJs = `
 {
+  for (const img of document.querySelectorAll('img[data-hp-logo]')) img.src = HP_LOGO;
   for (const b of document.querySelectorAll('[data-demo]')) {
     b.addEventListener('click', () => {
       const [email, pw, go] = b.dataset.demo.split('|');
@@ -79,11 +84,12 @@ const barJs = `
 
 let html = read('public/index.html');
 html = html.replace(/\s*<link rel="(manifest|icon|apple-touch-icon)"[^>]*>/g, '');
+html = html.replaceAll('/brand/emblem.webp', emblem).replaceAll('src="/brand/logo.webp"', 'data-hp-logo');
 html = replaceOnce(html, '<title>Hồng Phúc Booking – Khách sạn, Homestay, Tour, Vé máy bay & Sàn vé</title>', `<title>Hồng Phúc Booking – Bản demo</title>\n  <link rel="icon" href="${favicon}" type="image/png">`);
 html = replaceOnce(html, ', viewport-fit=cover', ''); // trong khung artifact không cần tràn viền
 html = replaceOnce(html, '<link rel="stylesheet" href="/styles.css">', `<style>\n${read('public/styles.css')}\n${barCss}\n</style>`);
 html = replaceOnce(html, '<body>\n', `<body>\n${bar}\n`);
-const scripts = [storageShim, '{\n' + helpers + sample + mock + '\n}', app, barJs]
+const scripts = [storageShim + `\nconst HP_LOGO = '${logo}';`, '{\n' + helpers + sample + mock + '\n}', app, barJs]
   .map((s) => `<script>\n${s.replaceAll('</script', '<\\/script')}\n</script>`).join('\n');
 html = replaceOnce(html, '<script src="/app.js"></script>', scripts);
 

@@ -47,6 +47,14 @@ h1 { font-size: 1.6rem; } h2 { font-size: 1.3rem; } h3 { font-size: 1.05rem; }
 @media (max-width: 600px) { .logo { font-size: 1.05rem; gap: 6px; } .top .wrap { gap: 10px; } }
 .logo:hover { text-decoration: none; }
 .logo b { color: #c8960c; }
+.logo-mark { height: 40px; width: auto; display: block; }
+@media (max-width: 600px) { .logo-mark { height: 34px; } }
+.foot-logo { width: 200px; height: auto; display: block; margin-bottom: 8px; }
+.auth-logo { display: block; width: 220px; height: auto; margin: -6px auto 6px; }
+.hero-in { display: flex; align-items: center; gap: 24px; }
+.hero-text { flex: 1; }
+.hero-logo { width: 270px; height: auto; flex: none; margin: -20px 0 0; filter: drop-shadow(0 6px 18px rgba(60, 8, 30, .45)); }
+@media (max-width: 760px) { .hero-in { flex-direction: column-reverse; align-items: flex-start; gap: 4px; } .hero-logo { width: 190px; margin: -22px auto 0; } }
 .nav { display: none; gap: 4px; flex: 1; }
 .nav a { padding: 8px 10px; border-radius: 10px; color: var(--ink); font-weight: 500; white-space: nowrap; }
 @media (max-width: 1279px) { .top .wrap { gap: 12px; } .nav a { padding: 8px 7px; font-size: .95rem; } .uname span { display: none !important; } }

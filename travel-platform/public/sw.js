@@ -2,11 +2,11 @@
 // - Vỏ ứng dụng (HTML/CSS/JS/biểu tượng) được lưu sẵn để mở nhanh và mở được khi mất mạng.
 // - API danh mục công khai: lấy mạng trước, mất mạng thì dùng bản đã lưu.
 // - Không bao giờ lưu dữ liệu cá nhân (request có Authorization) hay request ghi (POST/PATCH).
-const VERSION = 'hongphuc-v3';
+const VERSION = 'hongphuc-v4';
 const SHELL_CACHE = VERSION + '-shell';
 const DATA_CACHE = VERSION + '-data';
 const SHELL = [
-  '/', '/index.html', '/styles.css', '/app.js', '/manifest.webmanifest', '/icon.svg',
+  '/', '/index.html', '/styles.css', '/app.js', '/manifest.webmanifest', '/brand/emblem.webp', '/brand/logo.webp',
   '/icons/icon-192.png', '/icons/icon-512.png', '/icons/maskable-512.png', '/icons/apple-touch-icon.png', '/icons/favicon-32.png',
 ];
 const PUBLIC_API = [/^\/api\/products(\/\d+)?$/, /^\/api\/locations$/, /^\/api\/airports$/, /^\/api\/market\/listings$/, /^\/api\/market\/config$/];

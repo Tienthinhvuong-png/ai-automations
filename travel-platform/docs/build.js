@@ -11,7 +11,9 @@ const DOCS = [
 
 function render(template) {
   const html = fs.readFileSync(path.join(dir, template), 'utf8');
-  return html.replace(/\{\{(svg:)?([\w-]+)\}\}/g, (_, svg, name) => {
+  return html.replace(/\{\{(svg:|brand:)?([\w-]+)\}\}/g, (_, kind, name) => {
+    if (kind === 'brand:') return 'data:image/webp;base64,' + fs.readFileSync(path.join(dir, '..', 'public', 'brand', name + '.webp')).toString('base64');
+    const svg = kind === 'svg:';
     if (svg) return fs.readFileSync(path.join(dir, name + '.svg'), 'utf8').replace(/<\?xml[^>]*>\s*/, '');
     const f = path.join(dir, 'screenshots', name + '.jpg');
     return 'data:image/jpeg;base64,' + fs.readFileSync(f).toString('base64');

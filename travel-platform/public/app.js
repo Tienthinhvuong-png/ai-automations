@@ -173,9 +173,10 @@ function listingCard(l) {
 // ================= Trang chủ =================
 async function pageHome() {
   view(`
-  <section class="hero"><div class="wrap">
-    <h1>Đi muôn nơi, đặt một chạm 🌏</h1>
-    <p>Khách sạn · Homestay · Tour · Vé máy bay · Dịch vụ du lịch — và sàn mua bán vé an toàn có ký quỹ.</p>
+  <section class="hero"><div class="wrap hero-in">
+    <div class="hero-text"><h1>Đi muôn nơi, đặt một chạm 🌏</h1>
+    <p>Khách sạn · Homestay · Tour · Vé máy bay · Dịch vụ du lịch — và sàn mua bán vé an toàn có ký quỹ.</p></div>
+    <img class="hero-logo" src="/brand/logo.webp" alt="Hồng Phúc Booking" width="300" height="252">
   </div></section>
   <div class="wrap">
     <div class="search-box">
@@ -524,6 +525,7 @@ function pageLogin(mode = 'login') {
   if (state.user) { location.hash = '#/profile'; return; }
   const reg = mode === 'register';
   view(`<div class="wrap page"><form class="card" id="auth" style="max-width:420px;margin:0 auto">
+    <img class="auth-logo" src="/brand/logo.webp" alt="Hồng Phúc Booking" width="220" height="185">
     <h1>${reg ? 'Tạo tài khoản' : 'Đăng nhập'}</h1>
     ${reg ? '<div class="field"><label>Họ tên</label><input name="name" required minlength="2"></div><div class="field"><label>Điện thoại</label><input name="phone"></div>' : ''}
     <div class="field"><label>Email</label><input type="email" name="email" required value="${reg ? '' : 'khach@hongphuc.vn'}"></div>
