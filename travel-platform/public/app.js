@@ -166,7 +166,7 @@ async function pageHome() {
     <div class="section">
       <div class="cats">
         ${Object.keys(TYPE).map((k) => `<a class="cat" href="#/search?type=${k}"><span>${TYPE_ICON[k]}</span>${TYPE[k]}</a>`).join('')}
-        <a class="cat" href="#/market" style="color:var(--acc)"><span>🔁</span>Sàn vé pass</a>
+        <a class="cat" href="#/market" style="color:var(--pri-d)"><span>🔁</span>Sàn vé pass</a>
       </div>
     </div>
 
@@ -704,7 +704,7 @@ async function pageMarketMe(q) {
   } else if (tab === 'listings') {
     const list = await api('/market/my/listings');
     pane.innerHTML = list.length ? `<div class="card table-wrap"><table><thead><tr><th>Tin đăng</th><th>Giá</th><th>Còn</th><th>Trạng thái</th><th></th></tr></thead><tbody>
-      ${list.map((l) => `<tr><td><a href="#/market/l/${l.id}">${esc(l.title)}</a><div class="small mute">${l.views} lượt xem${l.pending_offers ? ` · <strong style="color:var(--acc)">${l.pending_offers} trả giá mới</strong>` : ''}</div></td>
+      ${list.map((l) => `<tr><td><a href="#/market/l/${l.id}">${esc(l.title)}</a><div class="small mute">${l.views} lượt xem${l.pending_offers ? ` · <strong style="color:var(--pri-d)">${l.pending_offers} trả giá mới</strong>` : ''}</div></td>
         <td>${money(l.price)}</td><td>${l.quantity}</td><td>${pill(LSTATUS, l.status)}</td>
         <td class="row">${['active', 'closed', 'sold_out', 'pending_review'].includes(l.status) ? `<button class="btn sm" data-edit="${l.id}">Sửa</button>` : ''}
           ${l.status === 'active' ? `<button class="btn sm danger" data-close="${l.id}">Đóng</button>` : ''}${l.status === 'closed' ? `<button class="btn sm" data-open="${l.id}">Mở lại</button>` : ''}</td></tr>`).join('')}
