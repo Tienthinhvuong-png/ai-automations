@@ -101,6 +101,20 @@ async function act(btn, fn) {
   try { await fn(); } catch (e) { toast(e.message, true); } finally { if (btn && btn.isConnected) btn.disabled = false; }
 }
 
+/** Hộp thoại xác nhận / nhập liệu trong trang (thay confirm/prompt, vốn bị chặn trong khung nhúng). */
+function ask(message, { input = false, okText = 'Đồng ý', danger = false } = {}) {
+  return new Promise((resolve) => {
+    let done = false;
+    const bg = modal(`<p style="margin-top:0">${esc(message)}</p>
+      ${input ? '<div class="field"><textarea id="askIn" placeholder="Nhập ghi chú (không bắt buộc)"></textarea></div>' : ''}
+      <div class="row"><button class="btn ${danger ? 'danger' : 'pri'} grow" id="askOk">${esc(okText)}</button><button class="btn" id="askNo">Huỷ</button></div>`, (m, close) => {
+      $('#askOk', m).onclick = () => { done = true; const v = input ? $('#askIn', m).value : true; close(); resolve(v); };
+      $('#askNo', m).onclick = () => { done = true; close(); resolve(null); };
+    });
+    new MutationObserver((_, obs) => { if (!bg.isConnected) { obs.disconnect(); if (!done) resolve(null); } }).observe(document.body, { childList: true });
+  });
+}
+
 function formData(form) {
   return Object.fromEntries(new FormData(form).entries());
 }
@@ -455,7 +469,7 @@ async function pageBooking(id) {
     } else act(pay, async () => { await api(`/bookings/${b.id}/pay`, { method: 'POST' }); await refreshMe(); toast('Thanh toán thành công'); route(); });
   };
   const c = $('#cancel');
-  if (c) c.onclick = () => { if (confirm('Bạn chắc chắn muốn huỷ đơn? Tiền đã thanh toán sẽ được hoàn vào ví.')) act(c, async () => { await api(`/bookings/${b.id}/cancel`, { method: 'POST' }); await refreshMe(); toast('Đã huỷ đơn'); route(); }); };
+  if (c) c.onclick = async () => { if (await ask('Bạn chắc chắn muốn huỷ đơn? Tiền đã thanh toán sẽ được hoàn vào ví.', { okText: 'Huỷ đơn', danger: true })) act(c, async () => { await api(`/bookings/${b.id}/cancel`, { method: 'POST' }); await refreshMe(); toast('Đã huỷ đơn'); route(); }); };
 }
 
 // ================= Tài khoản: đơn & ví =================
@@ -785,8 +799,8 @@ async function pageOrder(id) {
     <textarea name="delivery_info" required minlength="5" placeholder="VD: PNR: ABC123 – Vietnam Airlines. Đã đổi tên sang Nguyễn Văn Khách."></textarea></div><button class="btn acc block">Xác nhận giao vé</button></form>`, (m, close) => {
     $('#f', m).onsubmit = (e) => { e.preventDefault(); act(e.submitter, async () => { await api(`/market/orders/${o.id}/deliver`, { method: 'POST', body: formData(e.target) }); close(); toast('Đã giao vé'); route(); }); };
   }));
-  on('#cancel', (b) => { if (confirm('Huỷ đơn và hoàn tiền cho người mua?')) act(b, async () => { await api(`/market/orders/${o.id}/cancel`, { method: 'POST' }); toast('Đã huỷ đơn'); route(); }); });
-  on('#confirm', (b) => { if (confirm('Xác nhận bạn đã nhận vé hợp lệ? Tiền sẽ được chuyển cho người bán.')) act(b, async () => { await api(`/market/orders/${o.id}/confirm`, { method: 'POST' }); toast('Giao dịch hoàn tất'); route(); }); });
+  on('#cancel', async (b) => { if (await ask('Huỷ đơn và hoàn tiền cho người mua?', { okText: 'Huỷ đơn', danger: true })) act(b, async () => { await api(`/market/orders/${o.id}/cancel`, { method: 'POST' }); toast('Đã huỷ đơn'); route(); }); });
+  on('#confirm', async (b) => { if (await ask('Xác nhận bạn đã nhận vé hợp lệ? Tiền sẽ được chuyển cho người bán.', { okText: 'Đã nhận vé' })) act(b, async () => { await api(`/market/orders/${o.id}/confirm`, { method: 'POST' }); toast('Giao dịch hoàn tất'); route(); }); });
   on('#dispute', () => modal(`<h2>⚠️ Khiếu nại đơn hàng</h2><form id="f"><div class="field"><label>Mô tả vấn đề</label><textarea name="reason" required minlength="10" placeholder="VD: Mã đặt chỗ không tồn tại / người bán không giao vé…"></textarea></div>
     <button class="btn danger block">Gửi khiếu nại</button></form>`, (m, close) => {
     $('#f', m).onsubmit = (e) => { e.preventDefault(); act(e.submitter, async () => { await api(`/market/orders/${o.id}/dispute`, { method: 'POST', body: formData(e.target) }); close(); toast('Đã gửi khiếu nại, sàn sẽ xử lý trong 24h'); route(); }); };
@@ -899,8 +913,8 @@ async function pageAdmin(q) {
         <td class="small">${esc(o.buyer_name)}<br>${esc(o.seller_name)}</td><td>${money(o.amount)}</td><td>${money(o.fee)}</td><td>${pill(OSTATUS, o.status)}</td>
         <td>${o.status === 'disputed' ? `<div class="row"><button class="btn sm" data-o="${o.id}" data-d="refund">Hoàn tiền người mua</button><button class="btn sm pri" data-o="${o.id}" data-d="release">Giải ngân người bán</button></div>` : ''}</td></tr>`).join('') || '<tr><td colspan="6" class="mute">Chưa có đơn</td></tr>'}
       </tbody></table></div>`;
-    pane.onclick = (e) => { const b = e.target.closest('[data-o]'); if (!b) return;
-      const note = prompt('Ghi chú xử lý (gửi tới hai bên):', '') ?? null; if (note === null) return;
+    pane.onclick = async (e) => { const b = e.target.closest('[data-o]'); if (!b) return;
+      const note = await ask(b.dataset.d === 'refund' ? 'Hoàn tiền cho người mua?' : 'Giải ngân cho người bán?', { input: true, okText: 'Xác nhận xử lý' }); if (note === null) return;
       act(b, async () => { await api(`/admin/orders/${b.dataset.o}/resolve`, { method: 'POST', body: { decision: b.dataset.d, note } }); toast('Đã xử lý khiếu nại'); reload(); }); };
   }
 
