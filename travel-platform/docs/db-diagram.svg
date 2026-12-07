@@ -1,0 +1,227 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1270 698" role="img" aria-label="Sơ đồ quan hệ 13 bảng: nhóm V1 đặt dịch vụ, nhóm dùng chung quanh bảng users, nhóm V2 sàn vé" font-family="Be Vietnam Pro, system-ui, sans-serif" font-size="12">
+<rect x="10" y="36" width="490" height="626" rx="14" fill="#d6336c" fill-opacity="0.06" stroke="#d6336c" stroke-opacity="0.35"/>
+<text x="24" y="60" font-size="14" font-weight="700" fill="#d6336c">V1 · Đặt dịch vụ</text>
+<rect x="510" y="36" width="240" height="626" rx="14" fill="#6b4a5a" fill-opacity="0.06" stroke="#6b4a5a" stroke-opacity="0.35"/>
+<text x="524" y="60" font-size="14" font-weight="700" fill="#6b4a5a">Dùng chung</text>
+<rect x="760" y="36" width="500" height="626" rx="14" fill="#d4a017" fill-opacity="0.06" stroke="#d4a017" stroke-opacity="0.35"/>
+<text x="774" y="60" font-size="14" font-weight="700" fill="#d4a017">V2 · Sàn giao dịch vé</text>
+<path d="M270,160 L240,160" fill="none" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.4"/>
+<path d="M260.0,160.0 L270.0,154.0 M260.0,160.0 L270.0,160.0 M260.0,160.0 L270.0,166.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<line x1="247.0" y1="166.0" x2="247.0" y2="154.0" stroke="currentColor" stroke-width="1.4"/>
+<path d="M380,260 L380,340" fill="none" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.4"/>
+<path d="M380.0,270.0 L374.0,260.0 M380.0,270.0 L380.0,260.0 M380.0,270.0 L386.0,260.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<line x1="386.0" y1="333.0" x2="374.0" y2="333.0" stroke="currentColor" stroke-width="1.4"/>
+<path d="M490,390 L520,390" fill="none" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.4"/>
+<path d="M500.0,390.0 L490.0,396.0 M500.0,390.0 L490.0,390.0 M500.0,390.0 L490.0,384.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<line x1="513.0" y1="384.0" x2="513.0" y2="396.0" stroke="currentColor" stroke-width="1.4"/>
+<path d="M130,340 L130,278" fill="none" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.4"/>
+<path d="M130.0,330.0 L136.0,340.0 M130.0,330.0 L130.0,340.0 M130.0,330.0 L124.0,340.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<line x1="124.0" y1="285.0" x2="136.0" y2="285.0" stroke="currentColor" stroke-width="1.4"/>
+<path d="M630,170 L630,240" fill="none" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.4"/>
+<path d="M630.0,180.0 L624.0,170.0 M630.0,180.0 L630.0,170.0 M630.0,180.0 L636.0,170.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<line x1="636.0" y1="233.0" x2="624.0" y2="233.0" stroke="currentColor" stroke-width="1.4"/>
+<path d="M630,490 L630,420" fill="none" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.4"/>
+<path d="M630.0,480.0 L636.0,490.0 M630.0,480.0 L630.0,490.0 M630.0,480.0 L624.0,490.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<line x1="624.0" y1="427.0" x2="636.0" y2="427.0" stroke="currentColor" stroke-width="1.4"/>
+<path d="M770,260 L740,260" fill="none" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.4"/>
+<path d="M760.0,260.0 L770.0,254.0 M760.0,260.0 L770.0,260.0 M760.0,260.0 L770.0,266.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<line x1="747.0" y1="266.0" x2="747.0" y2="254.0" stroke="currentColor" stroke-width="1.4"/>
+<path d="M880,360 L880,278" fill="none" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.4"/>
+<path d="M880.0,350.0 L886.0,360.0 M880.0,350.0 L880.0,360.0 M880.0,350.0 L874.0,360.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<line x1="874.0" y1="285.0" x2="886.0" y2="285.0" stroke="currentColor" stroke-width="1.4"/>
+<path d="M1020,170 L990,170" fill="none" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.4"/>
+<path d="M1010.0,170.0 L1020.0,164.0 M1010.0,170.0 L1020.0,170.0 M1010.0,170.0 L1020.0,176.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<line x1="997.0" y1="176.0" x2="997.0" y2="164.0" stroke="currentColor" stroke-width="1.4"/>
+<path d="M1020,288 L1005,288 L1005,320 L740,320" fill="none" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.4"/>
+<path d="M1010.0,288.0 L1020.0,282.0 M1010.0,288.0 L1020.0,288.0 M1010.0,288.0 L1020.0,294.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<line x1="747.0" y1="326.0" x2="747.0" y2="314.0" stroke="currentColor" stroke-width="1.4"/>
+<path d="M1130,370 L1130,296" fill="none" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.4"/>
+<path d="M1130.0,360.0 L1136.0,370.0 M1130.0,360.0 L1130.0,370.0 M1130.0,360.0 L1124.0,370.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<line x1="1124.0" y1="303.0" x2="1136.0" y2="303.0" stroke="currentColor" stroke-width="1.4"/>
+<path d="M1240,570 L1252,570 L1252,200 L1240,200" fill="none" stroke="currentColor" stroke-opacity="0.7" stroke-width="1.4"/>
+<path d="M1250.0,570.0 L1240.0,576.0 M1250.0,570.0 L1240.0,570.0 M1250.0,570.0 L1240.0,564.0" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<line x1="1247.0" y1="206.0" x2="1247.0" y2="194.0" stroke="currentColor" stroke-width="1.4"/>
+<rect x="20" y="80" width="220" height="198" rx="8" fill="#fff" fill-opacity="0.92" stroke="currentColor" stroke-opacity="0.35"/>
+<path d="M20,88 a8,8 0 0 1 8,-8 h204 a8,8 0 0 1 8,8 v20 h-220 z" fill="#d6336c"/>
+<text x="30" y="99" font-size="13" font-weight="700" fill="#fff">products</text>
+<text x="30" y="122" font-weight="700" fill="#2a1520">id</text>
+<text x="230" y="122" text-anchor="end" font-size="11" fill="#9a7300">PK</text>
+<text x="30" y="140" font-weight="400" fill="#2a1520">type</text>
+<text x="230" y="140" text-anchor="end" font-size="11" fill="#76606a">hotel|homestay|tour…</text>
+<text x="30" y="158" font-weight="400" fill="#2a1520">title</text>
+<text x="30" y="176" font-weight="400" fill="#2a1520">location</text>
+<text x="30" y="194" font-weight="400" fill="#2a1520">price</text>
+<text x="230" y="194" text-anchor="end" font-size="11" fill="#76606a">VND</text>
+<text x="30" y="212" font-weight="400" fill="#2a1520">unit</text>
+<text x="230" y="212" text-anchor="end" font-size="11" fill="#76606a">đêm|người|vé</text>
+<text x="30" y="230" font-weight="400" fill="#2a1520">stock</text>
+<text x="30" y="248" font-weight="400" fill="#2a1520">attrs</text>
+<text x="230" y="248" text-anchor="end" font-size="11" fill="#76606a">JSON</text>
+<text x="30" y="266" font-weight="400" fill="#2a1520">active</text>
+<rect x="20" y="340" width="220" height="126" rx="8" fill="#fff" fill-opacity="0.92" stroke="currentColor" stroke-opacity="0.35"/>
+<path d="M20,348 a8,8 0 0 1 8,-8 h204 a8,8 0 0 1 8,8 v20 h-220 z" fill="#d6336c"/>
+<text x="30" y="359" font-size="13" font-weight="700" fill="#fff">reviews</text>
+<text x="30" y="382" font-weight="700" fill="#2a1520">id</text>
+<text x="230" y="382" text-anchor="end" font-size="11" fill="#9a7300">PK</text>
+<text x="30" y="400" font-weight="400" fill="#2a1520">product_id</text>
+<text x="230" y="400" text-anchor="end" font-size="11" fill="#d6336c">→ products</text>
+<text x="30" y="418" font-weight="400" fill="#2a1520">user_id</text>
+<text x="230" y="418" text-anchor="end" font-size="11" fill="#d6336c">→ users</text>
+<text x="30" y="436" font-weight="400" fill="#2a1520">rating</text>
+<text x="230" y="436" text-anchor="end" font-size="11" fill="#76606a">1–5</text>
+<text x="30" y="454" font-weight="400" fill="#2a1520">comment</text>
+<rect x="20" y="530" width="220" height="126" rx="8" fill="#fff" fill-opacity="0.92" stroke="currentColor" stroke-opacity="0.35"/>
+<path d="M20,538 a8,8 0 0 1 8,-8 h204 a8,8 0 0 1 8,8 v20 h-220 z" fill="#d6336c"/>
+<text x="30" y="549" font-size="13" font-weight="700" fill="#fff">coupons</text>
+<text x="30" y="572" font-weight="700" fill="#2a1520">code</text>
+<text x="230" y="572" text-anchor="end" font-size="11" fill="#9a7300">PK</text>
+<text x="30" y="590" font-weight="400" fill="#2a1520">percent</text>
+<text x="230" y="590" text-anchor="end" font-size="11" fill="#76606a">%</text>
+<text x="30" y="608" font-weight="400" fill="#2a1520">max_discount</text>
+<text x="30" y="626" font-weight="400" fill="#2a1520">min_total</text>
+<text x="30" y="644" font-weight="400" fill="#2a1520">active</text>
+<rect x="270" y="80" width="220" height="180" rx="8" fill="#fff" fill-opacity="0.92" stroke="currentColor" stroke-opacity="0.35"/>
+<path d="M270,88 a8,8 0 0 1 8,-8 h204 a8,8 0 0 1 8,8 v20 h-220 z" fill="#d6336c"/>
+<text x="280" y="99" font-size="13" font-weight="700" fill="#fff">booking_items</text>
+<text x="280" y="122" font-weight="700" fill="#2a1520">id</text>
+<text x="480" y="122" text-anchor="end" font-size="11" fill="#9a7300">PK</text>
+<text x="280" y="140" font-weight="400" fill="#2a1520">booking_id</text>
+<text x="480" y="140" text-anchor="end" font-size="11" fill="#d6336c">→ bookings</text>
+<text x="280" y="158" font-weight="400" fill="#2a1520">product_id</text>
+<text x="480" y="158" text-anchor="end" font-size="11" fill="#d6336c">→ products</text>
+<text x="280" y="176" font-weight="400" fill="#2a1520">qty</text>
+<text x="280" y="194" font-weight="400" fill="#2a1520">nights</text>
+<text x="280" y="212" font-weight="400" fill="#2a1520">start_date</text>
+<text x="280" y="230" font-weight="400" fill="#2a1520">end_date</text>
+<text x="280" y="248" font-weight="400" fill="#2a1520">subtotal</text>
+<text x="480" y="248" text-anchor="end" font-size="11" fill="#76606a">VND</text>
+<rect x="270" y="340" width="220" height="198" rx="8" fill="#fff" fill-opacity="0.92" stroke="currentColor" stroke-opacity="0.35"/>
+<path d="M270,348 a8,8 0 0 1 8,-8 h204 a8,8 0 0 1 8,8 v20 h-220 z" fill="#d6336c"/>
+<text x="280" y="359" font-size="13" font-weight="700" fill="#fff">bookings</text>
+<text x="280" y="382" font-weight="700" fill="#2a1520">id</text>
+<text x="480" y="382" text-anchor="end" font-size="11" fill="#9a7300">PK</text>
+<text x="280" y="400" font-weight="400" fill="#2a1520">code</text>
+<text x="480" y="400" text-anchor="end" font-size="11" fill="#9a7300">UQ</text>
+<text x="280" y="418" font-weight="400" fill="#2a1520">user_id</text>
+<text x="480" y="418" text-anchor="end" font-size="11" fill="#d6336c">→ users</text>
+<text x="280" y="436" font-weight="400" fill="#2a1520">status</text>
+<text x="480" y="436" text-anchor="end" font-size="11" fill="#76606a">pending…</text>
+<text x="280" y="454" font-weight="400" fill="#2a1520">total</text>
+<text x="480" y="454" text-anchor="end" font-size="11" fill="#76606a">VND</text>
+<text x="280" y="472" font-weight="400" fill="#2a1520">discount</text>
+<text x="280" y="490" font-weight="400" fill="#2a1520">coupon</text>
+<text x="480" y="490" text-anchor="end" font-size="11" fill="#d6336c">→ coupons</text>
+<text x="280" y="508" font-weight="400" fill="#2a1520">payment_method</text>
+<text x="280" y="526" font-weight="400" fill="#2a1520">paid_at</text>
+<rect x="520" y="80" width="220" height="90" rx="8" fill="#fff" fill-opacity="0.92" stroke="currentColor" stroke-opacity="0.35"/>
+<path d="M520,88 a8,8 0 0 1 8,-8 h204 a8,8 0 0 1 8,8 v20 h-220 z" fill="#6b4a5a"/>
+<text x="530" y="99" font-size="13" font-weight="700" fill="#fff">sessions</text>
+<text x="530" y="122" font-weight="700" fill="#2a1520">token</text>
+<text x="730" y="122" text-anchor="end" font-size="11" fill="#9a7300">PK</text>
+<text x="530" y="140" font-weight="400" fill="#2a1520">user_id</text>
+<text x="730" y="140" text-anchor="end" font-size="11" fill="#d6336c">→ users</text>
+<text x="530" y="158" font-weight="400" fill="#2a1520">expires_at</text>
+<rect x="520" y="240" width="220" height="180" rx="8" fill="#fff" fill-opacity="0.92" stroke="currentColor" stroke-opacity="0.35"/>
+<path d="M520,248 a8,8 0 0 1 8,-8 h204 a8,8 0 0 1 8,8 v20 h-220 z" fill="#6b4a5a"/>
+<text x="530" y="259" font-size="13" font-weight="700" fill="#fff">users</text>
+<text x="530" y="282" font-weight="700" fill="#2a1520">id</text>
+<text x="730" y="282" text-anchor="end" font-size="11" fill="#9a7300">PK</text>
+<text x="530" y="300" font-weight="400" fill="#2a1520">name</text>
+<text x="530" y="318" font-weight="400" fill="#2a1520">email</text>
+<text x="730" y="318" text-anchor="end" font-size="11" fill="#9a7300">UQ</text>
+<text x="530" y="336" font-weight="400" fill="#2a1520">phone</text>
+<text x="530" y="354" font-weight="400" fill="#2a1520">password_hash</text>
+<text x="730" y="354" text-anchor="end" font-size="11" fill="#76606a">scrypt</text>
+<text x="530" y="372" font-weight="400" fill="#2a1520">role</text>
+<text x="730" y="372" text-anchor="end" font-size="11" fill="#76606a">customer|admin</text>
+<text x="530" y="390" font-weight="400" fill="#2a1520">wallet</text>
+<text x="730" y="390" text-anchor="end" font-size="11" fill="#76606a">số dư VND</text>
+<text x="530" y="408" font-weight="400" fill="#2a1520">created_at</text>
+<rect x="520" y="490" width="220" height="144" rx="8" fill="#fff" fill-opacity="0.92" stroke="currentColor" stroke-opacity="0.35"/>
+<path d="M520,498 a8,8 0 0 1 8,-8 h204 a8,8 0 0 1 8,8 v20 h-220 z" fill="#6b4a5a"/>
+<text x="530" y="509" font-size="13" font-weight="700" fill="#fff">wallet_tx</text>
+<text x="530" y="532" font-weight="700" fill="#2a1520">id</text>
+<text x="730" y="532" text-anchor="end" font-size="11" fill="#9a7300">PK</text>
+<text x="530" y="550" font-weight="400" fill="#2a1520">user_id</text>
+<text x="730" y="550" text-anchor="end" font-size="11" fill="#d6336c">→ users</text>
+<text x="530" y="568" font-weight="400" fill="#2a1520">amount</text>
+<text x="730" y="568" text-anchor="end" font-size="11" fill="#76606a">+/− VND</text>
+<text x="530" y="586" font-weight="400" fill="#2a1520">balance_after</text>
+<text x="530" y="604" font-weight="400" fill="#2a1520">kind</text>
+<text x="730" y="604" text-anchor="end" font-size="11" fill="#76606a">topup|refund…</text>
+<text x="530" y="622" font-weight="400" fill="#2a1520">ref</text>
+<text x="730" y="622" text-anchor="end" font-size="11" fill="#76606a">mã đơn</text>
+<rect x="770" y="80" width="220" height="198" rx="8" fill="#fff" fill-opacity="0.92" stroke="currentColor" stroke-opacity="0.35"/>
+<path d="M770,88 a8,8 0 0 1 8,-8 h204 a8,8 0 0 1 8,8 v20 h-220 z" fill="#d4a017"/>
+<text x="780" y="99" font-size="13" font-weight="700" fill="#3d2b00">listings</text>
+<text x="780" y="122" font-weight="700" fill="#2a1520">id</text>
+<text x="980" y="122" text-anchor="end" font-size="11" fill="#9a7300">PK</text>
+<text x="780" y="140" font-weight="400" fill="#2a1520">seller_id</text>
+<text x="980" y="140" text-anchor="end" font-size="11" fill="#d6336c">→ users</text>
+<text x="780" y="158" font-weight="400" fill="#2a1520">category</text>
+<text x="780" y="176" font-weight="400" fill="#2a1520">title</text>
+<text x="780" y="194" font-weight="400" fill="#2a1520">use_date</text>
+<text x="780" y="212" font-weight="400" fill="#2a1520">original_price</text>
+<text x="780" y="230" font-weight="400" fill="#2a1520">price</text>
+<text x="980" y="230" text-anchor="end" font-size="11" fill="#76606a">VND</text>
+<text x="780" y="248" font-weight="400" fill="#2a1520">quantity</text>
+<text x="780" y="266" font-weight="400" fill="#2a1520">status</text>
+<text x="980" y="266" text-anchor="end" font-size="11" fill="#76606a">active…</text>
+<rect x="770" y="360" width="220" height="144" rx="8" fill="#fff" fill-opacity="0.92" stroke="currentColor" stroke-opacity="0.35"/>
+<path d="M770,368 a8,8 0 0 1 8,-8 h204 a8,8 0 0 1 8,8 v20 h-220 z" fill="#d4a017"/>
+<text x="780" y="379" font-size="13" font-weight="700" fill="#3d2b00">offers</text>
+<text x="780" y="402" font-weight="700" fill="#2a1520">id</text>
+<text x="980" y="402" text-anchor="end" font-size="11" fill="#9a7300">PK</text>
+<text x="780" y="420" font-weight="400" fill="#2a1520">listing_id</text>
+<text x="980" y="420" text-anchor="end" font-size="11" fill="#d6336c">→ listings</text>
+<text x="780" y="438" font-weight="400" fill="#2a1520">buyer_id</text>
+<text x="980" y="438" text-anchor="end" font-size="11" fill="#d6336c">→ users</text>
+<text x="780" y="456" font-weight="400" fill="#2a1520">price</text>
+<text x="780" y="474" font-weight="400" fill="#2a1520">qty</text>
+<text x="780" y="492" font-weight="400" fill="#2a1520">status</text>
+<text x="980" y="492" text-anchor="end" font-size="11" fill="#76606a">pending…</text>
+<rect x="1020" y="80" width="220" height="216" rx="8" fill="#fff" fill-opacity="0.92" stroke="currentColor" stroke-opacity="0.35"/>
+<path d="M1020,88 a8,8 0 0 1 8,-8 h204 a8,8 0 0 1 8,8 v20 h-220 z" fill="#d4a017"/>
+<text x="1030" y="99" font-size="13" font-weight="700" fill="#3d2b00">orders</text>
+<text x="1030" y="122" font-weight="700" fill="#2a1520">id</text>
+<text x="1230" y="122" text-anchor="end" font-size="11" fill="#9a7300">PK</text>
+<text x="1030" y="140" font-weight="400" fill="#2a1520">code</text>
+<text x="1230" y="140" text-anchor="end" font-size="11" fill="#9a7300">UQ</text>
+<text x="1030" y="158" font-weight="400" fill="#2a1520">listing_id</text>
+<text x="1230" y="158" text-anchor="end" font-size="11" fill="#d6336c">→ listings</text>
+<text x="1030" y="176" font-weight="400" fill="#2a1520">buyer_id</text>
+<text x="1230" y="176" text-anchor="end" font-size="11" fill="#d6336c">→ users</text>
+<text x="1030" y="194" font-weight="400" fill="#2a1520">seller_id</text>
+<text x="1230" y="194" text-anchor="end" font-size="11" fill="#d6336c">→ users</text>
+<text x="1030" y="212" font-weight="400" fill="#2a1520">offer_id</text>
+<text x="1230" y="212" text-anchor="end" font-size="11" fill="#d6336c">→ offers</text>
+<text x="1030" y="230" font-weight="400" fill="#2a1520">amount</text>
+<text x="1230" y="230" text-anchor="end" font-size="11" fill="#76606a">VND</text>
+<text x="1030" y="248" font-weight="400" fill="#2a1520">fee</text>
+<text x="1230" y="248" text-anchor="end" font-size="11" fill="#76606a">phí sàn</text>
+<text x="1030" y="266" font-weight="400" fill="#2a1520">status</text>
+<text x="1230" y="266" text-anchor="end" font-size="11" fill="#76606a">paid_escrow…</text>
+<text x="1030" y="284" font-weight="400" fill="#2a1520">delivery_info</text>
+<text x="1230" y="284" text-anchor="end" font-size="11" fill="#76606a">mã vé</text>
+<rect x="1020" y="370" width="220" height="108" rx="8" fill="#fff" fill-opacity="0.92" stroke="currentColor" stroke-opacity="0.35"/>
+<path d="M1020,378 a8,8 0 0 1 8,-8 h204 a8,8 0 0 1 8,8 v20 h-220 z" fill="#d4a017"/>
+<text x="1030" y="389" font-size="13" font-weight="700" fill="#3d2b00">order_reviews</text>
+<text x="1030" y="412" font-weight="700" fill="#2a1520">order_id</text>
+<text x="1230" y="412" text-anchor="end" font-size="11" fill="#d6336c">PK → orders</text>
+<text x="1030" y="430" font-weight="400" fill="#2a1520">seller_id</text>
+<text x="1230" y="430" text-anchor="end" font-size="11" fill="#d6336c">→ users</text>
+<text x="1030" y="448" font-weight="400" fill="#2a1520">rating</text>
+<text x="1230" y="448" text-anchor="end" font-size="11" fill="#76606a">1–5</text>
+<text x="1030" y="466" font-weight="400" fill="#2a1520">comment</text>
+<rect x="1020" y="520" width="220" height="108" rx="8" fill="#fff" fill-opacity="0.92" stroke="currentColor" stroke-opacity="0.35"/>
+<path d="M1020,528 a8,8 0 0 1 8,-8 h204 a8,8 0 0 1 8,8 v20 h-220 z" fill="#d4a017"/>
+<text x="1030" y="539" font-size="13" font-weight="700" fill="#3d2b00">messages</text>
+<text x="1030" y="562" font-weight="700" fill="#2a1520">id</text>
+<text x="1230" y="562" text-anchor="end" font-size="11" fill="#9a7300">PK</text>
+<text x="1030" y="580" font-weight="400" fill="#2a1520">order_id</text>
+<text x="1230" y="580" text-anchor="end" font-size="11" fill="#d6336c">→ orders</text>
+<text x="1030" y="598" font-weight="400" fill="#2a1520">sender_id</text>
+<text x="1230" y="598" text-anchor="end" font-size="11" fill="#d6336c">→ users</text>
+<text x="1030" y="616" font-weight="400" fill="#2a1520">body</text>
+<text x="20" y="688" font-size="11" fill="currentColor" fill-opacity="0.8">Ký hiệu: chân chim = phía “nhiều”, gạch đơn = phía “một” · PK khoá chính · UQ duy nhất · “→ bảng” khoá ngoại (cả những khoá không vẽ đường nối, để sơ đồ gọn)</text>
+</svg>

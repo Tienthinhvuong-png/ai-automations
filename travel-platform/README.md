@@ -5,11 +5,14 @@ Website kiêm ứng dụng di động (PWA) cho việc kinh doanh **khách sạn
 - Backend chỉ dùng Node.js (`node:http`, `node:sqlite`, `node:crypto`) và **không cần cài thêm thư viện nào**.
 - Frontend là một trang SPA viết bằng JavaScript thuần, responsive. Trên điện thoại có thể “Thêm vào màn hình chính” để dùng như app, có thanh tab dưới và cache offline.
 
-## Tài liệu giới thiệu
+## Tài liệu
 
-- [`docs/hong-phuc-booking.pdf`](docs/hong-phuc-booking.pdf): bản PDF (A4 ngang, 10 trang)
-- [`docs/hong-phuc-booking.html`](docs/hong-phuc-booking.html): bản HTML một file, nhúng sẵn ảnh, mở trực tiếp bằng trình duyệt
-- Dựng lại sau khi chụp ảnh mới vào `docs/screenshots/`: `node docs/build.js`
+- **Tài liệu kỹ thuật** (kiến trúc, sơ đồ CSDL, trạng thái đơn, 55 API, PWA, triển khai, hướng dẫn sử dụng): [`docs/hong-phuc-booking-tai-lieu-ky-thuat.pdf`](docs/hong-phuc-booking-tai-lieu-ky-thuat.pdf) · [HTML](docs/hong-phuc-booking-tai-lieu-ky-thuat.html)
+- **Sơ đồ cơ sở dữ liệu**: [`docs/db-diagram.svg`](docs/db-diagram.svg) (sinh lại bằng `python3 docs/erd.py`)
+- **Tài liệu giới thiệu**: [`docs/hong-phuc-booking.pdf`](docs/hong-phuc-booking.pdf) (A4 ngang) · [HTML](docs/hong-phuc-booking.html)
+- Dựng lại cả hai tài liệu: `node docs/build.js`
+
+![Sơ đồ cơ sở dữ liệu](docs/db-diagram.svg)
 
 ## Chạy thử
 
@@ -81,6 +84,25 @@ travel-platform/
 ├── public/              # SPA + PWA (index.html, app.js, styles.css, sw.js, manifest)
 └── test/api.test.js     # Kiểm thử end-to-end qua HTTP
 ```
+
+## Cài lên điện thoại (PWA)
+
+Ứng dụng đạt đủ tiêu chí cài đặt của Chrome (manifest, biểu tượng 192/512 và maskable, service worker) và mở lại được trang chủ, sàn vé khi mất mạng. Điều kiện bắt buộc: website phải chạy qua **HTTPS** trên tên miền thật.
+
+- Android (Chrome): mở website → bấm thanh “Cài ứng dụng” hoặc menu ⋮ → *Cài đặt ứng dụng*.
+- iPhone (Safari): nút Chia sẻ → *Thêm vào MH chính*.
+- Trang `/#/install` trong app hướng dẫn từng bước. Khi phát hành bản mới, tăng `VERSION` trong `public/sw.js`.
+
+## Triển khai
+
+```bash
+# VPS có Docker, bản ghi DNS A của tên miền trỏ về VPS
+DOMAIN=booking.tenmien.vn DEMO_PAYMENTS=false docker compose up -d --build
+curl https://booking.tenmien.vn/api/health
+docker compose exec app node server/backup.js   # sao lưu khi đang chạy
+```
+
+Caddy tự xin chứng chỉ HTTPS. Dữ liệu nằm trong volume `app-data`. Có sẵn `render.yaml` để triển khai lên Render (Blueprint, cần gói có disk). Chạy không Docker: `npm start` phía sau Nginx/Caddy, sao lưu bằng `npm run backup`.
 
 ## Cấu hình (biến môi trường)
 
