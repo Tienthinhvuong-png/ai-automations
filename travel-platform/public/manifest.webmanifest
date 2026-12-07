@@ -1,0 +1,13 @@
+{
+  "name": "VietTrip – Du lịch & Sàn vé",
+  "short_name": "VietTrip",
+  "description": "Đặt khách sạn, homestay, tour, vé máy bay và mua bán vé an toàn",
+  "start_url": "/#/",
+  "display": "standalone",
+  "background_color": "#f5f8fa",
+  "theme_color": "#0b7285",
+  "lang": "vi",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

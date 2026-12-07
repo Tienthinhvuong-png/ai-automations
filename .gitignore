@@ -1,0 +1,5 @@
+node_modules/
+travel-platform/data/
+*.db
+*.db-wal
+*.db-shm

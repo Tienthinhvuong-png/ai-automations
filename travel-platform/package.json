@@ -1,0 +1,17 @@
+{
+  "name": "viettrip-platform",
+  "version": "2.0.0",
+  "description": "Nền tảng kinh doanh lưu trú, lữ hành, vé máy bay (V1) và sàn giao dịch mua bán vé (V2)",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server/index.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch server/index.js",
+    "seed": "node --disable-warning=ExperimentalWarning server/seed.js --reset",
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}
