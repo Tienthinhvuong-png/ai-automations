@@ -2,7 +2,7 @@
 // - Vỏ ứng dụng (HTML/CSS/JS/biểu tượng) được lưu sẵn để mở nhanh và mở được khi mất mạng.
 // - API danh mục công khai: lấy mạng trước, mất mạng thì dùng bản đã lưu.
 // - Không bao giờ lưu dữ liệu cá nhân (request có Authorization) hay request ghi (POST/PATCH).
-const VERSION = 'hongphuc-v4';
+const VERSION = 'hongphuc-v5';
 const SHELL_CACHE = VERSION + '-shell';
 const DATA_CACHE = VERSION + '-data';
 const SHELL = [
