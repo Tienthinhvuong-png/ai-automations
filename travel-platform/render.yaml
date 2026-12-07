@@ -1,0 +1,18 @@
+# Triển khai một chạm trên Render.com (New → Blueprint → chọn repo này).
+# Lưu ý: ổ đĩa lưu dữ liệu (disk) cần gói trả phí; gói miễn phí sẽ mất dữ liệu mỗi lần khởi động lại.
+services:
+  - type: web
+    name: hong-phuc-booking
+    runtime: docker
+    rootDir: travel-platform
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: DB_PATH
+        value: /data/hongphuc.db
+      - key: DEMO_PAYMENTS
+        value: "true"
+    disk:
+      name: data
+      mountPath: /data
+      sizeGB: 1

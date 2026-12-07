@@ -7,9 +7,13 @@
   <meta name="description" content="Đặt khách sạn, homestay, tour du lịch, vé máy bay và dịch vụ du lịch. Sàn giao dịch mua bán, chuyển nhượng vé an toàn với ký quỹ.">
   <meta name="theme-color" content="#d6336c">
   <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/icon.svg">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Hồng Phúc">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -38,7 +42,7 @@
       <div><div class="logo" style="color:#fff">🧭 <span>Hồng Phúc <b>Booking</b></span></div><p>Nền tảng đặt dịch vụ du lịch & sàn giao dịch vé an toàn.</p></div>
       <div><strong>Dịch vụ</strong><br><a href="#/search?type=hotel">Khách sạn</a><br><a href="#/search?type=homestay">Homestay</a><br><a href="#/search?type=tour">Tour du lịch</a><br><a href="#/search?type=flight">Vé máy bay</a></div>
       <div><strong>Sàn vé (V2)</strong><br><a href="#/market">Mua vé pass lại</a><br><a href="#/market/sell">Đăng bán vé</a><br><a href="#/market/me">Quản lý giao dịch</a></div>
-      <div><strong>Hỗ trợ</strong><br>Hotline: 1900 0000<br>Email: hotro@hongphuc.vn</div>
+      <div><strong>Hỗ trợ</strong><br>Hotline: 1900 0000<br>Email: hotro@hongphuc.vn<br><a href="#/install">📲 Cài ứng dụng lên điện thoại</a></div>
     </div>
   </footer>
 
@@ -50,6 +54,7 @@
     <a href="#/profile" data-k="profile"><span>👤</span>Tài khoản</a>
   </nav>
 
+  <div id="installBar" class="install-bar hide"></div>
   <div id="toast"></div>
   <script src="/app.js"></script>
 </body>

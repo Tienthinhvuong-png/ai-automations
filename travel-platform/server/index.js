@@ -11,7 +11,7 @@ const PUBLIC_DIR = path.join(__dirname, '..', 'public');
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml',
-  '.png': 'image/png', '.ico': 'image/x-icon',
+  '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.ico': 'image/x-icon',
 };
 
 function createApp(opts = {}) {
@@ -76,6 +76,9 @@ function createApp(opts = {}) {
       if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405); return res.end(); }
       return serveStatic(req, res, url.pathname);
     }
+    if (url.pathname === '/api/health') {
+      return send(res, 200, { ok: true, version: require('../package.json').version, time: new Date().toISOString() });
+    }
     try {
       const m = router.match(req.method, url.pathname);
       if (!m) throw new HttpError(404, 'API không tồn tại');
@@ -115,6 +118,13 @@ module.exports = { createApp };
 
 if (require.main === module) {
   const { server } = createApp();
+  const shutdown = (sig) => {
+    console.log(`Nhận ${sig}, đang dừng máy chủ…`);
+    server.close(() => process.exit(0));
+    setTimeout(() => process.exit(0), 5000).unref();
+  };
+  process.on('SIGTERM', () => shutdown('SIGTERM'));
+  process.on('SIGINT', () => shutdown('SIGINT'));
   server.listen(config.port, () => {
     console.log(`Hồng Phúc Booking đang chạy tại http://localhost:${config.port}`);
     console.log('Tài khoản demo: admin@hongphuc.vn/admin123 · khach@hongphuc.vn/khach123 · ban@hongphuc.vn/ban123');

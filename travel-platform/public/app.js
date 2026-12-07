@@ -45,12 +45,20 @@ function renderCartCount() {
   el.classList.toggle('hide', state.cart.length === 0);
 }
 
+// Danh mục công khai: gửi không kèm token để service worker được phép lưu lại xem khi mất mạng
+const PUBLIC_GET = /^\/(products(\/\d+)?|locations|airports|market\/listings|market\/config)(\?|$)/;
 async function api(path, { method = 'GET', body } = {}) {
-  const res = await fetch('/api' + path, {
-    method,
-    headers: { 'Content-Type': 'application/json', ...(state.token ? { Authorization: 'Bearer ' + state.token } : {}) },
-    body: body ? JSON.stringify(body) : undefined,
-  });
+  const auth = state.token && !(method === 'GET' && PUBLIC_GET.test(path));
+  let res;
+  try {
+    res = await fetch('/api' + path, {
+      method,
+      headers: { 'Content-Type': 'application/json', ...(auth ? { Authorization: 'Bearer ' + state.token } : {}) },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+  } catch {
+    throw new Error(navigator.onLine === false ? 'Bạn đang ngoại tuyến. Vui lòng kết nối mạng và thử lại.' : 'Không kết nối được máy chủ. Vui lòng thử lại.');
+  }
   const data = await res.json().catch(() => ({}));
   if (res.status === 401 && state.token) { setSession(null, null); }
   if (!res.ok) throw new Error(data.error || 'Có lỗi xảy ra');
@@ -561,7 +569,7 @@ function pageProfile() {
     act(e.submitter, async () => { state.user = await api('/me', { method: 'PATCH', body: f }); renderUserBox(); toast('Đã lưu'); });
   });
   $('#logout').onclick = async () => { await api('/auth/logout', { method: 'POST' }).catch(() => {}); setSession(null, null); location.hash = '#/'; };
-  if (deferredInstall) { const b = $('#install'); b.classList.remove('hide'); b.onclick = () => deferredInstall.prompt(); }
+  if (!isStandalone()) { const b = $('#install'); b.classList.remove('hide'); b.onclick = () => { location.hash = '#/install'; }; }
 }
 
 // ================= V2: SÀN GIAO DỊCH VÉ =================
@@ -945,6 +953,7 @@ const ROUTES = [
   [/^\/market\/order\/(\d+)$/, pageOrder],
   [/^\/market\/seller\/(\d+)$/, pageSeller],
   [/^\/admin$/, pageAdmin],
+  [/^\/install$/, pageInstall],
 ];
 
 async function route() {
@@ -969,10 +978,89 @@ async function route() {
   view(`<div class="wrap page">${empty('🧭', 'Không tìm thấy trang', '<a class="btn" href="#/">Về trang chủ</a>')}</div>`);
 }
 
-// PWA
+// ================= PWA: cài đặt, cập nhật, ngoại tuyến =================
 let deferredInstall = null;
-window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstall = e; });
-if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('/sw.js').catch(() => {});
+const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const storeGet = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+const storeSet = (k, v) => { try { localStorage.setItem(k, v); } catch { /* bỏ qua */ } };
+
+async function promptInstall() {
+  if (!deferredInstall) return false;
+  deferredInstall.prompt();
+  const { outcome } = await deferredInstall.userChoice;
+  deferredInstall = null;
+  renderInstallBar();
+  if (outcome === 'accepted') toast('Đang cài Hồng Phúc Booking…');
+  return true;
+}
+
+function renderInstallBar() {
+  const bar = $('#installBar');
+  const hidden = isStandalone() || storeGet('hp_install_dismissed') || location.hash.startsWith('#/install') || !(deferredInstall || isIOS());
+  bar.classList.toggle('hide', !!hidden);
+  if (hidden) return;
+  bar.innerHTML = `<img src="/icons/icon-192.png" alt="" width="40" height="40">
+    <div class="grow"><strong>Cài Hồng Phúc lên điện thoại</strong><div class="small mute">Mở nhanh từ màn hình chính, dùng như ứng dụng</div></div>
+    <button class="btn sm acc" id="ibInstall">Cài đặt</button><button class="btn sm ghost" id="ibClose" aria-label="Đóng">✕</button>`;
+  $('#ibInstall').onclick = async () => { if (!(await promptInstall())) location.hash = '#/install'; };
+  $('#ibClose').onclick = () => { storeSet('hp_install_dismissed', '1'); renderInstallBar(); };
+}
+
+function pageInstall() {
+  const ios = isIOS();
+  const standalone = isStandalone();
+  const secure = window.isSecureContext;
+  view(`<div class="wrap page"><div class="card stack" style="max-width:760px;margin:0 auto">
+    <div class="row"><img src="/icons/icon-192.png" alt="" width="64" height="64" style="border-radius:16px">
+      <div class="grow"><h1 style="margin:0">Cài ứng dụng Hồng Phúc Booking</h1><div class="mute">Miễn phí · không cần kho ứng dụng · dung lượng dưới 1 MB</div></div></div>
+    ${standalone ? '<div class="notice info">✅ Bạn đang dùng Hồng Phúc Booking dưới dạng ứng dụng đã cài.</div>' : ''}
+    ${!secure ? '<div class="notice">⚠️ Trang chưa chạy qua HTTPS nên trình duyệt sẽ không cho cài. Hãy mở bằng địa chỉ https:// của website.</div>' : ''}
+    ${deferredInstall ? '<button class="btn acc block" id="doInstall">📲 Cài đặt ngay</button>' : ''}
+    <div class="grid2">
+      <div class="card" style="box-shadow:none;border:1px solid var(--line)${ios ? ';outline:2px solid var(--pri)' : ''}"><h3>🍎 iPhone / iPad (Safari)</h3>
+        <ol class="small" style="padding-left:18px;margin:0">
+          <li>Mở website bằng <strong>Safari</strong>.</li>
+          <li>Bấm nút <strong>Chia sẻ</strong> (hình vuông có mũi tên lên) ở thanh dưới.</li>
+          <li>Kéo xuống, chọn <strong>“Thêm vào MH chính”</strong>.</li>
+          <li>Bấm <strong>Thêm</strong>. Biểu tượng Hồng Phúc xuất hiện trên màn hình chính.</li></ol></div>
+      <div class="card" style="box-shadow:none;border:1px solid var(--line)${!ios ? ';outline:2px solid var(--pri)' : ''}"><h3>🤖 Android (Chrome, Samsung Internet)</h3>
+        <ol class="small" style="padding-left:18px;margin:0">
+          <li>Mở website bằng <strong>Chrome</strong>.</li>
+          <li>Bấm <strong>“Cài đặt”</strong> trên thanh gợi ý, hoặc mở menu <strong>⋮</strong>.</li>
+          <li>Chọn <strong>“Cài đặt ứng dụng”</strong> / <strong>“Thêm vào màn hình chính”</strong>.</li>
+          <li>Xác nhận <strong>Cài đặt</strong>.</li></ol></div>
+    </div>
+    <div class="small mute">Máy tính (Chrome, Edge): bấm biểu tượng cài đặt ở cuối thanh địa chỉ. Sau khi cài, ứng dụng tự cập nhật khi có phiên bản mới; danh mục đã xem vẫn mở được khi mất mạng.</div>
+  </div></div>`);
+  const b = $('#doInstall');
+  if (b) b.onclick = () => promptInstall().then(() => route());
+}
+
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstall = e; renderInstallBar(); });
+window.addEventListener('appinstalled', () => { deferredInstall = null; renderInstallBar(); toast('Đã cài Hồng Phúc Booking lên thiết bị'); });
+window.addEventListener('offline', () => toast('Mất kết nối mạng. Bạn vẫn xem được các trang đã mở trước đó.', true));
+window.addEventListener('online', () => toast('Đã kết nối mạng trở lại'));
+
+if ('serviceWorker' in navigator && window.isSecureContext) {
+  navigator.serviceWorker.register('/sw.js').then((reg) => {
+    const offerUpdate = (worker) => {
+      const t = document.createElement('div');
+      t.className = 'toast';
+      t.innerHTML = 'Đã có phiên bản mới. <button class="btn sm acc" style="margin-left:8px">Cập nhật</button>';
+      t.querySelector('button').onclick = () => worker.postMessage('SKIP_WAITING');
+      $('#toast').appendChild(t);
+    };
+    if (reg.waiting && navigator.serviceWorker.controller) offerUpdate(reg.waiting);
+    reg.addEventListener('updatefound', () => {
+      const w = reg.installing;
+      w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) offerUpdate(w); });
+    });
+  }).catch(() => {});
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!reloaded) { reloaded = true; location.reload(); } });
+}
+window.addEventListener('hashchange', renderInstallBar);
 
 window.addEventListener('hashchange', route);
 (async () => {
@@ -980,4 +1068,5 @@ window.addEventListener('hashchange', route);
   renderUserBox();
   await refreshMe();
   route();
+  renderInstallBar();
 })();

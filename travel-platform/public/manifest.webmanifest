@@ -1,13 +1,32 @@
 {
+  "id": "/",
   "name": "Hồng Phúc Booking – Du lịch & Sàn vé",
   "short_name": "Hồng Phúc",
-  "description": "Đặt khách sạn, homestay, tour, vé máy bay và mua bán vé an toàn",
+  "description": "Đặt khách sạn, homestay, tour, vé máy bay và mua bán vé an toàn có ký quỹ",
   "start_url": "/#/",
+  "scope": "/",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "background_color": "#fff7f9",
   "theme_color": "#d6336c",
   "lang": "vi",
+  "dir": "ltr",
+  "categories": ["travel", "shopping", "lifestyle"],
   "icons": [
-    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Tìm khách sạn", "short_name": "Khách sạn", "url": "/#/search?type=hotel", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Vé máy bay", "short_name": "Vé máy bay", "url": "/#/search?type=flight", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Sàn vé", "short_name": "Sàn vé", "url": "/#/market", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Đơn của tôi", "short_name": "Đơn của tôi", "url": "/#/account", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
+  ],
+  "screenshots": [
+    { "src": "/screenshots/wide.jpg", "sizes": "1280x800", "type": "image/jpeg", "form_factor": "wide", "label": "Trang chủ trên máy tính" },
+    { "src": "/screenshots/home.jpg", "sizes": "585x996", "type": "image/jpeg", "form_factor": "narrow", "label": "Tìm và đặt dịch vụ du lịch" },
+    { "src": "/screenshots/market.jpg", "sizes": "585x996", "type": "image/jpeg", "form_factor": "narrow", "label": "Sàn mua bán vé có ký quỹ" }
   ]
 }

@@ -1,25 +1,57 @@
-// Service worker: cache vỏ ứng dụng để mở nhanh & dùng được khi mạng yếu (API luôn lấy từ mạng)
-const CACHE = 'hongphuc-v2';
-const SHELL = ['/', '/index.html', '/styles.css', '/app.js', '/icon.svg', '/manifest.webmanifest'];
+// Service worker Hồng Phúc Booking
+// - Vỏ ứng dụng (HTML/CSS/JS/biểu tượng) được lưu sẵn để mở nhanh và mở được khi mất mạng.
+// - API danh mục công khai: lấy mạng trước, mất mạng thì dùng bản đã lưu.
+// - Không bao giờ lưu dữ liệu cá nhân (request có Authorization) hay request ghi (POST/PATCH).
+const VERSION = 'hongphuc-v3';
+const SHELL_CACHE = VERSION + '-shell';
+const DATA_CACHE = VERSION + '-data';
+const SHELL = [
+  '/', '/index.html', '/styles.css', '/app.js', '/manifest.webmanifest', '/icon.svg',
+  '/icons/icon-192.png', '/icons/icon-512.png', '/icons/maskable-512.png', '/icons/apple-touch-icon.png', '/icons/favicon-32.png',
+];
+const PUBLIC_API = [/^\/api\/products(\/\d+)?$/, /^\/api\/locations$/, /^\/api\/airports$/, /^\/api\/market\/listings$/, /^\/api\/market\/config$/];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(SHELL_CACHE).then((c) => c.addAll(SHELL)));
 });
 
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+  e.waitUntil(caches.keys()
+    .then((keys) => Promise.all(keys.filter((k) => !k.startsWith(VERSION)).map((k) => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
+// Trang gửi 'SKIP_WAITING' khi người dùng bấm "Cập nhật"
+self.addEventListener('message', (e) => { if (e.data === 'SKIP_WAITING') self.skipWaiting(); });
+
+async function networkFirst(request, cacheName, fallbackUrl) {
+  const cache = await caches.open(cacheName);
+  try {
+    const res = await fetch(request);
+    if (res.ok) cache.put(request, res.clone());
+    return res;
+  } catch {
+    const hit = await cache.match(request, { ignoreSearch: cacheName === SHELL_CACHE });
+    if (hit) return hit;
+    if (fallbackUrl) return (await caches.match(fallbackUrl)) || Response.error();
+    return new Response(JSON.stringify({ error: 'Bạn đang ngoại tuyến. Vui lòng kết nối mạng và thử lại.' }),
+      { status: 503, headers: { 'Content-Type': 'application/json; charset=utf-8' } });
+  }
+}
+
 self.addEventListener('fetch', (e) => {
-  const url = new URL(e.request.url);
-  if (e.request.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/api/')) return;
-  // Network-first, fallback cache
-  e.respondWith(
-    fetch(e.request).then((res) => {
-      const copy = res.clone();
-      caches.open(CACHE).then((c) => c.put(e.request, copy));
-      return res;
-    }).catch(() => caches.match(e.request).then((r) => r || caches.match('/index.html')))
-  );
+  const req = e.request;
+  const url = new URL(req.url);
+  if (req.method !== 'GET' || url.origin !== location.origin) return;
+
+  if (url.pathname.startsWith('/api/')) {
+    if (req.headers.has('Authorization') || !PUBLIC_API.some((re) => re.test(url.pathname))) return; // để trình duyệt xử lý bình thường
+    e.respondWith(networkFirst(req, DATA_CACHE));
+    return;
+  }
+  if (req.mode === 'navigate') {
+    e.respondWith(networkFirst(req, SHELL_CACHE, '/index.html'));
+    return;
+  }
+  e.respondWith(networkFirst(req, SHELL_CACHE));
 });

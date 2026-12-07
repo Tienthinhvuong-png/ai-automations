@@ -198,3 +198,10 @@ th { color: var(--mute); font-weight: 600; font-size: .8rem; text-transform: upp
 .footer a { color: #f5d76e; }
 .footer .cols { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
 .loading { text-align: center; padding: 60px; color: var(--mute); }
+
+/* ---------- Thanh gợi ý cài ứng dụng ---------- */
+.install-bar { position: fixed; left: 12px; right: 12px; bottom: 76px; z-index: 45; background: #fff; border: 1px solid var(--line); border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(80, 10, 40, .18); padding: 10px 12px; display: flex; gap: 10px; align-items: center; max-width: 520px; margin: 0 auto; }
+.install-bar img { border-radius: 10px; flex: none; }
+@media (min-width: 900px) { .install-bar { bottom: 20px; left: auto; right: 20px; } }
+@media (display-mode: standalone) { .top { padding-top: env(safe-area-inset-top); } }

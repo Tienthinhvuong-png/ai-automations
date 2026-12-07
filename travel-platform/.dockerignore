@@ -1,0 +1,7 @@
+data
+docs
+test
+deploy
+node_modules
+*.db
+*.db-*

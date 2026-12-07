@@ -1,0 +1,30 @@
+# Chạy website + HTTPS tự động (Let's Encrypt) trên một máy chủ có tên miền.
+#   1. Trỏ bản ghi DNS A của tên miền về IP máy chủ.
+#   2. DOMAIN=booking.tenmien.vn docker compose up -d --build
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      DEMO_PAYMENTS: "${DEMO_PAYMENTS:-true}"
+      MARKET_FEE_PERCENT: "${MARKET_FEE_PERCENT:-5}"
+      AUTO_RELEASE_DAYS: "${AUTO_RELEASE_DAYS:-3}"
+    volumes:
+      - app-data:/data
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [app]
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: "${DOMAIN:?Đặt biến DOMAIN, ví dụ booking.tenmien.vn}"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+volumes:
+  app-data:
+  caddy-data:
+  caddy-config:
