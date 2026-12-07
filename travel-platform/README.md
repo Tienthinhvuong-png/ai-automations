@@ -14,6 +14,13 @@ Website kiêm ứng dụng di động (PWA) cho việc kinh doanh **khách sạn
 
 ![Sơ đồ cơ sở dữ liệu](docs/db-diagram.svg)
 
+## Bản demo chạy trong trình duyệt
+
+[`demo/hong-phuc-booking-demo.html`](demo/hong-phuc-booking-demo.html) là một file HTML duy nhất chứa toàn bộ giao diện và một máy chủ giả lập (`demo/mock-api.js`) trả lời đủ 55 API với cùng quy tắc nghiệp vụ, nên mở bằng trình duyệt là dùng được ngay, không cần Node.js. Dữ liệu chỉ lưu trên trình duyệt của người xem; thanh trên cùng có nút đăng nhập nhanh theo vai trò và nút khôi phục dữ liệu mẫu.
+
+- Dựng lại sau khi sửa `public/` hoặc `server/`: `node demo/build.js` (dữ liệu mẫu và hàm kiểm tra được lấy trực tiếp từ `server/seed.js`, `server/http.js`).
+- Bộ test API cũng đã chạy đạt 12/12 trên máy chủ giả lập này.
+
 ## Chạy thử
 
 Yêu cầu Node.js 22.13 trở lên.

@@ -1,0 +1,2304 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hồng Phúc Booking – Bản demo</title>
+  <link rel="icon" href="data:image/png;base64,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" type="image/png">
+  <meta name="description" content="Đặt khách sạn, homestay, tour du lịch, vé máy bay và dịch vụ du lịch. Sàn giao dịch mua bán, chuyển nhượng vé an toàn với ký quỹ.">
+  <meta name="theme-color" content="#d6336c">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Hồng Phúc">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <style>
+:root {
+  --pri: #d6336c;
+  --pri-d: #a61e4d;
+  --pri-l: #ffe3ec;
+  --acc: #d4a017;
+  --acc-d: #9a7300;
+  --acc-ink: #3d2b00;
+  --acc-l: #fff6d6;
+  --ok: #2b8a3e;
+  --ok-l: #e6f6ea;
+  --warn: #c47f00;
+  --warn-l: #fff7e0;
+  --err: #c92a2a;
+  --err-l: #fdecec;
+  --ink: #1b2730;
+  --mute: #5f6f7a;
+  --line: #e2e8ec;
+  --bg: #fff7f9;
+  --card: #fff;
+  --r: 14px;
+  --sh: 0 1px 2px rgba(16, 40, 50, .06), 0 4px 16px rgba(16, 40, 50, .06);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; padding-bottom: 72px; }
+@media (min-width: 900px) { body { padding-bottom: 0; } }
+a { color: var(--pri); text-decoration: none; }
+a:hover { text-decoration: underline; }
+img { max-width: 100%; }
+h1, h2, h3 { line-height: 1.25; margin: 0 0 .5em; }
+h1 { font-size: 1.6rem; } h2 { font-size: 1.3rem; } h3 { font-size: 1.05rem; }
+.mute { color: var(--mute); }
+.small { font-size: .85rem; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+.row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.between { justify-content: space-between; }
+.grow { flex: 1; }
+.stack > * + * { margin-top: 12px; }
+.hide { display: none !important; }
+
+/* ---------- Header ---------- */
+.top { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 30; }
+.top .wrap { display: flex; align-items: center; gap: 20px; height: 60px; }
+.logo { font-weight: 800; font-size: 1.25rem; color: var(--pri); display: flex; align-items: center; gap: 8px; white-space: nowrap; flex: none; }
+@media (max-width: 600px) { .logo { font-size: 1.05rem; gap: 6px; } .top .wrap { gap: 10px; } }
+.logo:hover { text-decoration: none; }
+.logo b { color: #c8960c; }
+.nav { display: none; gap: 4px; flex: 1; }
+.nav a { padding: 8px 10px; border-radius: 10px; color: var(--ink); font-weight: 500; white-space: nowrap; }
+@media (max-width: 1279px) { .top .wrap { gap: 12px; } .nav a { padding: 8px 7px; font-size: .95rem; } .uname span { display: none !important; } }
+.nav a:hover, .nav a.on { background: var(--pri-l); color: var(--pri-d); text-decoration: none; }
+.nav a.v2 { color: var(--acc-d); }
+.top .right { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+.cart-btn { position: relative; }
+.uname span { max-width: 110px; overflow: hidden; text-overflow: ellipsis; display: inline-block; vertical-align: bottom; }
+@media (max-width: 600px) { .uname span, .uname em { display: none; } .top .right { gap: 4px; } }
+.uname em { font-style: normal; }
+.badge { background: var(--acc); color: var(--acc-ink); font-size: .7rem; border-radius: 99px; padding: 1px 6px; position: absolute; top: -4px; right: -6px; }
+@media (min-width: 900px) { .nav { display: flex; } }
+
+/* ---------- Bottom tab (mobile app) ---------- */
+.tabbar { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--line); display: flex; z-index: 40;
+  padding-bottom: env(safe-area-inset-bottom); }
+.tabbar a { flex: 1; text-align: center; padding: 8px 0 6px; color: var(--mute); font-size: .72rem; }
+.tabbar a span { display: block; font-size: 1.3rem; }
+.tabbar a.on { color: var(--pri); font-weight: 600; }
+.tabbar a:hover { text-decoration: none; }
+@media (min-width: 900px) { .tabbar { display: none; } }
+
+/* ---------- Buttons & form ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--line); background: #fff; color: var(--ink);
+  padding: 9px 16px; border-radius: 10px; font: inherit; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.btn:hover { border-color: #c4ced4; text-decoration: none; }
+.btn.pri { background: var(--pri); border-color: var(--pri); color: #fff; }
+.btn.pri:hover { background: var(--pri-d); }
+.btn.acc { background: var(--acc); border-color: var(--acc); color: var(--acc-ink); }
+.btn.acc:hover { background: #c39010; }
+.btn.danger { color: var(--err); border-color: #f1c0c0; }
+.btn.ghost { border-color: transparent; background: transparent; }
+.btn.sm { padding: 5px 10px; font-size: .85rem; border-radius: 8px; }
+.btn.block { width: 100%; }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+label { display: block; font-size: .85rem; font-weight: 600; color: var(--mute); margin-bottom: 4px; }
+input, select, textarea { width: 100%; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--pri-l); border-color: var(--pri); }
+textarea { min-height: 90px; resize: vertical; }
+.field { margin-bottom: 12px; }
+.grid2 { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
+.grid3 { display: grid; gap: 12px; grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 600px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
+
+/* ---------- Cards ---------- */
+.card { background: var(--card); border-radius: var(--r); box-shadow: var(--sh); padding: 18px; }
+.cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.pcard { background: #fff; border-radius: var(--r); box-shadow: var(--sh); overflow: hidden; display: flex; flex-direction: column; color: var(--ink); transition: transform .15s; }
+.pcard:hover { transform: translateY(-2px); text-decoration: none; }
+.thumb { height: 140px; display: flex; align-items: center; justify-content: center; font-size: 3.4rem; position: relative; }
+.thumb .tag { position: absolute; top: 10px; left: 10px; background: rgba(255,255,255,.92); font-size: .72rem; font-weight: 700; padding: 3px 8px; border-radius: 99px; color: var(--ink); }
+.thumb .off { position: absolute; top: 10px; right: 10px; background: var(--err); color: #fff; font-size: .75rem; font-weight: 700; padding: 3px 8px; border-radius: 99px; }
+.t-hotel { background: linear-gradient(135deg, #a5d8ff, #d0ebff); }
+.t-homestay { background: linear-gradient(135deg, #b2f2bb, #e6fcf5); }
+.t-tour { background: linear-gradient(135deg, #ffd8a8, #fff4e6); }
+.t-flight { background: linear-gradient(135deg, #bac8ff, #edf2ff); }
+.t-service, .t-event { background: linear-gradient(135deg, #eebefa, #f8f0fc); }
+.pcard .body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.pcard .title { font-weight: 700; line-height: 1.3; }
+.price { color: var(--pri-d); font-weight: 800; font-size: 1.1rem; }
+.price small { color: var(--mute); font-weight: 500; font-size: .8rem; }
+.strike { text-decoration: line-through; color: var(--mute); font-size: .85rem; }
+.stars { color: #f59f00; font-size: .85rem; }
+.chip { display: inline-block; background: var(--pri-l); color: var(--pri-d); border-radius: 99px; padding: 3px 10px; font-size: .78rem; font-weight: 600; margin: 2px 4px 2px 0; }
+
+/* ---------- Status pills ---------- */
+.pill { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: .78rem; font-weight: 700; }
+.s-ok { background: var(--ok-l); color: var(--ok); }
+.s-warn { background: var(--warn-l); color: var(--warn); }
+.s-err { background: var(--err-l); color: var(--err); }
+.s-info { background: var(--pri-l); color: var(--pri-d); }
+.s-mute { background: #eef1f3; color: var(--mute); }
+
+/* ---------- Hero ---------- */
+.hero { background: linear-gradient(120deg, #a61e4d 0%, #d6336c 50%, #f06595 85%, #f5c76b 130%); color: #fff; padding: 40px 0 70px; }
+.hero h1 { font-size: 2rem; }
+.hero p { opacity: .92; margin: 0; }
+.search-box { background: #fff; color: var(--ink); border-radius: 18px; box-shadow: 0 10px 30px rgba(0,0,0,.15); padding: 14px; margin-top: -48px; position: relative; }
+.stabs { display: flex; gap: 4px; overflow-x: auto; margin-bottom: 12px; scrollbar-width: none; }
+.stabs button { border: 0; background: transparent; padding: 8px 14px; border-radius: 10px; font: inherit; font-weight: 600; color: var(--mute); cursor: pointer; white-space: nowrap; }
+.stabs button.on { background: var(--pri-l); color: var(--pri-d); }
+.sform { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); align-items: end; }
+.section { margin: 32px 0; }
+.section-h { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+.cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+.cat { background: #fff; border-radius: var(--r); box-shadow: var(--sh); padding: 16px; text-align: center; color: var(--ink); font-weight: 600; }
+.cat span { display: block; font-size: 2rem; margin-bottom: 4px; }
+.cat:hover { text-decoration: none; outline: 2px solid var(--pri-l); }
+.banner-v2 { background: linear-gradient(120deg, #b8860b, #d4a017 55%, #f5d76e); color: var(--acc-ink); border-radius: 18px; padding: 24px; display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+.banner-v2 h2 { margin: 0 0 4px; }
+.banner-v2 .btn { background: #fff; color: var(--pri-d); border: 0; }
+
+/* ---------- Layout pages ---------- */
+.page { padding-top: 24px; padding-bottom: 40px; }
+.layout { display: grid; gap: 20px; grid-template-columns: 1fr; }
+.layout > * { min-width: 0; }
+@media (min-width: 900px) { .layout { grid-template-columns: 260px 1fr; } .layout.detail { grid-template-columns: 1fr 360px; } }
+.sticky { position: sticky; top: 76px; }
+.hero-thumb { height: 260px; border-radius: var(--r); font-size: 6rem; }
+@media (max-width: 600px) { .hero-thumb { height: 170px; font-size: 4.5rem; } .kv { grid-template-columns: 110px 1fr; } h1 { font-size: 1.35rem; } }
+.kv { display: grid; grid-template-columns: 140px 1fr; gap: 6px 12px; font-size: .92rem; }
+.kv dt { color: var(--mute); }
+.kv dd { margin: 0; font-weight: 500; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--mute); font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .02em; }
+.table-wrap { overflow-x: auto; }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 16px; overflow-x: auto; }
+.tabs a { padding: 10px 14px; color: var(--mute); font-weight: 600; border-bottom: 2px solid transparent; white-space: nowrap; }
+.tabs a.on { color: var(--pri); border-color: var(--pri); }
+.tabs a:hover { text-decoration: none; color: var(--ink); }
+.stat { background: #fff; border-radius: var(--r); box-shadow: var(--sh); padding: 16px; }
+.stat .v { font-size: 1.5rem; font-weight: 800; margin-top: 4px; }
+.stat .l { color: var(--mute); font-size: .85rem; }
+.stats { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+.bars { display: flex; align-items: flex-end; gap: 4px; height: 140px; padding-top: 10px; }
+.bars div { flex: 1; max-width: 36px; background: var(--pri); border-radius: 4px 4px 0 0; min-height: 2px; position: relative; }
+.bars div:hover::after { content: attr(data-t); position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; font-size: .72rem; padding: 3px 6px; border-radius: 6px; white-space: nowrap; }
+.hbar { height: 10px; background: var(--pri-l); border-radius: 99px; overflow: hidden; }
+.hbar i { display: block; height: 100%; background: var(--pri); }
+.list-item { display: flex; gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.list-item:last-child { border-bottom: 0; }
+.ico { width: 52px; height: 52px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; flex: none; }
+.empty { text-align: center; padding: 40px 16px; color: var(--mute); }
+.empty span { font-size: 2.6rem; display: block; margin-bottom: 8px; }
+.steps { display: flex; gap: 0; margin: 12px 0 20px; }
+.steps div { flex: 1; text-align: center; font-size: .75rem; color: var(--mute); position: relative; padding-top: 26px; }
+.steps div::before { content: ''; position: absolute; top: 6px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--line); z-index: 1; }
+.steps div::after { content: ''; position: absolute; top: 12px; left: -50%; width: 100%; height: 2px; background: var(--line); }
+.steps div:first-child::after { display: none; }
+.steps div.done { color: var(--ok); font-weight: 600; }
+.steps div.done::before, .steps div.done::after { background: var(--ok); }
+.chat { max-height: 320px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+.msg { max-width: 80%; padding: 8px 12px; border-radius: 12px; background: #eef1f3; font-size: .9rem; }
+.msg.me { align-self: flex-end; background: var(--pri-l); }
+.msg small { display: block; color: var(--mute); font-size: .72rem; }
+.ticket { background: var(--ok-l); border: 1px dashed var(--ok); border-radius: 12px; padding: 12px; white-space: pre-wrap; font-weight: 600; font-size: .95rem; }
+.notice { background: var(--warn-l); color: #7a5200; border-radius: 12px; padding: 12px 14px; font-size: .9rem; }
+.notice.info { background: var(--pri-l); color: var(--pri-d); }
+
+/* ---------- Toast & modal ---------- */
+#toast { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); z-index: 100; display: flex; flex-direction: column; gap: 8px; align-items: center; }
+.toast { background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 12px; font-size: .9rem; box-shadow: var(--sh); animation: up .2s; }
+.toast.err { background: var(--err); }
+@keyframes up { from { opacity: 0; transform: translateY(10px); } }
+.modal-bg { position: fixed; inset: 0; background: rgba(15, 30, 40, .45); z-index: 90; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.modal { background: #fff; border-radius: 18px; padding: 22px; width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; }
+.footer { background: #4a1230; color: #f3cfdc; padding: 32px 0; margin-top: 40px; font-size: .9rem; }
+.footer a { color: #f5d76e; }
+.footer .cols { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.loading { text-align: center; padding: 60px; color: var(--mute); }
+
+/* ---------- Thanh gợi ý cài ứng dụng ---------- */
+.install-bar { position: fixed; left: 12px; right: 12px; bottom: 76px; z-index: 45; background: #fff; border: 1px solid var(--line); border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(80, 10, 40, .18); padding: 10px 12px; display: flex; gap: 10px; align-items: center; max-width: 520px; margin: 0 auto; }
+.install-bar img { border-radius: 10px; flex: none; }
+@media (min-width: 900px) { .install-bar { bottom: 20px; left: auto; right: 20px; } }
+@media (display-mode: standalone) { .top { padding-top: env(safe-area-inset-top); } }
+
+
+.demo-bar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center;padding:8px max(4vw,12px);background:#3d0f24;color:#fbe3ec;font-size:14px;line-height:1.4}
+.demo-bar b{color:#f5d76e}
+.demo-acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.demo-bar button{min-height:34px;padding:4px 12px;border-radius:99px;border:1px solid #d4a017;background:#d4a017;color:#3d2b00;font:600 13px inherit;font-family:inherit;cursor:pointer}
+.demo-bar button.ghost{background:transparent;color:#f5d76e}
+.demo-bar button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#installBar{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="demo-bar" role="region" aria-label="Bản demo">
+  <span><b>Bản demo</b> chạy ngay trong trình duyệt, dữ liệu chỉ lưu trên máy bạn.</span>
+  <span class="demo-acts">Đăng nhập nhanh:
+    <button type="button" data-demo="khach@hongphuc.vn|khach123|#/">Khách hàng</button>
+    <button type="button" data-demo="ban@hongphuc.vn|ban123|#/market/me">Người bán</button>
+    <button type="button" data-demo="admin@hongphuc.vn|admin123|#/admin">Quản trị</button>
+    <button type="button" id="demoReset" class="ghost">Đặt lại dữ liệu</button>
+  </span>
+</div>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="#/">🧭 <span>Hồng Phúc <b>Booking</b></span></a>
+      <nav class="nav" id="nav">
+        <a href="#/search?type=hotel" data-k="hotel">Khách sạn</a>
+        <a href="#/search?type=homestay" data-k="homestay">Homestay</a>
+        <a href="#/search?type=tour" data-k="tour">Tour</a>
+        <a href="#/search?type=flight" data-k="flight">Vé máy bay</a>
+        <a href="#/search?type=service" data-k="service">Dịch vụ</a>
+        <a href="#/market" data-k="market" class="v2">🔁 Sàn vé</a>
+      </nav>
+      <div class="right">
+        <a class="btn ghost cart-btn" href="#/cart" title="Giỏ hàng">🛒<span class="badge hide" id="cartCount">0</span></a>
+        <span id="userBox"></span>
+      </div>
+    </div>
+  </header>
+
+  <main id="app"><div class="loading">Đang tải…</div></main>
+
+  <footer class="footer">
+    <div class="wrap cols">
+      <div><div class="logo" style="color:#fff">🧭 <span>Hồng Phúc <b>Booking</b></span></div><p>Nền tảng đặt dịch vụ du lịch & sàn giao dịch vé an toàn.</p></div>
+      <div><strong>Dịch vụ</strong><br><a href="#/search?type=hotel">Khách sạn</a><br><a href="#/search?type=homestay">Homestay</a><br><a href="#/search?type=tour">Tour du lịch</a><br><a href="#/search?type=flight">Vé máy bay</a></div>
+      <div><strong>Sàn vé (V2)</strong><br><a href="#/market">Mua vé pass lại</a><br><a href="#/market/sell">Đăng bán vé</a><br><a href="#/market/me">Quản lý giao dịch</a></div>
+      <div><strong>Hỗ trợ</strong><br>Hotline: 1900 0000<br>Email: hotro@hongphuc.vn<br><a href="#/install">📲 Cài ứng dụng lên điện thoại</a></div>
+    </div>
+  </footer>
+
+  <nav class="tabbar" id="tabbar">
+    <a href="#/" data-k="home"><span>🏠</span>Trang chủ</a>
+    <a href="#/search" data-k="search"><span>🔍</span>Tìm kiếm</a>
+    <a href="#/market" data-k="market"><span>🔁</span>Sàn vé</a>
+    <a href="#/account" data-k="account"><span>🧾</span>Đơn của tôi</a>
+    <a href="#/profile" data-k="profile"><span>👤</span>Tài khoản</a>
+  </nav>
+
+  <div id="installBar" class="install-bar hide"></div>
+  <div id="toast"></div>
+  <script>
+
+for (const name of ['localStorage', 'sessionStorage']) {
+  try { const s = window[name]; s.setItem('__t', '1'); s.removeItem('__t'); }
+  catch {
+    const m = new Map();
+    const mem = { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k), clear: () => m.clear() };
+    try { Object.defineProperty(window, name, { value: mem, configurable: true }); } catch { /* bỏ qua */ }
+  }
+}
+</script>
+<script>
+{
+class HttpError extends Error {
+  constructor(status, message) {
+    super(message);
+    this.status = status;
+  }
+}
+
+const bad = (msg) => new HttpError(400, msg);
+const notFound = (msg = 'Không tìm thấy') => new HttpError(404, msg);
+const forbidden = (msg = 'Bạn không có quyền thực hiện thao tác này') => new HttpError(403, msg);
+
+/** Router tối giản: route('GET', '/api/x/:id', handler) */
+class Router {
+  constructor() { this.routes = []; }
+  add(method, pattern, handler) {
+    const keys = [];
+    const re = new RegExp('^' + pattern.replace(/:(\w+)/g, (_, k) => { keys.push(k); return '([^/]+)'; }) + '/?$');
+    this.routes.push({ method, re, keys, handler });
+  }
+  get(p, h) { this.add('GET', p, h); }
+  post(p, h) { this.add('POST', p, h); }
+  patch(p, h) { this.add('PATCH', p, h); }
+  delete(p, h) { this.add('DELETE', p, h); }
+  match(method, pathname) {
+    let pathMatched = false;
+    for (const r of this.routes) {
+      const m = r.re.exec(pathname);
+      if (!m) continue;
+      pathMatched = true;
+      if (r.method !== method) continue;
+      const params = {};
+      r.keys.forEach((k, i) => { params[k] = decodeURIComponent(m[i + 1]); });
+      return { handler: r.handler, params };
+    }
+    return pathMatched ? { methodNotAllowed: true } : null;
+  }
+}
+
+// ---- Validation helpers ----
+function str(v, name, { min = 1, max = 500, required = true } = {}) {
+  if (v === undefined || v === null || v === '') {
+    if (required) throw bad(`Thiếu trường "${name}"`);
+    return null;
+  }
+  const s = String(v).trim();
+  if (s.length < min) throw bad(`"${name}" phải có ít nhất ${min} ký tự`);
+  if (s.length > max) throw bad(`"${name}" tối đa ${max} ký tự`);
+  return s;
+}
+
+function int(v, name, { min = 0, max = 1e12, required = true } = {}) {
+  if (v === undefined || v === null || v === '') {
+    if (required) throw bad(`Thiếu trường "${name}"`);
+    return null;
+  }
+  const n = Number(v);
+  if (!Number.isInteger(n)) throw bad(`"${name}" phải là số nguyên`);
+  if (n < min || n > max) throw bad(`"${name}" phải trong khoảng ${min} – ${max}`);
+  return n;
+}
+
+function date(v, name, { required = true } = {}) {
+  if (!v) {
+    if (required) throw bad(`Thiếu ngày "${name}"`);
+    return null;
+  }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(v) || Number.isNaN(Date.parse(v))) throw bad(`Ngày "${name}" không hợp lệ (YYYY-MM-DD)`);
+  return v;
+}
+
+function oneOf(v, name, list) {
+  if (!list.includes(v)) throw bad(`"${name}" phải là một trong: ${list.join(', ')}`);
+  return v;
+}
+
+function genCode(prefix) {
+  const t = Date.now().toString(36).toUpperCase().slice(-5);
+  const r = Math.random().toString(36).toUpperCase().slice(2, 6);
+  return `${prefix}${t}${r}`;
+}
+
+function today() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+const P = (type, title, location, price, unit, icon, rating, attrs, description, featured = 0, stock = 20) =>
+  ({ type, title, location, price, unit, icon, rating, attrs, description, featured, stock });
+
+const PRODUCTS = [
+  // Khách sạn
+  P('hotel', 'Khách sạn Biển Xanh Nha Trang', 'Nha Trang', 1450000, 'đêm', '🏨', 4.6,
+    { stars: 4, amenities: ['Hồ bơi', 'Buffet sáng', 'Gần biển', 'Wifi'], room: 'Deluxe hướng biển' },
+    'Khách sạn 4 sao ngay mặt đường Trần Phú, view biển toàn cảnh, cách bãi tắm 50m.', 1),
+  P('hotel', 'Saigon Riverside Hotel', 'TP. Hồ Chí Minh', 1890000, 'đêm', '🏙️', 4.5,
+    { stars: 5, amenities: ['Spa', 'Gym', 'Rooftop bar', 'Đưa đón sân bay'], room: 'Executive' },
+    'Khách sạn 5 sao bên sông Sài Gòn, trung tâm Quận 1, phù hợp công tác và nghỉ dưỡng.', 1),
+  P('hotel', 'Hanoi Old Quarter Boutique', 'Hà Nội', 980000, 'đêm', '🏮', 4.4,
+    { stars: 3, amenities: ['Buffet sáng', 'Wifi', 'Lễ tân 24/7'], room: 'Superior' },
+    'Boutique hotel giữa phố cổ, đi bộ 5 phút ra Hồ Gươm.'),
+  P('hotel', 'Đà Nẵng Golden Bay Resort', 'Đà Nẵng', 2650000, 'đêm', '🌊', 4.8,
+    { stars: 5, amenities: ['Bãi biển riêng', 'Hồ bơi vô cực', 'Spa', 'Kids club'], room: 'Ocean Suite' },
+    'Resort 5 sao bãi biển Mỹ Khê, hồ bơi vô cực và nhà hàng hải sản.', 1),
+  P('hotel', 'Phú Quốc Sunset Resort', 'Phú Quốc', 3200000, 'đêm', '🌅', 4.7,
+    { stars: 5, amenities: ['Villa hồ bơi riêng', 'Buffet sáng', 'Đưa đón sân bay'], room: 'Pool Villa' },
+    'Villa hồ bơi riêng ngắm hoàng hôn Bãi Trường.'),
+  P('hotel', 'Huế Imperial Hotel', 'Huế', 850000, 'đêm', '🏯', 4.3,
+    { stars: 4, amenities: ['Hồ bơi', 'Nhà hàng cung đình', 'Wifi'], room: 'Deluxe' },
+    'Gần sông Hương và Đại Nội, ẩm thực cung đình đặc sắc.'),
+  // Homestay
+  P('homestay', 'Đà Lạt Pine Hill Homestay', 'Đà Lạt', 650000, 'đêm', '🌲', 4.9,
+    { guests: 4, amenities: ['Lò sưởi', 'BBQ', 'View đồi thông', 'Bếp riêng'], host: 'Chị Lan' },
+    'Nhà gỗ giữa đồi thông, săn mây buổi sáng, BBQ buổi tối.', 1),
+  P('homestay', 'Hội An Lantern House', 'Hội An', 550000, 'đêm', '🏮', 4.8,
+    { guests: 2, amenities: ['Xe đạp miễn phí', 'Bữa sáng', 'Sân vườn'], host: 'Anh Minh' },
+    'Nhà cổ cách phố cổ 800m, miễn phí xe đạp và bữa sáng Cao Lầu.'),
+  P('homestay', 'Sapa Cloud Valley', 'Sa Pa', 720000, 'đêm', '⛰️', 4.7,
+    { guests: 3, amenities: ['View ruộng bậc thang', 'Tắm lá thuốc', 'Bữa tối'], host: 'Gia đình A Sử' },
+    'Homestay người H\'Mông, view thung lũng Mường Hoa.', 1),
+  P('homestay', 'Hà Giang Stone House', 'Hà Giang', 450000, 'đêm', '🪨', 4.6,
+    { guests: 6, amenities: ['Bữa tối', 'Thuê xe máy', 'Lửa trại'], host: 'Anh Páo' },
+    'Nhà trình tường cổ, điểm dừng chân lý tưởng cung đường Hà Giang.'),
+  P('homestay', 'Ninh Bình Lotus Bungalow', 'Ninh Bình', 590000, 'đêm', '🪷', 4.7,
+    { guests: 2, amenities: ['Hồ bơi', 'Xe đạp', 'View núi đá vôi'], host: 'Chị Hà' },
+    'Bungalow giữa đầm sen, gần Tràng An và Hang Múa.'),
+  // Tour
+  P('tour', 'Tour Hạ Long 2N1Đ ngủ du thuyền', 'Hạ Long', 2890000, 'người', '🛳️', 4.8,
+    { days: 2, departure: 'Hà Nội', schedule: 'Thứ 2, 4, 6, CN', includes: ['Du thuyền 5*', 'Ăn 4 bữa', 'Chèo kayak', 'Xe đưa đón'] },
+    'Khám phá vịnh Hạ Long - Lan Hạ, ngủ đêm trên du thuyền 5 sao.', 1),
+  P('tour', 'Tour Miền Tây 3N2Đ Cần Thơ - Châu Đốc', 'Cần Thơ', 3450000, 'người', '🛶', 4.5,
+    { days: 3, departure: 'TP. Hồ Chí Minh', schedule: 'Hàng ngày', includes: ['Chợ nổi Cái Răng', 'Rừng tràm Trà Sư', 'Khách sạn 3*'] },
+    'Trải nghiệm sông nước miền Tây, chợ nổi và rừng tràm.'),
+  P('tour', 'Tour Đà Nẵng - Hội An - Bà Nà 4N3Đ', 'Đà Nẵng', 5990000, 'người', '🌉', 4.7,
+    { days: 4, departure: 'Hà Nội / TP.HCM', schedule: 'Thứ 3, 6', includes: ['Vé máy bay', 'Cáp treo Bà Nà', 'Khách sạn 4*', 'HDV'] },
+    'Trọn gói vé máy bay, khách sạn và vé Bà Nà Hills.', 1),
+  P('tour', 'Tour Thái Lan Bangkok - Pattaya 5N4Đ', 'Thái Lan', 7490000, 'người', '🛕', 4.4,
+    { days: 5, departure: 'TP. Hồ Chí Minh', schedule: 'Thứ 5 hàng tuần', includes: ['Vé máy bay', 'Visa-free', 'Khách sạn 4*', 'Ăn theo chương trình'] },
+    'Tour nước ngoài bán chạy nhất, bay thẳng, khách sạn 4 sao.'),
+  P('tour', 'Tour Nhật Bản cung đường vàng 6N5Đ', 'Nhật Bản', 28900000, 'người', '🗻', 4.9,
+    { days: 6, departure: 'Hà Nội', schedule: 'Mùa hoa anh đào', includes: ['Vé máy bay', 'Visa', 'Tàu cao tốc', 'Khách sạn 4*'] },
+    'Tokyo - Phú Sĩ - Kyoto - Osaka, ngắm hoa anh đào.'),
+  // Vé máy bay
+  P('flight', 'Hà Nội (HAN) → TP.HCM (SGN)', 'TP. Hồ Chí Minh', 1290000, 'vé', '✈️', 4.5,
+    { from: 'HAN', to: 'SGN', airline: 'Vietnam Airlines', flight_no: 'VN213', depart: '07:00', arrive: '09:10', class: 'Phổ thông', baggage: '23kg' },
+    'Bay thẳng, hành lý ký gửi 23kg.', 1, 60),
+  P('flight', 'TP.HCM (SGN) → Hà Nội (HAN)', 'Hà Nội', 1190000, 'vé', '✈️', 4.4,
+    { from: 'SGN', to: 'HAN', airline: 'Vietjet Air', flight_no: 'VJ122', depart: '13:30', arrive: '15:40', class: 'Phổ thông', baggage: '7kg xách tay' },
+    'Giá rẻ, mua thêm hành lý khi đặt.', 0, 60),
+  P('flight', 'Hà Nội (HAN) → Đà Nẵng (DAD)', 'Đà Nẵng', 890000, 'vé', '✈️', 4.6,
+    { from: 'HAN', to: 'DAD', airline: 'Bamboo Airways', flight_no: 'QH101', depart: '09:15', arrive: '10:35', class: 'Phổ thông', baggage: '20kg' },
+    'Bay thẳng, giờ bay đẹp.', 1, 60),
+  P('flight', 'TP.HCM (SGN) → Phú Quốc (PQC)', 'Phú Quốc', 790000, 'vé', '✈️', 4.3,
+    { from: 'SGN', to: 'PQC', airline: 'Vietjet Air', flight_no: 'VJ321', depart: '06:10', arrive: '07:10', class: 'Phổ thông', baggage: '7kg xách tay' },
+    'Chuyến sáng sớm, tận hưởng trọn ngày ở đảo ngọc.', 0, 60),
+  P('flight', 'Hà Nội (HAN) → Đà Lạt (DLI)', 'Đà Lạt', 1050000, 'vé', '✈️', 4.4,
+    { from: 'HAN', to: 'DLI', airline: 'Vietnam Airlines', flight_no: 'VN1561', depart: '10:00', arrive: '11:50', class: 'Phổ thông', baggage: '23kg' },
+    'Bay thẳng đến thành phố ngàn hoa.', 0, 60),
+  P('flight', 'TP.HCM (SGN) → Bangkok (BKK)', 'Thái Lan', 2150000, 'vé', '🌏', 4.5,
+    { from: 'SGN', to: 'BKK', airline: 'Thai Airways', flight_no: 'TG551', depart: '11:25', arrive: '13:00', class: 'Phổ thông', baggage: '30kg' },
+    'Chặng quốc tế, suất ăn trên máy bay.', 0, 60),
+  P('flight', 'Hà Nội (HAN) → Tokyo (NRT)', 'Nhật Bản', 8900000, 'vé', '🌏', 4.8,
+    { from: 'HAN', to: 'NRT', airline: 'Vietnam Airlines', flight_no: 'VN310', depart: '23:55', arrive: '07:15', class: 'Phổ thông', baggage: '2 x 23kg' },
+    'Bay đêm, đến Tokyo buổi sáng.', 0, 60),
+  // Dịch vụ liên quan
+  P('service', 'Thuê xe 7 chỗ có tài xế', 'Toàn quốc', 1600000, 'ngày', '🚐', 4.7,
+    { kind: 'Thuê xe', detail: 'Xe đời mới, tài xế kinh nghiệm, đã gồm xăng & phí cầu đường nội thành' },
+    'Phù hợp gia đình, đoàn nhỏ đi tham quan.', 1, 30),
+  P('service', 'Đưa đón sân bay Nội Bài / Tân Sơn Nhất', 'Hà Nội / TP.HCM', 350000, 'lượt', '🚕', 4.8,
+    { kind: 'Đưa đón', detail: 'Đón đúng giờ, theo dõi chuyến bay, miễn phí chờ 60 phút' },
+    'Đặt trước, giá cố định, không phụ phí.', 0, 100),
+  P('service', 'Làm visa du lịch Nhật Bản', 'Toàn quốc', 1800000, 'hồ sơ', '🛂', 4.6,
+    { kind: 'Visa', detail: 'Tư vấn hồ sơ, nộp đại sứ quán, tỉ lệ đậu cao' },
+    'Hỗ trợ trọn gói, theo dõi hồ sơ online.', 0, 100),
+  P('service', 'Bảo hiểm du lịch quốc tế', 'Toàn quốc', 250000, 'người', '🛡️', 4.5,
+    { kind: 'Bảo hiểm', detail: 'Chi trả y tế đến 1 tỷ đồng, hành lý, trễ chuyến' },
+    'Cấp đơn điện tử ngay sau thanh toán.', 0, 500),
+  P('service', 'SIM 4G du lịch Thái Lan / Nhật Bản', 'Quốc tế', 220000, 'sim', '📶', 4.4,
+    { kind: 'SIM / eSIM', detail: 'Data tốc độ cao 8 ngày, nhận tại sân bay hoặc eSIM qua email' },
+    'Kích hoạt tức thì, không cần đăng ký.', 0, 500),
+  P('service', 'Vé công viên giải trí Phú Quốc', 'Phú Quốc', 950000, 'vé', '🎢', 4.7,
+    { kind: 'Vé tham quan', detail: 'Vé vào cổng trọn ngày, dùng trong 30 ngày' },
+    'Nhận e-ticket QR qua email.', 1, 200),
+];
+
+const LISTINGS = [
+  ['flight', 'Pass vé HAN → SGN ngày 20/12 (Vietnam Airlines)', 'Hà Nội → TP.HCM', '2026-12-20', 1650000, 1200000, 1,
+    { from: 'HAN', to: 'SGN', airline: 'Vietnam Airlines', can_change_name: true }, 'Bận việc đột xuất, vé đổi tên được, hỗ trợ làm thủ tục đổi tên.'],
+  ['hotel', 'Voucher 2 đêm resort 5* Nha Trang (Deluxe)', 'Nha Trang', '2027-03-31', 5200000, 3900000, 2,
+    { nights: 2, room: 'Deluxe', breakfast: true }, 'Voucher mua dịp khuyến mãi, hạn dùng đến 31/03/2027, áp dụng cả cuối tuần.'],
+  ['tour', 'Nhượng suất tour Hạ Long 2N1Đ - 2 người', 'Hạ Long', '2027-01-10', 5780000, 4500000, 1,
+    { people: 2 }, 'Suất tour đã thanh toán đủ, công ty hỗ trợ đổi tên miễn phí.'],
+  ['homestay', 'Pass phòng homestay Đà Lạt 24-26/12', 'Đà Lạt', '2026-12-24', 1950000, 1500000, 1,
+    { nights: 2, guests: 4 }, 'Đặt cho nhóm 4 người dịp Noel nhưng không đi được.'],
+  ['event', 'Vé concert Countdown Hà Nội - Hạng VIP', 'Hà Nội', '2026-12-31', 3500000, 2900000, 4,
+    { zone: 'VIP', seat: 'Khu A' }, 'Vé điện tử, chuyển nhượng qua app chính thức của BTC.'],
+  ['flight', 'Vé SGN → BKK khứ hồi Tết (Thai Airways)', 'TP.HCM → Bangkok', '2027-02-14', 6800000, 5500000, 2,
+    { from: 'SGN', to: 'BKK', airline: 'Thai Airways', round_trip: true }, 'Vé khứ hồi 14/02 - 19/02, hành lý 30kg.'],
+  ['service', 'Voucher thuê xe tự lái 3 ngày', 'TP. Hồ Chí Minh', '2027-06-30', 2400000, 1700000, 1,
+    { kind: 'Thuê xe' }, 'Voucher xe 5 chỗ, nhận xe tại quận 1.'],
+  ['event', 'Vé công viên giải trí Nha Trang (2 vé người lớn)', 'Nha Trang', '2027-04-30', 1900000, 1450000, 1,
+    { people: 2 }, 'Vé QR chưa kích hoạt, dùng được mọi ngày.'],
+];
+
+// Máy chủ giả lập chạy trong trình duyệt cho bản demo (artifact).
+// Cùng các API, quy tắc và thông báo lỗi với server/routes/*.js, nhưng dữ liệu nằm trong bộ nhớ
+// (lưu tạm vào localStorage của trình duyệt nếu được phép). Các hàm kiểm tra dữ liệu (str, int, date…)
+// và dữ liệu mẫu PRODUCTS, LISTINGS được build.js chép nguyên văn từ server/http.js và server/seed.js.
+// Lưu ý: bản demo giữ mật khẩu dạng thô trong trình duyệt; máy chủ thật băm bằng scrypt.
+
+const CONFIG = { marketFeePercent: 5, autoReleaseDays: 3, sessionDays: 30, demoPayments: true };
+const TYPES = ['hotel', 'homestay', 'tour', 'flight', 'service'];
+const STAY_TYPES = ['hotel', 'homestay'];
+const STOCK_TYPES = ['tour', 'flight', 'service'];
+const PAY_METHODS = ['wallet', 'card', 'bank_transfer', 'pay_at_property'];
+const CATEGORIES = ['flight', 'hotel', 'homestay', 'tour', 'event', 'service'];
+const DB_KEY = 'hp_demo_db_v1';
+const TABLES = ['users', 'sessions', 'products', 'bookings', 'booking_items', 'reviews', 'coupons', 'listings', 'offers', 'orders', 'order_reviews', 'messages', 'wallet_tx'];
+
+let S;
+const now = () => new Date().toISOString().slice(0, 19).replace('T', ' ');
+const daysFromNow = (n) => new Date(Date.now() + n * 86400000).toISOString().slice(0, 10);
+const ago = (iso, days) => Date.parse(iso.replace(' ', 'T') + 'Z') <= Date.now() - days * 86400000;
+const insert = (table, row) => {
+  S.seq[table] = (S.seq[table] || 0) + 1;
+  const r = { id: S.seq[table], created_at: now(), ...row };
+  S[table].push(r);
+  return r;
+};
+const byId = (table, id) => S[table].find((r) => r.id === Number(id));
+const clone = (o) => (o == null ? o : JSON.parse(JSON.stringify(o)));
+const desc = (a, b) => b.id - a.id;
+const like = (v, q) => String(v || '').toLowerCase().includes(String(q).toLowerCase());
+const userName = (id) => (byId('users', id) || {}).name;
+
+function save() { try { localStorage.setItem(DB_KEY, JSON.stringify(S)); } catch { /* bộ nhớ trình duyệt bị chặn: chỉ giữ trong phiên */ } }
+function load() { try { const s = JSON.parse(localStorage.getItem(DB_KEY)); if (s && s.seq) return s; } catch { /* bỏ qua */ } return null; }
+
+// ---------- dùng chung ----------
+function walletChange(userId, amount, kind, ref = null, note = null) {
+  const u = byId('users', userId);
+  if (!u) throw bad('Người dùng không tồn tại');
+  const after = u.wallet + amount;
+  if (after < 0) throw bad(`Số dư ví không đủ (cần ${-amount}, hiện có ${u.wallet})`);
+  u.wallet = after;
+  insert('wallet_tx', { user_id: userId, amount, balance_after: after, kind, ref, note });
+  return after;
+}
+const publicUser = (u) => u && { id: u.id, name: u.name, email: u.email, phone: u.phone, role: u.role, wallet: u.wallet, created_at: u.created_at };
+const pub = (p) => p && clone(p);
+function createSession(userId) {
+  const token = 'demo-' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+  S.sessions.push({ token, user_id: userId, expires_at: Date.now() + CONFIG.sessionDays * 86400000 });
+  return token;
+}
+function applyCoupon(code, total) {
+  if (!code) return { discount: 0, coupon: null };
+  const c = S.coupons.find((x) => x.code === String(code).trim().toUpperCase() && x.active);
+  if (!c) throw bad('Mã giảm giá không tồn tại hoặc đã hết hạn');
+  if (total < c.min_total) throw bad(`Mã ${c.code} áp dụng cho đơn từ ${c.min_total.toLocaleString('vi-VN')}đ`);
+  let discount = Math.floor(total * c.percent / 100);
+  if (c.max_discount > 0) discount = Math.min(discount, c.max_discount);
+  return { discount, coupon: c.code };
+}
+function loadBooking(id) {
+  const b = byId('bookings', id);
+  if (!b) return null;
+  return { ...clone(b), items: clone(S.booking_items.filter((i) => i.booking_id === b.id)) };
+}
+function cancelBooking(b) {
+  if (b.status === 'paid' || (b.status === 'confirmed' && b.paid_at)) walletChange(b.user_id, b.total, 'refund', b.code, 'Hoàn tiền đơn huỷ');
+  for (const it of S.booking_items.filter((i) => i.booking_id === b.id)) {
+    if (STOCK_TYPES.includes(it.type)) byId('products', it.product_id).stock += it.qty;
+  }
+  b.status = 'cancelled';
+}
+function sellerStats(sellerId) {
+  const rs = S.order_reviews.filter((r) => r.seller_id === sellerId);
+  const u = byId('users', sellerId);
+  const avg = rs.length ? rs.reduce((s, r) => s + r.rating, 0) / rs.length : null;
+  return {
+    ...(u ? { id: u.id, name: u.name, created_at: u.created_at } : {}),
+    rating: avg ? Math.round(avg * 10) / 10 : null,
+    reviews: rs.length,
+    completed_sales: S.orders.filter((o) => o.seller_id === sellerId && o.status === 'completed').length,
+  };
+}
+function loadOrder(id) {
+  const o = byId('orders', id);
+  if (!o) return null;
+  const l = byId('listings', o.listing_id);
+  const rv = S.order_reviews.find((r) => r.order_id === o.id);
+  return {
+    ...clone(o), title: l.title, category: l.category, use_date: l.use_date, location: l.location,
+    buyer_name: userName(o.buyer_id), seller_name: userName(o.seller_id),
+    review: rv ? { rating: rv.rating, comment: rv.comment, created_at: rv.created_at } : null,
+  };
+}
+function orderFor(id, user) {
+  const o = loadOrder(id);
+  if (!o || (o.buyer_id !== user.id && o.seller_id !== user.id && user.role !== 'admin')) throw notFound('Đơn hàng không tồn tại');
+  return o;
+}
+function releaseToSeller(oid, resolution = null) {
+  const o = byId('orders', oid);
+  walletChange(o.seller_id, o.amount - o.fee, 'sale_income', o.code, `Bán vé (đã trừ phí sàn ${o.fee.toLocaleString('vi-VN')}đ)`);
+  Object.assign(o, { status: 'completed', completed_at: now(), resolution: resolution ?? o.resolution });
+}
+function refundBuyer(oid, status, resolution = null) {
+  const o = byId('orders', oid);
+  walletChange(o.buyer_id, o.amount, 'refund', o.code, 'Hoàn tiền đơn mua vé');
+  const l = byId('listings', o.listing_id);
+  l.quantity += o.qty;
+  if (l.status === 'sold_out') l.status = 'active';
+  Object.assign(o, { status, resolution: resolution ?? o.resolution });
+}
+function autoRelease() {
+  for (const o of S.orders.filter((x) => x.status === 'delivered' && ago(x.delivered_at, CONFIG.autoReleaseDays))) {
+    releaseToSeller(o.id, 'Tự động giải ngân do người mua không phản hồi');
+  }
+}
+function createOrder(l, buyer, qty, unitPrice, offerId = null) {
+  if (l.status !== 'active') throw bad('Tin đăng không còn mở bán');
+  if (l.seller_id === buyer.id) throw bad('Bạn không thể mua tin đăng của chính mình');
+  if (l.quantity < qty) throw bad(`Chỉ còn ${l.quantity} vé`);
+  const amount = unitPrice * qty;
+  const fee = Math.round(amount * CONFIG.marketFeePercent / 100);
+  const code = genCode('OD');
+  const o = insert('orders', { code, listing_id: l.id, buyer_id: buyer.id, seller_id: l.seller_id, qty, unit_price: unitPrice, amount, fee, offer_id: offerId,
+    status: 'paid_escrow', delivery_info: null, dispute_reason: null, resolution: null, delivered_at: null, completed_at: null });
+  walletChange(buyer.id, -amount, 'market_payment', code, `Mua vé: ${l.title} (ký quỹ)`);
+  l.quantity -= qty;
+  l.status = l.quantity === 0 ? 'sold_out' : 'active';
+  return o.id;
+}
+const sortBy = (rows, key, dir = 1) => rows.sort((a, b) => (a[key] > b[key] ? dir : a[key] < b[key] ? -dir : 0));
+
+// ---------- các API ----------
+const r = new Router();
+
+r.get('/api/health', () => ({ ok: true, version: 'demo', time: new Date().toISOString() }));
+
+// Auth
+r.post('/api/auth/register', ({ body }) => {
+  const name = str(body.name, 'Họ tên', { min: 2, max: 100 });
+  const email = str(body.email, 'Email', { max: 200 }).toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw bad('Email không hợp lệ');
+  const phone = str(body.phone, 'Số điện thoại', { required: false, max: 20 });
+  const password = str(body.password, 'Mật khẩu', { min: 6, max: 200 });
+  if (S.users.some((u) => u.email === email)) throw bad('Email đã được đăng ký');
+  const user = insert('users', { name, email, phone, password, role: 'customer', wallet: 0 });
+  return { status: 201, data: { token: createSession(user.id), user: publicUser(user) } };
+});
+r.post('/api/auth/login', ({ body }) => {
+  const email = str(body.email, 'Email').toLowerCase();
+  const password = str(body.password, 'Mật khẩu');
+  const user = S.users.find((u) => u.email === email);
+  if (!user || user.password !== password) throw bad('Email hoặc mật khẩu không đúng');
+  return { token: createSession(user.id), user: publicUser(user) };
+});
+r.post('/api/auth/logout', ({ token }) => { S.sessions = S.sessions.filter((s) => s.token !== token); return { ok: true }; });
+r.get('/api/me', ({ requireUser }) => publicUser(requireUser()));
+r.patch('/api/me', ({ body, requireUser }) => {
+  const u = requireUser();
+  const name = str(body.name ?? u.name, 'Họ tên', { min: 2, max: 100 });
+  const phone = str(body.phone ?? u.phone, 'Số điện thoại', { required: false, max: 20 });
+  Object.assign(u, { name, phone });
+  if (body.new_password) {
+    if (String(body.old_password || '') !== u.password) throw bad('Mật khẩu cũ không đúng');
+    u.password = str(body.new_password, 'Mật khẩu mới', { min: 6 });
+  }
+  return publicUser(u);
+});
+
+// Sản phẩm
+r.get('/api/products', ({ query: q }) => {
+  let rows = S.products.filter((p) => p.active);
+  if (q.type) { oneOf(q.type, 'type', TYPES); rows = rows.filter((p) => p.type === q.type); }
+  if (q.q) rows = rows.filter((p) => like(p.title, q.q) || like(p.location, q.q) || like(p.description, q.q));
+  if (q.location) rows = rows.filter((p) => like(p.location, q.location));
+  if (q.min) rows = rows.filter((p) => p.price >= (Number(q.min) || 0));
+  if (q.max) rows = rows.filter((p) => p.price <= (Number(q.max) || 0));
+  if (q.from) rows = rows.filter((p) => p.attrs.from === String(q.from).toUpperCase());
+  if (q.to) rows = rows.filter((p) => p.attrs.to === String(q.to).toUpperCase());
+  if (q.featured) rows = rows.filter((p) => p.featured);
+  const sorts = {
+    price_asc: (a, b) => a.price - b.price, price_desc: (a, b) => b.price - a.price,
+    rating: (a, b) => b.rating - a.rating, newest: desc,
+  };
+  rows.sort(sorts[q.sort] || ((a, b) => (b.featured - a.featured) || (b.rating - a.rating)));
+  return rows.slice(0, Math.min(Number(q.limit) || 60, 200)).map(pub);
+});
+r.get('/api/products/:id', ({ params }) => {
+  const p = byId('products', params.id);
+  if (!p || !p.active) throw notFound('Sản phẩm không tồn tại');
+  const reviews = S.reviews.filter((x) => x.product_id === p.id).sort(desc).slice(0, 50)
+    .map((x) => ({ rating: x.rating, comment: x.comment, created_at: x.created_at, name: userName(x.user_id) }));
+  const related = S.products.filter((x) => x.active && x.id !== p.id && (x.type === p.type || x.location === p.location))
+    .sort((a, b) => b.rating - a.rating).slice(0, 4).map(pub);
+  return { ...pub(p), reviews, related };
+});
+r.get('/api/locations', () => [...new Set(S.products.filter((p) => p.active).map((p) => p.location))].sort());
+r.get('/api/airports', () => [...new Set(S.products.filter((p) => p.type === 'flight').flatMap((p) => [p.attrs.from, p.attrs.to]))].filter(Boolean).sort());
+r.post('/api/products/:id/reviews', ({ params, body, requireUser }) => {
+  const u = requireUser();
+  const pid = Number(params.id);
+  const rating = int(body.rating, 'Số sao', { min: 1, max: 5 });
+  const comment = str(body.comment, 'Nhận xét', { required: false, max: 1000 }) || '';
+  const used = S.booking_items.some((i) => i.product_id === pid && (() => { const b = byId('bookings', i.booking_id); return b.user_id === u.id && ['paid', 'confirmed', 'completed'].includes(b.status); })());
+  if (!used) throw forbidden('Bạn chỉ có thể đánh giá dịch vụ đã đặt và thanh toán');
+  const ex = S.reviews.find((x) => x.product_id === pid && x.user_id === u.id);
+  if (ex) Object.assign(ex, { rating, comment }); else insert('reviews', { product_id: pid, user_id: u.id, rating, comment });
+  const rs = S.reviews.filter((x) => x.product_id === pid);
+  const p = byId('products', pid);
+  p.rating = Math.round(rs.reduce((s, x) => s + x.rating, 0) / rs.length * 10) / 10;
+  p.reviews_count = rs.length;
+  return { status: 201, data: { ok: true } };
+});
+r.post('/api/coupons/check', ({ body }) => applyCoupon(str(body.code, 'Mã'), int(body.total, 'Tổng tiền', { min: 0 })));
+
+// Đặt chỗ
+r.post('/api/bookings', ({ body, requireUser }) => {
+  const u = requireUser();
+  if (!Array.isArray(body.items) || body.items.length === 0) throw bad('Giỏ hàng trống');
+  if (body.items.length > 20) throw bad('Tối đa 20 dịch vụ mỗi đơn');
+  const method = oneOf(body.payment_method, 'Phương thức thanh toán', PAY_METHODS);
+  const contact = body.contact || {};
+  const c = {
+    name: str(contact.name, 'Tên người liên hệ', { min: 2, max: 100 }),
+    phone: str(contact.phone, 'SĐT liên hệ', { min: 8, max: 20 }),
+    email: str(contact.email, 'Email liên hệ', { required: false, max: 200 }),
+  };
+  const note = str(body.note, 'Ghi chú', { required: false, max: 1000 });
+  const lines = body.items.map((it) => {
+    const p = byId('products', it.product_id);
+    if (!p || !p.active) throw bad(`Dịch vụ #${it.product_id} không tồn tại`);
+    const qty = int(it.qty ?? 1, 'Số lượng', { min: 1, max: 50 });
+    let nights = 1; let start = null; let end = null;
+    if (STAY_TYPES.includes(p.type)) {
+      start = date(it.start_date, 'Nhận phòng');
+      end = date(it.end_date, 'Trả phòng');
+      if (start < today()) throw bad('Ngày nhận phòng không được ở quá khứ');
+      nights = Math.round((Date.parse(end) - Date.parse(start)) / 86400000);
+      if (nights < 1 || nights > 60) throw bad('Số đêm phải từ 1 đến 60');
+    } else if (p.type === 'tour' || p.type === 'flight') {
+      start = date(it.start_date, p.type === 'flight' ? 'Ngày bay' : 'Ngày khởi hành');
+      if (start < today()) throw bad('Ngày khởi hành không được ở quá khứ');
+    } else {
+      start = date(it.start_date, 'Ngày sử dụng', { required: false });
+    }
+    if (STOCK_TYPES.includes(p.type)) {
+      if (p.stock < qty) throw bad(`"${p.title}" chỉ còn ${p.stock} chỗ`);
+      p.stock -= qty;
+    }
+    return { p, qty, nights, start, end, subtotal: p.price * qty * nights };
+  });
+  const total = lines.reduce((s, l) => s + l.subtotal, 0);
+  const { discount, coupon } = applyCoupon(body.coupon, total);
+  const payable = total - discount;
+  const code = genCode('BK');
+  const b = insert('bookings', { code, user_id: u.id, status: method === 'pay_at_property' ? 'confirmed' : 'pending', total: payable, discount, coupon,
+    payment_method: method, contact: c, note, paid_at: null });
+  for (const l of lines) {
+    insert('booking_items', { booking_id: b.id, product_id: l.p.id, title: l.p.title, type: l.p.type, qty: l.qty, nights: l.nights,
+      start_date: l.start, end_date: l.end, unit_price: l.p.price, subtotal: l.subtotal });
+  }
+  if (method === 'wallet') {
+    walletChange(u.id, -payable, 'booking_payment', code, 'Thanh toán đơn đặt chỗ');
+    Object.assign(b, { status: 'paid', paid_at: now() });
+  }
+  return { status: 201, data: loadBooking(b.id) };
+});
+r.get('/api/bookings', ({ requireUser }) => { const u = requireUser(); return S.bookings.filter((b) => b.user_id === u.id).sort(desc).map((b) => loadBooking(b.id)); });
+r.get('/api/bookings/:id', ({ params, requireUser }) => {
+  const u = requireUser();
+  const b = loadBooking(params.id);
+  if (!b || (b.user_id !== u.id && u.role !== 'admin')) throw notFound('Đơn không tồn tại');
+  return b;
+});
+r.post('/api/bookings/:id/pay', ({ params, requireUser }) => {
+  const u = requireUser();
+  const b = byId('bookings', params.id);
+  if (!b || b.user_id !== u.id) throw notFound('Đơn không tồn tại');
+  if (b.status !== 'pending') throw bad('Đơn không ở trạng thái chờ thanh toán');
+  if (b.payment_method === 'bank_transfer') throw bad('Đơn chuyển khoản sẽ được xác nhận bởi nhân viên khi nhận tiền');
+  if (b.payment_method === 'wallet') walletChange(u.id, -b.total, 'booking_payment', b.code, 'Thanh toán đơn đặt chỗ');
+  Object.assign(b, { status: 'paid', paid_at: now() });
+  return loadBooking(b.id);
+});
+r.post('/api/bookings/:id/cancel', ({ params, requireUser }) => {
+  const u = requireUser();
+  const b = byId('bookings', params.id);
+  if (!b || (b.user_id !== u.id && u.role !== 'admin')) throw notFound('Đơn không tồn tại');
+  if (!['pending', 'paid', 'confirmed'].includes(b.status)) throw bad('Đơn này không thể huỷ');
+  cancelBooking(b);
+  return loadBooking(b.id);
+});
+
+// Ví
+r.get('/api/wallet', ({ requireUser }) => {
+  const u = requireUser();
+  const held = S.orders.filter((o) => o.seller_id === u.id && ['paid_escrow', 'delivered', 'disputed'].includes(o.status)).reduce((s, o) => s + o.amount - o.fee, 0);
+  return { balance: u.wallet, pending_release: held, transactions: clone(S.wallet_tx.filter((t) => t.user_id === u.id).sort(desc).slice(0, 100)) };
+});
+r.post('/api/wallet/topup', ({ body, requireUser }) => {
+  const u = requireUser();
+  const amount = int(body.amount, 'Số tiền', { min: 10000, max: 500000000 });
+  return { balance: walletChange(u.id, amount, 'topup', genCode('TP'), 'Nạp tiền vào ví (demo)') };
+});
+r.post('/api/wallet/withdraw', ({ body, requireUser }) => {
+  const u = requireUser();
+  const amount = int(body.amount, 'Số tiền', { min: 50000, max: 500000000 });
+  const bank = str(body.bank, 'Tài khoản nhận', { min: 5, max: 200 });
+  return { balance: walletChange(u.id, -amount, 'withdraw', genCode('WD'), `Rút về: ${bank}`) };
+});
+
+// Sàn vé: tin đăng
+r.get('/api/market/config', () => ({ fee_percent: CONFIG.marketFeePercent, auto_release_days: CONFIG.autoReleaseDays, categories: CATEGORIES }));
+r.get('/api/market/listings', ({ query: q }) => {
+  let rows = S.listings.filter((l) => l.status === 'active');
+  if (q.category) { oneOf(q.category, 'category', CATEGORIES); rows = rows.filter((l) => l.category === q.category); }
+  if (q.q) rows = rows.filter((l) => like(l.title, q.q) || like(l.location, q.q) || like(l.description, q.q));
+  if (q.min) rows = rows.filter((l) => l.price >= (Number(q.min) || 0));
+  if (q.max) rows = rows.filter((l) => l.price <= (Number(q.max) || 0));
+  if (q.seller) rows = rows.filter((l) => l.seller_id === Number(q.seller));
+  const ratio = (l) => (l.original_price ? l.price / l.original_price : Infinity);
+  const sorts = { price_asc: (a, b) => a.price - b.price, price_desc: (a, b) => b.price - a.price,
+    date: (a, b) => String(a.use_date).localeCompare(String(b.use_date)), discount: (a, b) => ratio(a) - ratio(b) };
+  return rows.sort(sorts[q.sort] || desc).slice(0, 200).map((l) => ({ ...clone(l), seller_name: userName(l.seller_id) }));
+});
+r.get('/api/market/listings/:id', ({ params, user }) => {
+  const l = byId('listings', params.id);
+  if (!l) throw notFound('Tin đăng không tồn tại');
+  const isOwner = user && (user.id === l.seller_id || user.role === 'admin');
+  if (!['active', 'sold_out'].includes(l.status) && !isOwner) throw notFound('Tin đăng không tồn tại');
+  if (!isOwner) l.views += 1;
+  const reviews = S.order_reviews.filter((x) => x.seller_id === l.seller_id).sort(desc).slice(0, 10)
+    .map((x) => ({ rating: x.rating, comment: x.comment, created_at: x.created_at, name: userName(byId('orders', x.order_id).buyer_id) }));
+  return { ...clone(l), seller: sellerStats(l.seller_id), seller_reviews: reviews, is_owner: !!(user && user.id === l.seller_id) };
+});
+r.post('/api/market/listings', ({ body, requireUser }) => {
+  const u = requireUser();
+  const category = oneOf(body.category, 'Danh mục', CATEGORIES);
+  const title = str(body.title, 'Tiêu đề', { min: 8, max: 150 });
+  const description = str(body.description, 'Mô tả', { required: false, max: 3000 }) || '';
+  const location = str(body.location, 'Địa điểm', { required: false, max: 150 }) || '';
+  const useDate = date(body.use_date, 'Ngày sử dụng', { required: false });
+  if (useDate && useDate < today()) throw bad('Ngày sử dụng đã qua');
+  const original = int(body.original_price ?? 0, 'Giá gốc', { min: 0, max: 1e10 });
+  const price = int(body.price, 'Giá bán', { min: 1000, max: 1e10 });
+  const quantity = int(body.quantity ?? 1, 'Số lượng', { min: 1, max: 100 });
+  const attrs = body.attrs && typeof body.attrs === 'object' ? body.attrs : {};
+  const l = insert('listings', { seller_id: u.id, category, title, description, location, use_date: useDate, original_price: original, price, quantity,
+    allow_offers: body.allow_offers !== false, status: original > 0 && price > original ? 'pending_review' : 'active', attrs, views: 0 });
+  return { status: 201, data: clone(l) };
+});
+r.patch('/api/market/listings/:id', ({ params, body, requireUser }) => {
+  const u = requireUser();
+  const l = byId('listings', params.id);
+  if (!l || l.seller_id !== u.id) throw notFound('Tin đăng không tồn tại');
+  if (l.status === 'rejected') throw bad('Tin đăng đã bị từ chối, vui lòng tạo tin mới');
+  const price = body.price !== undefined ? int(body.price, 'Giá bán', { min: 1000, max: 1e10 }) : l.price;
+  const quantity = body.quantity !== undefined ? int(body.quantity, 'Số lượng', { min: 0, max: 100 }) : l.quantity;
+  const description = body.description !== undefined ? (str(body.description, 'Mô tả', { required: false, max: 3000 }) || '') : l.description;
+  let status = l.status;
+  if (body.status !== undefined) status = oneOf(body.status, 'Trạng thái', ['active', 'closed']);
+  if (status === 'active' && l.original_price > 0 && price > l.original_price) status = 'pending_review';
+  if (status === 'active' && quantity === 0) status = 'sold_out';
+  Object.assign(l, { price, quantity, description, status });
+  return clone(l);
+});
+r.get('/api/market/my/listings', ({ requireUser }) => {
+  const u = requireUser();
+  return S.listings.filter((l) => l.seller_id === u.id).sort(desc)
+    .map((l) => ({ ...clone(l), pending_offers: S.offers.filter((o) => o.listing_id === l.id && o.status === 'pending').length }));
+});
+r.get('/api/market/sellers/:id', ({ params }) => {
+  const s = sellerStats(Number(params.id));
+  if (!s.id) throw notFound('Người bán không tồn tại');
+  return { ...s, listings: clone(S.listings.filter((l) => l.seller_id === s.id && l.status === 'active').sort(desc)) };
+});
+r.post('/api/market/listings/:id/buy', ({ params, body, requireUser }) => {
+  const u = requireUser();
+  const qty = int(body.qty ?? 1, 'Số lượng', { min: 1, max: 100 });
+  const l = byId('listings', params.id);
+  if (!l) throw notFound('Tin đăng không tồn tại');
+  return { status: 201, data: loadOrder(createOrder(l, u, qty, l.price)) };
+});
+
+// Trả giá
+r.post('/api/market/listings/:id/offers', ({ params, body, requireUser }) => {
+  const u = requireUser();
+  const l = byId('listings', params.id);
+  if (!l || l.status !== 'active') throw bad('Tin đăng không còn mở bán');
+  if (!l.allow_offers) throw bad('Người bán không nhận trả giá cho tin này');
+  if (l.seller_id === u.id) throw bad('Bạn không thể trả giá tin của chính mình');
+  const price = int(body.price, 'Giá đề nghị', { min: 1000, max: l.price - 1 });
+  const qty = int(body.qty ?? 1, 'Số lượng', { min: 1, max: l.quantity });
+  const message = str(body.message, 'Lời nhắn', { required: false, max: 500 }) || '';
+  if (S.offers.some((o) => o.listing_id === l.id && o.buyer_id === u.id && o.status === 'pending')) throw bad('Bạn đã có một đề nghị đang chờ cho tin này');
+  return { status: 201, data: clone(insert('offers', { listing_id: l.id, buyer_id: u.id, price, qty, message, status: 'pending' })) };
+});
+r.get('/api/market/offers', ({ requireUser }) => {
+  const u = requireUser();
+  const full = (o) => { const l = byId('listings', o.listing_id); return { ...clone(o), title: l.title, list_price: l.price, seller_id: l.seller_id, buyer_name: userName(o.buyer_id), seller_name: userName(l.seller_id) }; };
+  const all = S.offers.slice().sort(desc).map(full);
+  return { sent: all.filter((o) => o.buyer_id === u.id), received: all.filter((o) => o.seller_id === u.id) };
+});
+const offerAction = (action) => ({ params, requireUser }) => {
+  const u = requireUser();
+  const o = byId('offers', params.id);
+  if (!o) throw notFound('Đề nghị không tồn tại');
+  if (o.status !== 'pending') throw bad('Đề nghị đã được xử lý');
+  if (action === 'withdraw') {
+    if (o.buyer_id !== u.id) throw forbidden();
+    o.status = 'withdrawn';
+  } else {
+    if (byId('listings', o.listing_id).seller_id !== u.id) throw forbidden();
+    o.status = action === 'accept' ? 'accepted' : 'rejected';
+  }
+  return clone(o);
+};
+r.post('/api/market/offers/:id/accept', offerAction('accept'));
+r.post('/api/market/offers/:id/reject', offerAction('reject'));
+r.post('/api/market/offers/:id/withdraw', offerAction('withdraw'));
+r.post('/api/market/offers/:id/checkout', ({ params, requireUser }) => {
+  const u = requireUser();
+  const o = byId('offers', params.id);
+  if (!o || o.buyer_id !== u.id) throw notFound('Đề nghị không tồn tại');
+  if (o.status !== 'accepted') throw bad('Đề nghị chưa được người bán chấp nhận');
+  const id = createOrder(byId('listings', o.listing_id), u, o.qty, o.price, o.id);
+  o.status = 'used';
+  return { status: 201, data: loadOrder(id) };
+});
+
+// Đơn sàn
+r.get('/api/market/orders', ({ query, requireUser }) => {
+  const u = requireUser();
+  const col = query.role === 'seller' ? 'seller_id' : 'buyer_id';
+  return S.orders.filter((o) => o[col] === u.id).sort(desc).map((o) => loadOrder(o.id));
+});
+r.get('/api/market/orders/:id', ({ params, requireUser }) => {
+  const u = requireUser();
+  const o = orderFor(params.id, u);
+  o.messages = S.messages.filter((m) => m.order_id === o.id).map((m) => ({ ...clone(m), sender_name: userName(m.sender_id) }));
+  return o;
+});
+r.post('/api/market/orders/:id/deliver', ({ params, body, requireUser }) => {
+  const u = requireUser();
+  const o = orderFor(params.id, u);
+  if (o.seller_id !== u.id) throw forbidden('Chỉ người bán mới được giao vé');
+  if (o.status !== 'paid_escrow') throw bad('Đơn không ở trạng thái chờ giao');
+  const info = str(body.delivery_info, 'Thông tin vé (mã vé/mã đặt chỗ/hướng dẫn nhận)', { min: 5, max: 3000 });
+  Object.assign(byId('orders', o.id), { status: 'delivered', delivery_info: info, delivered_at: now() });
+  return loadOrder(o.id);
+});
+r.post('/api/market/orders/:id/confirm', ({ params, requireUser }) => {
+  const u = requireUser();
+  const o = orderFor(params.id, u);
+  if (o.buyer_id !== u.id) throw forbidden('Chỉ người mua mới được xác nhận');
+  if (o.status !== 'delivered') throw bad('Người bán chưa giao vé');
+  releaseToSeller(o.id);
+  return loadOrder(o.id);
+});
+r.post('/api/market/orders/:id/dispute', ({ params, body, requireUser }) => {
+  const u = requireUser();
+  const o = orderFor(params.id, u);
+  if (o.buyer_id !== u.id) throw forbidden('Chỉ người mua mới được khiếu nại');
+  if (!['paid_escrow', 'delivered'].includes(o.status)) throw bad('Đơn không thể khiếu nại ở trạng thái này');
+  const reason = str(body.reason, 'Lý do khiếu nại', { min: 10, max: 2000 });
+  Object.assign(byId('orders', o.id), { status: 'disputed', dispute_reason: reason });
+  return loadOrder(o.id);
+});
+r.post('/api/market/orders/:id/cancel', ({ params, requireUser }) => {
+  const u = requireUser();
+  const o = orderFor(params.id, u);
+  if (o.seller_id !== u.id) throw forbidden('Chỉ người bán mới được huỷ đơn (người mua vui lòng gửi khiếu nại)');
+  if (o.status !== 'paid_escrow') throw bad('Chỉ huỷ được đơn chưa giao vé');
+  refundBuyer(o.id, 'cancelled', 'Người bán huỷ đơn');
+  return loadOrder(o.id);
+});
+r.post('/api/market/orders/:id/messages', ({ params, body, requireUser }) => {
+  const u = requireUser();
+  const o = orderFor(params.id, u);
+  insert('messages', { order_id: o.id, sender_id: u.id, body: str(body.body, 'Nội dung', { max: 2000 }) });
+  return { status: 201, data: { ok: true } };
+});
+r.post('/api/market/orders/:id/review', ({ params, body, requireUser }) => {
+  const u = requireUser();
+  const o = orderFor(params.id, u);
+  if (o.buyer_id !== u.id) throw forbidden();
+  if (o.status !== 'completed') throw bad('Chỉ đánh giá được đơn đã hoàn tất');
+  if (o.review) throw bad('Bạn đã đánh giá đơn này');
+  const rating = int(body.rating, 'Số sao', { min: 1, max: 5 });
+  const comment = str(body.comment, 'Nhận xét', { required: false, max: 1000 }) || '';
+  insert('order_reviews', { order_id: o.id, seller_id: o.seller_id, rating, comment });
+  return { status: 201, data: loadOrder(o.id) };
+});
+
+// Quản trị
+const PAID = ['paid', 'confirmed', 'completed'];
+r.get('/api/admin/stats', ({ requireAdmin }) => {
+  requireAdmin();
+  const paid = S.bookings.filter((b) => PAID.includes(b.status));
+  const paidIds = new Set(paid.map((b) => b.id));
+  const byType = {};
+  for (const i of S.booking_items.filter((x) => paidIds.has(x.booking_id))) {
+    byType[i.type] ??= { type: i.type, revenue: 0, items: 0 };
+    byType[i.type].revenue += i.subtotal; byType[i.type].items += 1;
+  }
+  const since = daysFromNow(-30);
+  const daily = {};
+  for (const b of paid.filter((x) => x.created_at.slice(0, 10) >= since)) {
+    const d = b.created_at.slice(0, 10);
+    daily[d] ??= { d, revenue: 0, n: 0 };
+    daily[d].revenue += b.total; daily[d].n += 1;
+  }
+  const done = S.orders.filter((o) => o.status === 'completed');
+  return {
+    users: S.users.length,
+    products: S.products.filter((p) => p.active).length,
+    bookings: S.bookings.length,
+    pending_bookings: S.bookings.filter((b) => b.status === 'pending').length,
+    revenue: paid.reduce((s, b) => s + b.total, 0),
+    paid_bookings: paid.length,
+    revenue_by_type: Object.values(byType),
+    revenue_daily: Object.values(daily).sort((a, b) => a.d.localeCompare(b.d)),
+    market: {
+      active_listings: S.listings.filter((l) => l.status === 'active').length,
+      pending_review: S.listings.filter((l) => l.status === 'pending_review').length,
+      completed_orders: done.length,
+      gmv: done.reduce((s, o) => s + o.amount, 0),
+      fees: done.reduce((s, o) => s + o.fee, 0),
+      escrow_balance: S.orders.filter((o) => ['paid_escrow', 'delivered', 'disputed'].includes(o.status)).reduce((s, o) => s + o.amount, 0),
+      disputes: S.orders.filter((o) => o.status === 'disputed').length,
+    },
+  };
+});
+function productFields(body, current = {}) {
+  const v = { ...current, ...body };
+  return {
+    type: oneOf(v.type, 'Loại', TYPES),
+    title: str(v.title, 'Tên', { min: 3, max: 200 }),
+    location: str(v.location, 'Địa điểm', { max: 150 }),
+    description: str(v.description, 'Mô tả', { required: false, max: 5000 }) || '',
+    price: int(v.price, 'Giá', { min: 0, max: 1e10 }),
+    unit: str(v.unit || 'đêm', 'Đơn vị', { max: 20 }),
+    icon: str(v.icon || '🏨', 'Biểu tượng', { max: 8 }),
+    stock: int(v.stock ?? 10, 'Tồn kho', { min: 0, max: 100000 }),
+    active: !(v.active === false || v.active === 0),
+    featured: v.featured === true || v.featured === 1,
+    attrs: typeof v.attrs === 'string' ? JSON.parse(v.attrs || '{}') : (v.attrs || {}),
+  };
+}
+r.get('/api/admin/products', ({ requireAdmin }) => { requireAdmin(); return S.products.slice().sort(desc).map(pub); });
+r.post('/api/admin/products', ({ body, requireAdmin }) => {
+  requireAdmin();
+  return { status: 201, data: pub(insert('products', { ...productFields(body), rating: 0, reviews_count: 0 })) };
+});
+r.patch('/api/admin/products/:id', ({ params, body, requireAdmin }) => {
+  requireAdmin();
+  const cur = byId('products', params.id);
+  if (!cur) throw notFound();
+  Object.assign(cur, productFields(body, clone(cur)));
+  return pub(cur);
+});
+r.delete('/api/admin/products/:id', ({ params, requireAdmin }) => { requireAdmin(); const p = byId('products', params.id); if (p) p.active = false; return { ok: true }; });
+r.get('/api/admin/bookings', ({ query, requireAdmin }) => {
+  requireAdmin();
+  return S.bookings.filter((b) => !query.status || b.status === query.status).sort(desc).slice(0, 500)
+    .map((b) => ({ ...loadBooking(b.id), user: publicUser(byId('users', b.user_id)) }));
+});
+r.patch('/api/admin/bookings/:id', ({ params, body, requireAdmin }) => {
+  requireAdmin();
+  const b = byId('bookings', params.id);
+  if (!b) throw notFound();
+  const status = oneOf(body.status, 'Trạng thái', ['paid', 'confirmed', 'completed', 'cancelled']);
+  const allowed = { pending: ['paid', 'confirmed', 'cancelled'], paid: ['confirmed', 'completed', 'cancelled'], confirmed: ['paid', 'completed', 'cancelled'], completed: [], cancelled: [] };
+  if (!allowed[b.status].includes(status)) throw bad(`Không thể chuyển từ "${b.status}" sang "${status}"`);
+  if (status === 'cancelled') cancelBooking(b);
+  else {
+    const markPaid = status === 'paid' || (b.status === 'pending' && status !== 'confirmed');
+    b.status = status;
+    if (markPaid) b.paid_at ??= now();
+  }
+  return loadBooking(b.id);
+});
+r.get('/api/admin/listings', ({ query, requireAdmin }) => {
+  requireAdmin();
+  return S.listings.filter((l) => !query.status || l.status === query.status).sort(desc).slice(0, 500).map((l) => ({ ...clone(l), seller_name: userName(l.seller_id) }));
+});
+r.patch('/api/admin/listings/:id', ({ params, body, requireAdmin }) => {
+  requireAdmin();
+  const status = oneOf(body.status, 'Trạng thái', ['active', 'rejected', 'closed']);
+  const l = byId('listings', params.id);
+  if (!l) throw notFound();
+  l.status = status === 'active' && l.quantity === 0 ? 'sold_out' : status;
+  return clone(l);
+});
+r.get('/api/admin/orders', ({ query, requireAdmin }) => {
+  requireAdmin();
+  return S.orders.filter((o) => !query.status || o.status === query.status).sort(desc).slice(0, 500).map((o) => loadOrder(o.id));
+});
+r.post('/api/admin/orders/:id/resolve', ({ params, body, requireAdmin }) => {
+  requireAdmin();
+  const o = loadOrder(params.id);
+  if (!o) throw notFound();
+  if (o.status !== 'disputed') throw bad('Chỉ xử lý được đơn đang khiếu nại');
+  const decision = oneOf(body.decision, 'Quyết định', ['refund', 'release']);
+  const note = str(body.note, 'Ghi chú xử lý', { required: false, max: 1000 }) || '';
+  if (decision === 'refund') refundBuyer(o.id, 'refunded', `Admin hoàn tiền người mua. ${note}`.trim());
+  else releaseToSeller(o.id, `Admin giải ngân cho người bán. ${note}`.trim());
+  return loadOrder(o.id);
+});
+r.get('/api/admin/users', ({ requireAdmin }) => { requireAdmin(); return S.users.slice().sort(desc).map(publicUser); });
+r.post('/api/admin/users/:id/adjust-wallet', ({ params, body, requireAdmin }) => {
+  requireAdmin();
+  const amount = int(body.amount, 'Số tiền', { min: -1e10, max: 1e10 });
+  const note = str(body.note, 'Lý do', { min: 3, max: 300 });
+  return { balance: walletChange(Number(params.id), amount, 'admin_adjust', null, note) };
+});
+
+// ---------- xử lý một yêu cầu, giống server/index.js ----------
+function handle(method, url, headers, bodyText) {
+  const u = new URL(url, 'http://demo.local');
+  const query = Object.fromEntries(u.searchParams);
+  const m = r.match(method, u.pathname);
+  if (!m) return { status: 404, data: { error: 'API không tồn tại' } };
+  if (m.methodNotAllowed) return { status: 405, data: { error: 'Phương thức không được hỗ trợ' } };
+  const auth = headers.Authorization || headers.authorization || '';
+  const token = auth.startsWith('Bearer ') ? auth.slice(7) : null;
+  const snapshot = method === 'GET' ? null : JSON.stringify(S);
+  try {
+    autoRelease();
+    S.sessions = S.sessions.filter((s) => s.expires_at > Date.now());
+    const sess = token && S.sessions.find((s) => s.token === token);
+    const user = sess ? byId('users', sess.user_id) : null;
+    const requireUser = () => { if (!user) throw new HttpError(401, 'Vui lòng đăng nhập'); return user; };
+    const requireAdmin = () => { const x = requireUser(); if (x.role !== 'admin') throw forbidden(); return x; };
+    let body = {};
+    if (bodyText) { try { body = JSON.parse(bodyText); } catch { throw bad('JSON không hợp lệ'); } }
+    const out = m.handler({ params: m.params, query, body, token, user, requireUser, requireAdmin });
+    save();
+    return out && out.status && out.data !== undefined ? out : { status: 200, data: out };
+  } catch (e) {
+    if (snapshot) S = JSON.parse(snapshot); // huỷ toàn bộ thay đổi, như ROLLBACK
+    if (e instanceof HttpError) return { status: e.status, data: { error: e.message } };
+    console.error(e);
+    return { status: 500, data: { error: 'Lỗi máy chủ, vui lòng thử lại' } };
+  }
+}
+const call = (method, path, body, token) => handle(method, '/api' + path, token ? { Authorization: 'Bearer ' + token } : {}, body ? JSON.stringify(body) : '');
+
+// ---------- dữ liệu mẫu ----------
+function seed() {
+  const plain = window.HP_DEMO_PLAIN; // chỉ dữ liệu mẫu gốc, dùng khi chạy lại bộ test API trên máy chủ giả lập
+  S = { seq: {} };
+  for (const t of TABLES) S[t] = [];
+  const admin = insert('users', { name: 'Quản trị viên', email: 'admin@hongphuc.vn', phone: '0900000000', password: 'admin123', role: 'admin', wallet: 0 });
+  const buyer = insert('users', { name: 'Nguyễn Văn Khách', email: 'khach@hongphuc.vn', phone: '0911111111', password: 'khach123', role: 'customer', wallet: 20000000 });
+  const seller = insert('users', { name: 'Trần Thị Bán', email: 'ban@hongphuc.vn', phone: '0922222222', password: 'ban123', role: 'customer', wallet: 0 });
+  void admin;
+  insert('wallet_tx', { user_id: buyer.id, amount: 20000000, balance_after: 20000000, kind: 'topup', ref: null, note: 'Số dư khởi tạo (demo)' });
+  PRODUCTS.forEach((p, i) => insert('products', { ...p, featured: !!p.featured, active: true, reviews_count: 20 + ((i * 37) % 300) }));
+  // Ngày dùng vé tính từ hôm nay để bản demo luôn còn hạn
+  const offsets = [13, 114, 34, 17, 24, 69, 205, 144];
+  LISTINGS.forEach(([category, title, location, , orig, price, qty, attrs, description], i) => insert('listings', {
+    seller_id: seller.id, category, title, location, use_date: daysFromNow(offsets[i] ?? 30), original_price: orig, price, quantity: qty,
+    allow_offers: true, status: 'active', attrs, description, views: 0 }));
+  S.coupons.push({ code: 'CHAOMUNG10', percent: 10, max_discount: 500000, min_total: 1000000, active: true });
+  S.coupons.push({ code: 'HE2027', percent: 15, max_discount: 1500000, min_total: 5000000, active: true });
+
+  if (plain) { save(); return; }
+  // Một ít hoạt động sẵn để các trang không trống, tạo qua chính các API ở trên
+  const tk = (email, password) => call('POST', '/auth/login', { email, password }).data.token;
+  const kt = tk('khach@hongphuc.vn', 'khach123');
+  const bt = tk('ban@hongphuc.vn', 'ban123');
+  const contact = { name: 'Nguyễn Văn Khách', phone: '0911111111' };
+  call('POST', '/bookings', { items: [{ product_id: 7, qty: 1, start_date: daysFromNow(10), end_date: daysFromNow(12) }], payment_method: 'wallet', contact }, kt);
+  call('POST', '/bookings', { items: [{ product_id: 12, qty: 2, start_date: daysFromNow(20) }], payment_method: 'bank_transfer', coupon: 'HE2027', contact }, kt);
+  const ord = call('POST', '/market/listings/5/buy', { qty: 2 }, kt).data;
+  call('POST', `/market/orders/${ord.id}/deliver`, { delivery_info: 'Mã vé: CD-A12, CD-A13. Đã chuyển nhượng qua app BTC tới email của bạn.' }, bt);
+  call('POST', `/market/orders/${ord.id}/messages`, { body: 'Mình đã chuyển vé, bạn kiểm tra giúp nhé!' }, bt);
+  const done = call('POST', '/market/listings/8/buy', { qty: 1 }, kt).data;
+  call('POST', `/market/orders/${done.id}/deliver`, { delivery_info: 'Mã QR vé: VPNT-55821 (gửi kèm ảnh qua chat).' }, bt);
+  call('POST', `/market/orders/${done.id}/confirm`, null, kt);
+  call('POST', `/market/orders/${done.id}/review`, { rating: 5, comment: 'Giao vé nhanh, vé dùng tốt.' }, kt);
+  call('POST', '/market/listings/2/offers', { price: 3600000, qty: 1, message: 'Bớt chút được không bạn?' }, kt);
+  call('POST', '/market/listings', { category: 'flight', title: 'Vé HAN → DAD cuối tuần (bán cao hơn giá gốc)', location: 'Hà Nội → Đà Nẵng',
+    use_date: daysFromNow(40), original_price: 900000, price: 1300000, quantity: 1, description: 'Tin mẫu chờ admin duyệt vì giá cao hơn giá gốc.' }, bt);
+  for (const t of [kt, bt]) call('POST', '/auth/logout', null, t);
+  save();
+}
+
+function resetDemo() { try { localStorage.removeItem(DB_KEY); } catch { /* bỏ qua */ } seed(); }
+
+S = load();
+if (!S) seed();
+
+// Chặn fetch('/api/...') của app.js và trả lời bằng máy chủ giả lập
+const realFetch = window.fetch.bind(window);
+window.fetch = async (input, opts = {}) => {
+  const url = typeof input === 'string' ? input : input.url;
+  if (!url.startsWith('/api')) return realFetch(input, opts);
+  await new Promise((res) => setTimeout(res, 60));
+  const out = handle((opts.method || 'GET').toUpperCase(), url, opts.headers || {}, opts.body || '');
+  return new Response(JSON.stringify(out.data), { status: out.status, headers: { 'Content-Type': 'application/json' } });
+};
+window.HP_DEMO = { handle, reset: resetDemo, login: (email, password) => call('POST', '/auth/login', { email, password }).data };
+
+}
+</script>
+<script>
+/* Hồng Phúc Booking — SPA (website + PWA app). Không phụ thuộc thư viện ngoài. */
+'use strict';
+
+// ================= Tiện ích =================
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const money = (n) => (Number(n) || 0).toLocaleString('vi-VN') + 'đ';
+const fmtDate = (d) => (d ? new Date(d.length === 10 ? d + 'T00:00:00' : d.replace(' ', 'T') + 'Z').toLocaleDateString('vi-VN') : '');
+const fmtDT = (d) => (d ? new Date(d.replace(' ', 'T') + 'Z').toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' }) : '');
+const isoDay = (offset = 0) => new Date(Date.now() + offset * 86400000).toISOString().slice(0, 10);
+const nights = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
+const stars = (r) => '★'.repeat(Math.round(r || 0)) + '☆'.repeat(5 - Math.round(r || 0));
+
+const TYPE = { hotel: 'Khách sạn', homestay: 'Homestay', tour: 'Tour du lịch', flight: 'Vé máy bay', service: 'Dịch vụ' };
+const TYPE_ICON = { hotel: '🏨', homestay: '🏡', tour: '🧳', flight: '✈️', service: '🛎️' };
+const CAT = { flight: 'Vé máy bay', hotel: 'Voucher khách sạn', homestay: 'Phòng homestay', tour: 'Suất tour', event: 'Vé sự kiện', service: 'Voucher dịch vụ' };
+const CAT_ICON = { flight: '✈️', hotel: '🏨', homestay: '🏡', tour: '🧳', event: '🎫', service: '🎟️' };
+const PAY = { wallet: 'Ví Hồng Phúc Booking', card: 'Thẻ / QR (cổng thanh toán)', bank_transfer: 'Chuyển khoản ngân hàng', pay_at_property: 'Thanh toán tại nơi lưu trú' };
+const BSTATUS = {
+  pending: ['Chờ thanh toán', 's-warn'], paid: ['Đã thanh toán', 's-info'], confirmed: ['Đã xác nhận', 's-ok'],
+  completed: ['Hoàn thành', 's-ok'], cancelled: ['Đã huỷ', 's-mute'],
+};
+const OSTATUS = {
+  paid_escrow: ['Đã ký quỹ – chờ giao vé', 's-warn'], delivered: ['Đã giao vé – chờ xác nhận', 's-info'],
+  completed: ['Hoàn tất', 's-ok'], disputed: ['Đang khiếu nại', 's-err'], refunded: ['Đã hoàn tiền', 's-mute'], cancelled: ['Đã huỷ', 's-mute'],
+};
+const LSTATUS = {
+  active: ['Đang bán', 's-ok'], pending_review: ['Chờ duyệt', 's-warn'], sold_out: ['Hết vé', 's-mute'], closed: ['Đã đóng', 's-mute'], rejected: ['Bị từ chối', 's-err'],
+};
+const OFSTATUS = { pending: ['Chờ phản hồi', 's-warn'], accepted: ['Được chấp nhận', 's-ok'], rejected: ['Bị từ chối', 's-err'], withdrawn: ['Đã rút', 's-mute'], used: ['Đã mua', 's-info'] };
+const pill = (map, k) => `<span class="pill ${(map[k] || ['', 's-mute'])[1]}">${esc((map[k] || [k])[0])}</span>`;
+
+// ================= Trạng thái =================
+const state = {
+  token: localStorage.getItem('vt_token'),
+  user: null,
+  cart: JSON.parse(localStorage.getItem('vt_cart') || '[]'),
+  marketCfg: null,
+};
+function saveCart() { localStorage.setItem('vt_cart', JSON.stringify(state.cart)); renderCartCount(); }
+function renderCartCount() {
+  const el = $('#cartCount');
+  el.textContent = state.cart.length;
+  el.classList.toggle('hide', state.cart.length === 0);
+}
+
+// Danh mục công khai: gửi không kèm token để service worker được phép lưu lại xem khi mất mạng
+const PUBLIC_GET = /^\/(products(\/\d+)?|locations|airports|market\/listings|market\/config)(\?|$)/;
+async function api(path, { method = 'GET', body } = {}) {
+  const auth = state.token && !(method === 'GET' && PUBLIC_GET.test(path));
+  let res;
+  try {
+    res = await fetch('/api' + path, {
+      method,
+      headers: { 'Content-Type': 'application/json', ...(auth ? { Authorization: 'Bearer ' + state.token } : {}) },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+  } catch {
+    throw new Error(navigator.onLine === false ? 'Bạn đang ngoại tuyến. Vui lòng kết nối mạng và thử lại.' : 'Không kết nối được máy chủ. Vui lòng thử lại.');
+  }
+  const data = await res.json().catch(() => ({}));
+  if (res.status === 401 && state.token) { setSession(null, null); }
+  if (!res.ok) throw new Error(data.error || 'Có lỗi xảy ra');
+  return data;
+}
+
+function setSession(token, user) {
+  state.token = token;
+  state.user = user;
+  if (token) localStorage.setItem('vt_token', token); else localStorage.removeItem('vt_token');
+  renderUserBox();
+}
+
+async function refreshMe() {
+  if (!state.token) return;
+  try { state.user = await api('/me'); } catch { setSession(null, null); }
+  renderUserBox();
+}
+
+function renderUserBox() {
+  const u = state.user;
+  $('#userBox').innerHTML = u
+    ? `${u.role === 'admin' ? '<a class="btn sm" href="#/admin">⚙️ Quản trị</a> ' : ''}<a class="btn sm uname" href="#/profile">👤 <span>${esc(u.name)}</span><em> · ${money(u.wallet)}</em></a>`
+    : '<a class="btn sm pri" href="#/login">Đăng nhập</a>';
+}
+
+function toast(msg, err = false) {
+  const t = document.createElement('div');
+  t.className = 'toast' + (err ? ' err' : '');
+  t.textContent = msg;
+  $('#toast').appendChild(t);
+  setTimeout(() => t.remove(), 3200);
+}
+
+function modal(html, onMount) {
+  const bg = document.createElement('div');
+  bg.className = 'modal-bg';
+  bg.innerHTML = `<div class="modal">${html}</div>`;
+  bg.addEventListener('click', (e) => { if (e.target === bg || e.target.closest('[data-close]')) bg.remove(); });
+  document.body.appendChild(bg);
+  if (onMount) onMount(bg.firstElementChild, () => bg.remove());
+  return bg;
+}
+
+/** Bọc thao tác async có toast lỗi + khóa nút */
+async function act(btn, fn) {
+  if (btn) btn.disabled = true;
+  try { await fn(); } catch (e) { toast(e.message, true); } finally { if (btn && btn.isConnected) btn.disabled = false; }
+}
+
+/** Hộp thoại xác nhận / nhập liệu trong trang (thay confirm/prompt, vốn bị chặn trong khung nhúng). */
+function ask(message, { input = false, okText = 'Đồng ý', danger = false } = {}) {
+  return new Promise((resolve) => {
+    let done = false;
+    const bg = modal(`<p style="margin-top:0">${esc(message)}</p>
+      ${input ? '<div class="field"><textarea id="askIn" placeholder="Nhập ghi chú (không bắt buộc)"></textarea></div>' : ''}
+      <div class="row"><button class="btn ${danger ? 'danger' : 'pri'} grow" id="askOk">${esc(okText)}</button><button class="btn" id="askNo">Huỷ</button></div>`, (m, close) => {
+      $('#askOk', m).onclick = () => { done = true; const v = input ? $('#askIn', m).value : true; close(); resolve(v); };
+      $('#askNo', m).onclick = () => { done = true; close(); resolve(null); };
+    });
+    new MutationObserver((_, obs) => { if (!bg.isConnected) { obs.disconnect(); if (!done) resolve(null); } }).observe(document.body, { childList: true });
+  });
+}
+
+function formData(form) {
+  return Object.fromEntries(new FormData(form).entries());
+}
+
+function needLogin() {
+  if (state.user) return false;
+  sessionStorage.setItem('vt_after_login', location.hash);
+  location.hash = '#/login';
+  return true;
+}
+
+const app = () => $('#app');
+const view = (html) => { app().innerHTML = html; window.scrollTo(0, 0); };
+const empty = (icon, text, extra = '') => `<div class="empty"><span>${icon}</span>${esc(text)}${extra ? '<div style="margin-top:12px">' + extra + '</div>' : ''}</div>`;
+
+// ================= Thành phần =================
+function productCard(p) {
+  const a = p.attrs || {};
+  let sub = esc(p.location);
+  if (p.type === 'flight') sub = `${esc(a.airline)} · ${esc(a.depart)} → ${esc(a.arrive)}`;
+  if (p.type === 'tour') sub = `${a.days} ngày · Khởi hành ${esc(a.departure)}`;
+  if (p.type === 'hotel') sub = `${'⭐'.repeat(a.stars || 0)} · ${esc(p.location)}`;
+  return `<a class="pcard" href="#/p/${p.id}">
+    <div class="thumb t-${p.type}"><span class="tag">${TYPE[p.type]}</span>${esc(p.icon)}</div>
+    <div class="body">
+      <div class="title">${esc(p.title)}</div>
+      <div class="small mute">${sub}</div>
+      <div class="stars">${stars(p.rating)} <span class="mute">${p.rating} (${p.reviews_count})</span></div>
+      <div class="grow"></div>
+      <div class="price">${money(p.price)} <small>/ ${esc(p.unit)}</small></div>
+    </div></a>`;
+}
+
+function listingCard(l) {
+  const off = l.original_price > l.price ? Math.round((1 - l.price / l.original_price) * 100) : 0;
+  const t = l.category === 'event' || l.category === 'service' ? 'event' : l.category;
+  return `<a class="pcard" href="#/market/l/${l.id}">
+    <div class="thumb t-${t}"><span class="tag">${CAT[l.category]}</span>${off ? `<span class="off">-${off}%</span>` : ''}${CAT_ICON[l.category]}</div>
+    <div class="body">
+      <div class="title">${esc(l.title)}</div>
+      <div class="small mute">📍 ${esc(l.location || '—')}${l.use_date ? ' · 📅 ' + fmtDate(l.use_date) : ''}</div>
+      <div class="small mute">Người bán: ${esc(l.seller_name || '')} · Còn ${l.quantity}</div>
+      <div class="grow"></div>
+      <div>${l.original_price > l.price ? `<span class="strike">${money(l.original_price)}</span> ` : ''}<span class="price">${money(l.price)}</span></div>
+    </div></a>`;
+}
+
+// ================= Trang chủ =================
+async function pageHome() {
+  view(`
+  <section class="hero"><div class="wrap">
+    <h1>Đi muôn nơi, đặt một chạm 🌏</h1>
+    <p>Khách sạn · Homestay · Tour · Vé máy bay · Dịch vụ du lịch — và sàn mua bán vé an toàn có ký quỹ.</p>
+  </div></section>
+  <div class="wrap">
+    <div class="search-box">
+      <div class="stabs" id="stabs">
+        ${Object.keys(TYPE).map((k, i) => `<button data-t="${k}" class="${i === 0 ? 'on' : ''}">${TYPE_ICON[k]} ${TYPE[k]}</button>`).join('')}
+      </div>
+      <form class="sform" id="sform"></form>
+    </div>
+
+    <div class="section">
+      <div class="cats">
+        ${Object.keys(TYPE).map((k) => `<a class="cat" href="#/search?type=${k}"><span>${TYPE_ICON[k]}</span>${TYPE[k]}</a>`).join('')}
+        <a class="cat" href="#/market" style="color:var(--pri-d)"><span>🔁</span>Sàn vé pass</a>
+      </div>
+    </div>
+
+    <div class="section"><div class="section-h"><h2>🔥 Nổi bật</h2><a href="#/search">Xem tất cả →</a></div>
+      <div class="cards" id="featured"><div class="loading">Đang tải…</div></div></div>
+
+    <div class="section banner-v2">
+      <div class="grow"><h2>🔁 Sàn giao dịch vé – Phiên bản 2</h2>
+        <div>Pass lại vé máy bay, voucher khách sạn, suất tour, vé sự kiện. Tiền được sàn giữ ký quỹ đến khi bạn nhận vé.</div></div>
+      <a class="btn" href="#/market">Vào sàn</a><a class="btn" href="#/market/sell">Đăng bán vé</a>
+    </div>
+
+    <div class="section"><div class="section-h"><h2>🎫 Vé đang được pass trên sàn</h2><a href="#/market">Xem sàn →</a></div>
+      <div class="cards" id="mk"></div></div>
+
+    <div class="section grid3">
+      <div class="card"><h3>💳 Thanh toán linh hoạt</h3><div class="mute small">Ví Hồng Phúc Booking, thẻ/QR, chuyển khoản, hoặc trả tại nơi lưu trú.</div></div>
+      <div class="card"><h3>🛡️ Giao dịch an toàn</h3><div class="mute small">Sàn giữ tiền ký quỹ, chỉ giải ngân khi người mua xác nhận đã nhận vé.</div></div>
+      <div class="card"><h3>📱 Cài như ứng dụng</h3><div class="mute small">Thêm Hồng Phúc Booking vào màn hình chính điện thoại để dùng như app.</div></div>
+    </div>
+  </div>`);
+
+  const forms = {
+    hotel: `<div><label>Điểm đến</label><input name="location" placeholder="Đà Nẵng, Nha Trang…" list="locs"></div>
+      <div><label>Nhận phòng</label><input type="date" name="start" value="${isoDay(7)}"></div>
+      <div><label>Trả phòng</label><input type="date" name="end" value="${isoDay(9)}"></div>`,
+    tour: `<div><label>Bạn muốn đi đâu?</label><input name="q" placeholder="Hạ Long, Nhật Bản…"></div>
+      <div><label>Khởi hành</label><input type="date" name="start" value="${isoDay(14)}"></div>`,
+    flight: `<div><label>Điểm đi</label><select name="from" id="apFrom"><option value="">Bất kỳ</option></select></div>
+      <div><label>Điểm đến</label><select name="to" id="apTo"><option value="">Bất kỳ</option></select></div>
+      <div><label>Ngày bay</label><input type="date" name="start" value="${isoDay(10)}"></div>`,
+    service: `<div><label>Dịch vụ</label><input name="q" placeholder="Thuê xe, visa, bảo hiểm, SIM…"></div>`,
+  };
+  forms.homestay = forms.hotel;
+  let cur = 'hotel';
+  const renderForm = () => {
+    $('#sform').innerHTML = forms[cur] + '<datalist id="locs"></datalist><button class="btn acc">🔍 Tìm kiếm</button>';
+    api('/locations').then((ls) => { const d = $('#locs'); if (d) d.innerHTML = ls.map((l) => `<option value="${esc(l)}">`).join(''); });
+    if (cur === 'flight') api('/airports').then((aps) => {
+      const opts = aps.map((a) => `<option>${esc(a)}</option>`).join('');
+      $('#apFrom').insertAdjacentHTML('beforeend', opts); $('#apTo').insertAdjacentHTML('beforeend', opts);
+    });
+  };
+  renderForm();
+  $('#stabs').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    cur = b.dataset.t; $$('#stabs button').forEach((x) => x.classList.toggle('on', x === b)); renderForm();
+  });
+  $('#sform').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = formData(e.target);
+    const qs = new URLSearchParams({ type: cur });
+    for (const [k, v] of Object.entries(f)) if (v) qs.set(k, v);
+    location.hash = '#/search?' + qs;
+  });
+
+  const [feat, lst] = await Promise.all([api('/products?featured=1&limit=8'), api('/market/listings?limit=4')]);
+  $('#featured').innerHTML = feat.map(productCard).join('');
+  $('#mk').innerHTML = lst.slice(0, 4).map(listingCard).join('') || empty('🎫', 'Chưa có vé nào');
+}
+
+// ================= Tìm kiếm =================
+async function pageSearch(q) {
+  const type = q.get('type') || '';
+  view(`<div class="wrap page"><div class="layout">
+    <aside><form class="card sticky" id="filter">
+      <h3>Bộ lọc</h3>
+      <div class="field"><label>Loại dịch vụ</label><select name="type"><option value="">Tất cả</option>
+        ${Object.keys(TYPE).map((k) => `<option value="${k}" ${k === type ? 'selected' : ''}>${TYPE[k]}</option>`).join('')}</select></div>
+      <div class="field"><label>Từ khoá</label><input name="q" value="${esc(q.get('q') || '')}" placeholder="Tên, mô tả…"></div>
+      <div class="field"><label>Địa điểm</label><input name="location" value="${esc(q.get('location') || '')}"></div>
+      ${type === 'flight' ? `<div class="grid2 field"><div><label>Điểm đi</label><input name="from" value="${esc(q.get('from') || '')}" placeholder="HAN"></div>
+        <div><label>Điểm đến</label><input name="to" value="${esc(q.get('to') || '')}" placeholder="SGN"></div></div>` : ''}
+      <div class="grid2 field"><div><label>Giá từ</label><input type="number" name="min" value="${esc(q.get('min') || '')}"></div>
+        <div><label>Đến</label><input type="number" name="max" value="${esc(q.get('max') || '')}"></div></div>
+      <div class="field"><label>Sắp xếp</label><select name="sort">
+        ${[['', 'Phù hợp nhất'], ['price_asc', 'Giá thấp → cao'], ['price_desc', 'Giá cao → thấp'], ['rating', 'Đánh giá cao']].map(([v, t]) =>
+          `<option value="${v}" ${q.get('sort') === v ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
+      ${q.get('start') ? `<input type="hidden" name="start" value="${esc(q.get('start'))}">` : ''}
+      ${q.get('end') ? `<input type="hidden" name="end" value="${esc(q.get('end'))}">` : ''}
+      <button class="btn pri block">Áp dụng</button>
+    </form></aside>
+    <section><h1>${type ? TYPE_ICON[type] + ' ' + TYPE[type] : 'Tất cả dịch vụ'}</h1><div class="mute small" id="count"></div><br>
+      <div class="cards" id="results"><div class="loading">Đang tìm…</div></div></section>
+  </div></div>`);
+  $('#filter').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const qs = new URLSearchParams();
+    for (const [k, v] of Object.entries(formData(e.target))) if (v) qs.set(k, v);
+    location.hash = '#/search?' + qs;
+  });
+  const params = new URLSearchParams();
+  for (const k of ['type', 'q', 'location', 'min', 'max', 'sort', 'from', 'to']) if (q.get(k)) params.set(k, q.get(k));
+  const list = await api('/products?' + params);
+  $('#count').textContent = `${list.length} kết quả`;
+  // Lưu ngày đã chọn để điền sẵn ở trang chi tiết
+  if (q.get('start')) sessionStorage.setItem('vt_dates', JSON.stringify({ start: q.get('start'), end: q.get('end') }));
+  $('#results').innerHTML = list.map(productCard).join('') || empty('🔍', 'Không tìm thấy dịch vụ phù hợp');
+}
+
+// ================= Chi tiết sản phẩm =================
+async function pageProduct(id) {
+  const p = await api('/products/' + id);
+  const a = p.attrs || {};
+  const stay = p.type === 'hotel' || p.type === 'homestay';
+  const saved = JSON.parse(sessionStorage.getItem('vt_dates') || '{}');
+  const start = saved.start && saved.start >= isoDay(0) ? saved.start : isoDay(7);
+  const end = saved.end && saved.end > start ? saved.end : isoDay(stay ? 9 : 8);
+  const info = [];
+  if (p.type === 'hotel') info.push(['Hạng', '⭐'.repeat(a.stars || 0)], ['Loại phòng', a.room]);
+  if (p.type === 'homestay') info.push(['Chủ nhà', a.host], ['Sức chứa', `${a.guests} khách`]);
+  if (p.type === 'tour') info.push(['Thời gian', `${a.days} ngày`], ['Khởi hành từ', a.departure], ['Lịch khởi hành', a.schedule]);
+  if (p.type === 'flight') info.push(['Hãng', a.airline], ['Số hiệu', a.flight_no], ['Giờ bay', `${a.depart} → ${a.arrive}`], ['Hạng vé', a.class], ['Hành lý', a.baggage]);
+  if (p.type === 'service') info.push(['Loại', a.kind], ['Chi tiết', a.detail]);
+  const tags = a.amenities || a.includes || [];
+  const qtyLabel = { hotel: 'Số phòng', homestay: 'Số căn', tour: 'Số khách', flight: 'Số hành khách', service: 'Số lượng' }[p.type];
+
+  view(`<div class="wrap page"><div class="layout detail">
+    <section class="stack">
+      <div class="thumb hero-thumb t-${p.type}">${esc(p.icon)}</div>
+      <div><span class="chip">${TYPE[p.type]}</span><span class="chip">📍 ${esc(p.location)}</span></div>
+      <h1>${esc(p.title)}</h1>
+      <div class="stars">${stars(p.rating)} <span class="mute">${p.rating} · ${p.reviews_count} đánh giá</span></div>
+      <p>${esc(p.description)}</p>
+      <div class="card"><dl class="kv">${info.filter((x) => x[1]).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+        ${tags.length ? `<div style="margin-top:12px">${tags.map((t) => `<span class="chip">✓ ${esc(t)}</span>`).join('')}</div>` : ''}</div>
+      <div class="card"><h3>Đánh giá của khách</h3>
+        ${p.reviews.length ? p.reviews.map((r) => `<div class="list-item"><div class="grow"><strong>${esc(r.name)}</strong> <span class="stars">${stars(r.rating)}</span>
+          <div class="small">${esc(r.comment)}</div><div class="small mute">${fmtDate(r.created_at)}</div></div></div>`).join('') : '<div class="mute small">Chưa có đánh giá.</div>'}
+        <div id="reviewBox"></div>
+      </div>
+      ${p.related.length ? `<h2>Có thể bạn thích</h2><div class="cards">${p.related.map(productCard).join('')}</div>` : ''}
+    </section>
+    <aside><form class="card sticky" id="bookForm">
+      <div class="price" style="font-size:1.5rem">${money(p.price)} <small>/ ${esc(p.unit)}</small></div>
+      ${['tour', 'flight', 'service'].includes(p.type) ? `<div class="small mute">Còn ${p.stock} chỗ</div>` : ''}<br>
+      ${stay ? `<div class="grid2 field"><div><label>Nhận phòng</label><input type="date" name="start_date" value="${start}" min="${isoDay(0)}" required></div>
+        <div><label>Trả phòng</label><input type="date" name="end_date" value="${end}" min="${isoDay(1)}" required></div></div>`
+      : `<div class="field"><label>${p.type === 'flight' ? 'Ngày bay' : p.type === 'tour' ? 'Ngày khởi hành' : 'Ngày sử dụng'}</label>
+        <input type="date" name="start_date" value="${start}" min="${isoDay(0)}" ${p.type === 'service' ? '' : 'required'}></div>`}
+      <div class="field"><label>${qtyLabel}</label><input type="number" name="qty" value="1" min="1" max="50" required></div>
+      <div class="row between"><span class="mute" id="calcLabel"></span><strong class="price" id="calc"></strong></div><br>
+      <button class="btn acc block" name="now">Đặt ngay</button>
+      <button type="button" class="btn block" id="addCart" style="margin-top:8px">🛒 Thêm vào giỏ</button>
+      <div class="small mute" style="margin-top:10px">✓ Xác nhận tức thì · ✓ Hỗ trợ 24/7</div>
+    </form></aside>
+  </div></div>`);
+
+  const form = $('#bookForm');
+  const line = () => {
+    const f = formData(form);
+    const qty = Math.max(1, Number(f.qty) || 1);
+    const n = stay ? nights(f.start_date, f.end_date) : 1;
+    return { product_id: p.id, title: p.title, type: p.type, icon: p.icon, unit: p.unit, price: p.price, qty, nights: n,
+      start_date: f.start_date || null, end_date: stay ? f.end_date : null, subtotal: p.price * qty * Math.max(n, 0) };
+  };
+  const recalc = () => {
+    const l = line();
+    $('#calcLabel').textContent = stay ? `${l.qty} × ${l.nights} đêm` : `${l.qty} × ${money(p.price)}`;
+    $('#calc').textContent = l.nights > 0 ? money(l.subtotal) : '—';
+  };
+  form.addEventListener('input', recalc); recalc();
+  const valid = (l) => {
+    if (stay && l.nights < 1) { toast('Ngày trả phòng phải sau ngày nhận phòng', true); return false; }
+    return form.reportValidity();
+  };
+  $('#addCart').onclick = () => { const l = line(); if (!valid(l)) return; state.cart.push(l); saveCart(); toast('Đã thêm vào giỏ hàng'); };
+  form.addEventListener('submit', (e) => {
+    e.preventDefault(); const l = line(); if (!valid(l)) return;
+    state.cart.push(l); saveCart(); location.hash = '#/checkout';
+  });
+
+  if (state.user) {
+    $('#reviewBox').innerHTML = `<details style="margin-top:12px"><summary class="small" style="cursor:pointer">✍️ Viết đánh giá (dành cho khách đã sử dụng)</summary>
+      <form id="rv" style="margin-top:8px"><div class="field"><select name="rating">${[5, 4, 3, 2, 1].map((n) => `<option value="${n}">${'★'.repeat(n)}</option>`).join('')}</select></div>
+      <div class="field"><textarea name="comment" placeholder="Chia sẻ trải nghiệm của bạn"></textarea></div><button class="btn sm pri">Gửi đánh giá</button></form></details>`;
+    $('#rv').addEventListener('submit', (e) => {
+      e.preventDefault(); const f = formData(e.target);
+      act(e.submitter, async () => { await api(`/products/${p.id}/reviews`, { method: 'POST', body: { rating: Number(f.rating), comment: f.comment } }); toast('Cảm ơn bạn đã đánh giá!'); route(); });
+    });
+  }
+}
+
+// ================= Giỏ hàng & thanh toán =================
+function cartLines(editable) {
+  return state.cart.map((l, i) => `<div class="list-item">
+    <div class="ico t-${l.type}">${esc(l.icon)}</div>
+    <div class="grow"><strong>${esc(l.title)}</strong>
+      <div class="small mute">${TYPE[l.type]} · ${l.end_date ? `${fmtDate(l.start_date)} → ${fmtDate(l.end_date)} (${l.nights} đêm)` : l.start_date ? fmtDate(l.start_date) : ''} · SL ${l.qty}</div></div>
+    <strong>${money(l.subtotal)}</strong>
+    ${editable ? `<button class="btn sm ghost danger" data-rm="${i}" title="Xoá">✕</button>` : ''}</div>`).join('');
+}
+const cartTotal = () => state.cart.reduce((s, l) => s + l.subtotal, 0);
+
+function pageCart() {
+  if (!state.cart.length) return view(`<div class="wrap page">${empty('🛒', 'Giỏ hàng đang trống', '<a class="btn pri" href="#/search">Khám phá dịch vụ</a>')}</div>`);
+  view(`<div class="wrap page"><h1>🛒 Giỏ hàng</h1><div class="layout detail">
+    <div class="card" id="lines">${cartLines(true)}</div>
+    <aside class="card"><div class="row between"><span>Tạm tính</span><strong class="price">${money(cartTotal())}</strong></div><br>
+      <a class="btn acc block" href="#/checkout">Tiến hành thanh toán</a></aside></div></div>`);
+  $('#lines').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-rm]'); if (!b) return;
+    state.cart.splice(Number(b.dataset.rm), 1); saveCart(); pageCart();
+  });
+}
+
+function pageCheckout() {
+  if (needLogin()) return;
+  if (!state.cart.length) return pageCart();
+  const u = state.user;
+  let discount = 0;
+  let coupon = '';
+  view(`<div class="wrap page"><h1>Thanh toán</h1><form class="layout detail" id="co">
+    <section class="stack">
+      <div class="card"><h3>Thông tin liên hệ</h3><div class="grid3">
+        <div><label>Họ tên</label><input name="name" value="${esc(u.name)}" required></div>
+        <div><label>Điện thoại</label><input name="phone" value="${esc(u.phone || '')}" required minlength="8"></div>
+        <div><label>Email</label><input name="email" type="email" value="${esc(u.email)}"></div></div>
+        <div class="field" style="margin-top:12px"><label>Yêu cầu đặc biệt</label><textarea name="note" placeholder="VD: phòng tầng cao, ăn chay, đón sân bay…"></textarea></div></div>
+      <div class="card"><h3>Phương thức thanh toán</h3>
+        ${Object.entries(PAY).map(([k, v], i) => `<label class="list-item" style="cursor:pointer;color:var(--ink);font-weight:500">
+          <input type="radio" name="payment_method" value="${k}" ${i === 0 ? 'checked' : ''} style="width:auto">
+          <span class="grow">${v}${k === 'wallet' ? ` <span class="mute small">(số dư ${money(u.wallet)})</span>` : ''}
+          ${k === 'pay_at_property' ? '<span class="mute small"> – giữ chỗ, trả khi nhận dịch vụ</span>' : ''}</span></label>`).join('')}</div>
+      <div class="card"><h3>Dịch vụ đã chọn</h3>${cartLines(false)}</div>
+    </section>
+    <aside class="card sticky stack">
+      <div class="row"><input name="coupon" placeholder="Mã giảm giá (VD: CHAOMUNG10)" class="grow" style="width:auto"><button type="button" class="btn" id="applyC">Áp dụng</button></div>
+      <div class="row between"><span>Tạm tính</span><span>${money(cartTotal())}</span></div>
+      <div class="row between"><span>Giảm giá</span><span id="disc">0đ</span></div>
+      <div class="row between"><strong>Tổng thanh toán</strong><strong class="price" id="tot">${money(cartTotal())}</strong></div>
+      <button class="btn acc block">Xác nhận đặt chỗ</button>
+      <div class="small mute">Bằng việc đặt chỗ, bạn đồng ý với điều khoản & chính sách huỷ của Hồng Phúc Booking.</div>
+    </aside></form></div>`);
+
+  $('#applyC').onclick = (e) => act(e.target, async () => {
+    const code = $('[name=coupon]').value.trim();
+    const r = await api('/coupons/check', { method: 'POST', body: { code, total: cartTotal() } });
+    discount = r.discount; coupon = r.coupon;
+    $('#disc').textContent = '-' + money(discount); $('#tot').textContent = money(cartTotal() - discount);
+    toast(`Áp dụng mã ${coupon} thành công`);
+  });
+  $('#co').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = formData(e.target);
+    act(e.submitter, async () => {
+      const b = await api('/bookings', { method: 'POST', body: {
+        items: state.cart.map(({ product_id, qty, start_date, end_date }) => ({ product_id, qty, start_date, end_date })),
+        contact: { name: f.name, phone: f.phone, email: f.email }, note: f.note, payment_method: f.payment_method, coupon: coupon || f.coupon || undefined,
+      } });
+      state.cart = []; saveCart(); await refreshMe();
+      toast('Đặt chỗ thành công! Mã đơn ' + b.code);
+      location.hash = '#/booking/' + b.id;
+    });
+  });
+}
+
+async function pageBooking(id) {
+  if (needLogin()) return;
+  const b = await api('/bookings/' + id);
+  const bank = b.payment_method === 'bank_transfer' && b.status === 'pending';
+  view(`<div class="wrap page"><div class="card stack" style="max-width:760px;margin:0 auto">
+    <div class="row between"><h1 style="margin:0">Đơn ${esc(b.code)}</h1>${pill(BSTATUS, b.status)}</div>
+    <div class="mute small">Đặt lúc ${fmtDT(b.created_at)} · ${PAY[b.payment_method]}</div>
+    ${bank ? `<div class="notice">🏦 Vui lòng chuyển khoản <strong>${money(b.total)}</strong> tới STK <strong>0123456789 – Ngân hàng VCB – CTY HONG PHUC BOOKING</strong>, nội dung <strong>${esc(b.code)}</strong>. Đơn sẽ được xác nhận khi nhận được tiền.</div>` : ''}
+    <div>${b.items.map((i) => `<div class="list-item"><div class="ico t-${i.type}">${TYPE_ICON[i.type]}</div><div class="grow"><strong>${esc(i.title)}</strong>
+      <div class="small mute">${i.end_date ? `${fmtDate(i.start_date)} → ${fmtDate(i.end_date)} · ${i.nights} đêm` : fmtDate(i.start_date)} · SL ${i.qty} × ${money(i.unit_price)}</div></div>
+      <strong>${money(i.subtotal)}</strong></div>`).join('')}</div>
+    ${b.discount ? `<div class="row between"><span>Giảm giá (${esc(b.coupon)})</span><span>-${money(b.discount)}</span></div>` : ''}
+    <div class="row between"><strong>Tổng</strong><strong class="price">${money(b.total)}</strong></div>
+    <dl class="kv"><dt>Liên hệ</dt><dd>${esc(b.contact.name)} · ${esc(b.contact.phone)} ${esc(b.contact.email || '')}</dd>${b.note ? `<dt>Ghi chú</dt><dd>${esc(b.note)}</dd>` : ''}</dl>
+    <div class="row">
+      ${b.status === 'pending' && b.payment_method === 'card' ? '<button class="btn acc" id="pay">💳 Thanh toán ngay</button>' : ''}
+      ${b.status === 'pending' && b.payment_method === 'wallet' ? '<button class="btn acc" id="pay">👛 Thanh toán bằng ví</button>' : ''}
+      ${['pending', 'paid', 'confirmed'].includes(b.status) ? '<button class="btn danger" id="cancel">Huỷ đơn</button>' : ''}
+      <a class="btn" href="#/account">← Đơn của tôi</a>
+    </div></div></div>`);
+  const pay = $('#pay');
+  if (pay) pay.onclick = () => {
+    if (b.payment_method === 'card') {
+      modal(`<h2>💳 Cổng thanh toán (demo)</h2><p class="mute small">Bản demo mô phỏng cổng thanh toán. Khi triển khai thật sẽ chuyển sang VNPay / MoMo / Stripe.</p>
+        <div class="field"><label>Số thẻ</label><input value="4111 1111 1111 1111"></div><div class="grid2 field"><input value="12/29"><input value="123"></div>
+        <button class="btn acc block" id="doPay">Thanh toán ${money(b.total)}</button>`, (m, close) => {
+        $('#doPay', m).onclick = (e) => act(e.target, async () => { await api(`/bookings/${b.id}/pay`, { method: 'POST' }); close(); toast('Thanh toán thành công'); route(); });
+      });
+    } else act(pay, async () => { await api(`/bookings/${b.id}/pay`, { method: 'POST' }); await refreshMe(); toast('Thanh toán thành công'); route(); });
+  };
+  const c = $('#cancel');
+  if (c) c.onclick = async () => { if (await ask('Bạn chắc chắn muốn huỷ đơn? Tiền đã thanh toán sẽ được hoàn vào ví.', { okText: 'Huỷ đơn', danger: true })) act(c, async () => { await api(`/bookings/${b.id}/cancel`, { method: 'POST' }); await refreshMe(); toast('Đã huỷ đơn'); route(); }); };
+}
+
+// ================= Tài khoản: đơn & ví =================
+async function pageAccount(q) {
+  if (needLogin()) return;
+  const tab = q.get('tab') || 'bookings';
+  view(`<div class="wrap page"><h1>Đơn của tôi</h1>
+    <div class="tabs">${[['bookings', '🧾 Đặt chỗ'], ['wallet', '👛 Ví'], ['market', '🔁 Giao dịch sàn vé']].map(([k, t]) =>
+      `<a href="${k === 'market' ? '#/market/me' : '#/account?tab=' + k}" class="${tab === k ? 'on' : ''}">${t}</a>`).join('')}</div>
+    <div id="pane"><div class="loading">Đang tải…</div></div></div>`);
+  if (tab === 'wallet') return walletPane();
+  const list = await api('/bookings');
+  $('#pane').innerHTML = list.length ? `<div class="card">${list.map((b) => `<a class="list-item" href="#/booking/${b.id}" style="color:inherit">
+    <div class="ico t-${b.items[0]?.type}">${TYPE_ICON[b.items[0]?.type] || '🧾'}</div>
+    <div class="grow"><strong>${esc(b.items.map((i) => i.title).join(', '))}</strong><div class="small mute">${esc(b.code)} · ${fmtDT(b.created_at)}</div></div>
+    <div style="text-align:right">${pill(BSTATUS, b.status)}<div class="price" style="font-size:1rem">${money(b.total)}</div></div></a>`).join('')}</div>`
+    : empty('🧾', 'Bạn chưa có đơn đặt chỗ nào', '<a class="btn pri" href="#/search">Đặt dịch vụ ngay</a>');
+}
+
+const TXKIND = { topup: 'Nạp tiền', withdraw: 'Rút tiền', booking_payment: 'Thanh toán đặt chỗ', refund: 'Hoàn tiền', market_payment: 'Mua vé (ký quỹ)', sale_income: 'Tiền bán vé', admin_adjust: 'Điều chỉnh' };
+async function walletPane() {
+  const w = await api('/wallet');
+  $('#pane').innerHTML = `<div class="stats">
+      <div class="stat"><div class="l">Số dư khả dụng</div><div class="v">${money(w.balance)}</div></div>
+      <div class="stat"><div class="l">Tiền bán vé chờ giải ngân</div><div class="v">${money(w.pending_release)}</div></div></div><br>
+    <div class="row"><button class="btn pri" id="topup">+ Nạp tiền</button><button class="btn" id="withdraw">Rút tiền</button></div><br>
+    <div class="card table-wrap"><table><thead><tr><th>Thời gian</th><th>Loại</th><th>Nội dung</th><th>Số tiền</th><th>Số dư</th></tr></thead><tbody>
+      ${w.transactions.map((t) => `<tr><td>${fmtDT(t.created_at)}</td><td>${TXKIND[t.kind] || esc(t.kind)}</td><td class="small">${esc(t.note || '')} <span class="mute">${esc(t.ref || '')}</span></td>
+        <td style="color:${t.amount > 0 ? 'var(--ok)' : 'var(--err)'};font-weight:700">${t.amount > 0 ? '+' : ''}${money(t.amount)}</td><td>${money(t.balance_after)}</td></tr>`).join('') || '<tr><td colspan="5" class="mute">Chưa có giao dịch</td></tr>'}
+    </tbody></table></div>`;
+  $('#topup').onclick = () => modal(`<h2>Nạp tiền vào ví</h2><p class="small mute">Bản demo: tiền được cộng ngay. Bản thật kết nối VNPay/MoMo.</p>
+    <form id="f"><div class="field"><input type="number" name="amount" value="2000000" min="10000" step="10000" required></div><button class="btn pri block">Nạp</button></form>`, (m, close) => {
+    $('#f', m).onsubmit = (e) => { e.preventDefault(); act(e.submitter, async () => { await api('/wallet/topup', { method: 'POST', body: { amount: Number(formData(e.target).amount) } }); close(); await refreshMe(); toast('Nạp tiền thành công'); walletPane(); }); };
+  });
+  $('#withdraw').onclick = () => modal(`<h2>Rút tiền về ngân hàng</h2>
+    <form id="f"><div class="field"><label>Số tiền</label><input type="number" name="amount" min="50000" step="10000" required></div>
+    <div class="field"><label>Tài khoản nhận</label><input name="bank" placeholder="VCB - 0123456789 - NGUYEN VAN A" required></div><button class="btn pri block">Rút tiền</button></form>`, (m, close) => {
+    $('#f', m).onsubmit = (e) => { e.preventDefault(); const f = formData(e.target); act(e.submitter, async () => { await api('/wallet/withdraw', { method: 'POST', body: { amount: Number(f.amount), bank: f.bank } }); close(); await refreshMe(); toast('Đã gửi yêu cầu rút tiền'); walletPane(); }); };
+  });
+}
+
+// ================= Đăng nhập / Tài khoản =================
+function pageLogin(mode = 'login') {
+  if (state.user) { location.hash = '#/profile'; return; }
+  const reg = mode === 'register';
+  view(`<div class="wrap page"><form class="card" id="auth" style="max-width:420px;margin:0 auto">
+    <h1>${reg ? 'Tạo tài khoản' : 'Đăng nhập'}</h1>
+    ${reg ? '<div class="field"><label>Họ tên</label><input name="name" required minlength="2"></div><div class="field"><label>Điện thoại</label><input name="phone"></div>' : ''}
+    <div class="field"><label>Email</label><input type="email" name="email" required value="${reg ? '' : 'khach@hongphuc.vn'}"></div>
+    <div class="field"><label>Mật khẩu</label><input type="password" name="password" required minlength="6" value="${reg ? '' : 'khach123'}"></div>
+    <button class="btn pri block">${reg ? 'Đăng ký' : 'Đăng nhập'}</button>
+    <p class="small" style="text-align:center">${reg ? 'Đã có tài khoản? <a href="#/login">Đăng nhập</a>' : 'Chưa có tài khoản? <a href="#/register">Đăng ký</a>'}</p>
+    ${reg ? '' : `<div class="notice info small"><strong>Tài khoản demo</strong><br>Khách: khach@hongphuc.vn / khach123<br>Người bán: ban@hongphuc.vn / ban123<br>Quản trị: admin@hongphuc.vn / admin123</div>`}
+  </form></div>`);
+  $('#auth').addEventListener('submit', (e) => {
+    e.preventDefault();
+    act(e.submitter, async () => {
+      const r = await api(reg ? '/auth/register' : '/auth/login', { method: 'POST', body: formData(e.target) });
+      setSession(r.token, r.user);
+      toast('Xin chào ' + r.user.name);
+      const back = sessionStorage.getItem('vt_after_login'); sessionStorage.removeItem('vt_after_login');
+      location.hash = back || (r.user.role === 'admin' ? '#/admin' : '#/');
+    });
+  });
+}
+
+function pageProfile() {
+  if (needLogin()) return;
+  const u = state.user;
+  view(`<div class="wrap page"><div class="layout detail">
+    <form class="card" id="pf"><h1>👤 Tài khoản</h1>
+      <div class="grid2"><div class="field"><label>Họ tên</label><input name="name" value="${esc(u.name)}"></div>
+        <div class="field"><label>Điện thoại</label><input name="phone" value="${esc(u.phone || '')}"></div></div>
+      <div class="field"><label>Email</label><input value="${esc(u.email)}" disabled></div>
+      <h3>Đổi mật khẩu</h3><div class="grid2"><div class="field"><input type="password" name="old_password" placeholder="Mật khẩu cũ"></div>
+        <div class="field"><input type="password" name="new_password" placeholder="Mật khẩu mới"></div></div>
+      <button class="btn pri">Lưu thay đổi</button></form>
+    <aside class="stack">
+      <div class="stat"><div class="l">Số dư ví</div><div class="v">${money(u.wallet)}</div></div>
+      <a class="btn block" href="#/account">🧾 Đơn đặt chỗ</a><a class="btn block" href="#/account?tab=wallet">👛 Ví Hồng Phúc Booking</a>
+      <a class="btn block" href="#/market/me">🔁 Giao dịch sàn vé</a>
+      ${u.role === 'admin' ? '<a class="btn block" href="#/admin">⚙️ Trang quản trị</a>' : ''}
+      <button class="btn block danger" id="logout">Đăng xuất</button>
+      <button class="btn block ghost hide" id="install">📲 Cài ứng dụng</button>
+    </aside></div></div>`);
+  $('#pf').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = formData(e.target); if (!f.new_password) { delete f.new_password; delete f.old_password; }
+    act(e.submitter, async () => { state.user = await api('/me', { method: 'PATCH', body: f }); renderUserBox(); toast('Đã lưu'); });
+  });
+  $('#logout').onclick = async () => { await api('/auth/logout', { method: 'POST' }).catch(() => {}); setSession(null, null); location.hash = '#/'; };
+  if (!isStandalone()) { const b = $('#install'); b.classList.remove('hide'); b.onclick = () => { location.hash = '#/install'; }; }
+}
+
+// ================= V2: SÀN GIAO DỊCH VÉ =================
+async function pageMarket(q) {
+  const cat = q.get('category') || '';
+  view(`<div class="wrap page">
+    <div class="banner-v2"><div class="grow"><h2>🔁 Sàn giao dịch vé</h2><div>Mua bán, chuyển nhượng vé máy bay, voucher khách sạn, suất tour, vé sự kiện — tiền được giữ ký quỹ an toàn.</div></div>
+      <a class="btn" href="#/market/sell">+ Đăng bán vé</a><a class="btn" href="#/market/me">Quản lý giao dịch</a></div><br>
+    <div class="layout"><aside><form class="card sticky" id="mf"><h3>Lọc vé</h3>
+      <div class="field"><label>Danh mục</label><select name="category"><option value="">Tất cả</option>
+        ${Object.keys(CAT).map((k) => `<option value="${k}" ${k === cat ? 'selected' : ''}>${CAT_ICON[k]} ${CAT[k]}</option>`).join('')}</select></div>
+      <div class="field"><label>Từ khoá</label><input name="q" value="${esc(q.get('q') || '')}"></div>
+      <div class="grid2 field"><div><label>Giá từ</label><input type="number" name="min" value="${esc(q.get('min') || '')}"></div><div><label>Đến</label><input type="number" name="max" value="${esc(q.get('max') || '')}"></div></div>
+      <div class="field"><label>Sắp xếp</label><select name="sort">${[['', 'Mới nhất'], ['discount', 'Giảm sâu nhất'], ['price_asc', 'Giá thấp → cao'], ['date', 'Ngày sử dụng gần nhất']].map(([v, t]) =>
+        `<option value="${v}" ${q.get('sort') === v ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
+      <button class="btn pri block">Lọc</button>
+      <div class="small mute" style="margin-top:12px">🛡️ <strong>Cam kết an toàn:</strong> người bán chỉ nhận tiền sau khi bạn xác nhận đã nhận vé hợp lệ.</div>
+    </form></aside>
+    <section><div class="cards" id="ml"><div class="loading">Đang tải…</div></div></section></div></div>`);
+  $('#mf').addEventListener('submit', (e) => {
+    e.preventDefault(); const qs = new URLSearchParams();
+    for (const [k, v] of Object.entries(formData(e.target))) if (v) qs.set(k, v);
+    location.hash = '#/market?' + qs;
+  });
+  const params = new URLSearchParams();
+  for (const k of ['category', 'q', 'min', 'max', 'sort']) if (q.get(k)) params.set(k, q.get(k));
+  const list = await api('/market/listings?' + params);
+  $('#ml').innerHTML = list.map(listingCard).join('') || empty('🎫', 'Chưa có vé phù hợp', '<a class="btn acc" href="#/market/sell">Đăng bán vé đầu tiên</a>');
+}
+
+async function getMarketCfg() { if (!state.marketCfg) state.marketCfg = await api('/market/config'); return state.marketCfg; }
+
+async function pageListing(id) {
+  const [l, cfg] = await Promise.all([api('/market/listings/' + id), getMarketCfg()]);
+  const a = l.attrs || {};
+  const off = l.original_price > l.price ? Math.round((1 - l.price / l.original_price) * 100) : 0;
+  const s = l.seller;
+  const t = l.category === 'event' || l.category === 'service' ? 'event' : l.category;
+  const attrLabels = { from: 'Điểm đi', to: 'Điểm đến', airline: 'Hãng bay', nights: 'Số đêm', room: 'Loại phòng', people: 'Số người', guests: 'Số khách', zone: 'Khu vực', seat: 'Ghế', kind: 'Loại', round_trip: 'Khứ hồi', can_change_name: 'Đổi tên được', breakfast: 'Gồm bữa sáng' };
+  view(`<div class="wrap page"><div class="layout detail">
+    <section class="stack">
+      <div class="thumb hero-thumb t-${t}">${off ? `<span class="off">-${off}%</span>` : ''}${CAT_ICON[l.category]}</div>
+      <div><span class="chip">${CAT[l.category]}</span>${l.location ? `<span class="chip">📍 ${esc(l.location)}</span>` : ''}${l.use_date ? `<span class="chip">📅 ${fmtDate(l.use_date)}</span>` : ''} ${pill(LSTATUS, l.status)}</div>
+      <h1>${esc(l.title)}</h1>
+      <p style="white-space:pre-wrap">${esc(l.description)}</p>
+      ${Object.keys(a).length ? `<div class="card"><dl class="kv">${Object.entries(a).map(([k, v]) => `<dt>${esc(attrLabels[k] || k)}</dt><dd>${esc(v === true ? 'Có' : v === false ? 'Không' : v)}</dd>`).join('')}</dl></div>` : ''}
+      <div class="card"><h3>Người bán</h3><div class="row"><div class="ico t-hotel">👤</div><div class="grow"><a href="#/market/seller/${s.id}"><strong>${esc(s.name)}</strong></a>
+        <div class="small mute">${s.rating ? `<span class="stars">${stars(s.rating)}</span> ${s.rating}/5 (${s.reviews} đánh giá)` : 'Chưa có đánh giá'} · ${s.completed_sales} giao dịch thành công · Tham gia ${fmtDate(s.created_at)}</div></div></div>
+        ${l.seller_reviews.map((r) => `<div class="list-item small"><div class="grow"><strong>${esc(r.name)}</strong> <span class="stars">${stars(r.rating)}</span><div>${esc(r.comment)}</div></div></div>`).join('')}</div>
+      <div class="card"><h3>🛡️ Quy trình giao dịch an toàn</h3><ol class="small" style="padding-left:18px;margin:0">
+        <li>Bạn thanh toán – tiền được <strong>sàn giữ ký quỹ</strong>, người bán chưa nhận được.</li>
+        <li>Người bán gửi thông tin vé (mã đặt chỗ, e-ticket, hướng dẫn đổi tên…).</li>
+        <li>Bạn kiểm tra & bấm <strong>“Đã nhận vé”</strong> → sàn giải ngân cho người bán.</li>
+        <li>Có vấn đề? Bấm <strong>“Khiếu nại”</strong>, sàn sẽ xử lý và hoàn tiền nếu vé không hợp lệ.</li></ol>
+        <div class="small mute" style="margin-top:8px">Nếu không phản hồi trong ${cfg.auto_release_days} ngày sau khi nhận vé, hệ thống tự động giải ngân.</div></div>
+    </section>
+    <aside><div class="card sticky stack">
+      ${l.original_price > l.price ? `<div class="strike">Giá gốc ${money(l.original_price)}</div>` : ''}
+      <div class="price" style="font-size:1.6rem">${money(l.price)} <small>/ vé</small></div>
+      <div class="small mute">Còn ${l.quantity} · ${l.views} lượt xem</div>
+      ${l.is_owner ? `<div class="notice info small">Đây là tin đăng của bạn.</div><a class="btn block" href="#/market/me?tab=listings">Quản lý tin đăng</a>`
+      : l.status === 'active' ? `<form id="buy" class="stack"><div><label>Số lượng</label><input type="number" name="qty" value="1" min="1" max="${l.quantity}"></div>
+        <button class="btn acc block">Mua ngay (ký quỹ)</button></form>
+        ${l.allow_offers ? '<button class="btn block" id="offer">💬 Trả giá</button>' : ''}` : '<div class="notice">Tin đăng không còn mở bán.</div>'}
+    </div></aside></div></div>`);
+  const buy = $('#buy');
+  if (buy) buy.addEventListener('submit', (e) => {
+    e.preventDefault(); if (needLogin()) return;
+    const qty = Number(formData(buy).qty) || 1;
+    modal(`<h2>Xác nhận mua vé</h2><p>${esc(l.title)}</p><div class="row between"><span>${qty} × ${money(l.price)}</span><strong class="price">${money(qty * l.price)}</strong></div>
+      <p class="small mute">Thanh toán từ ví (số dư ${money(state.user.wallet)}). Tiền được giữ ký quỹ cho tới khi bạn xác nhận đã nhận vé.</p>
+      <div class="row"><button class="btn acc grow" id="ok">Thanh toán</button><button class="btn" data-close>Huỷ</button></div>`, (m, close) => {
+      $('#ok', m).onclick = (ev) => act(ev.target, async () => {
+        const o = await api(`/market/listings/${l.id}/buy`, { method: 'POST', body: { qty } });
+        close(); await refreshMe(); toast('Đặt mua thành công! Chờ người bán giao vé.'); location.hash = '#/market/order/' + o.id;
+      });
+    });
+  });
+  const ob = $('#offer');
+  if (ob) ob.onclick = () => {
+    if (needLogin()) return;
+    modal(`<h2>💬 Trả giá</h2><form id="of"><div class="field"><label>Giá đề nghị / vé (giá niêm yết ${money(l.price)})</label><input type="number" name="price" required min="1000" max="${l.price - 1}" value="${Math.round(l.price * 0.9 / 1000) * 1000}"></div>
+      <div class="field"><label>Số lượng</label><input type="number" name="qty" value="1" min="1" max="${l.quantity}"></div>
+      <div class="field"><label>Lời nhắn</label><textarea name="message" placeholder="Chào bạn, mình muốn mua với giá…"></textarea></div>
+      <button class="btn pri block">Gửi đề nghị</button></form>`, (m, close) => {
+      $('#of', m).onsubmit = (e) => { e.preventDefault(); const f = formData(e.target); act(e.submitter, async () => {
+        await api(`/market/listings/${l.id}/offers`, { method: 'POST', body: { price: Number(f.price), qty: Number(f.qty), message: f.message } });
+        close(); toast('Đã gửi đề nghị. Bạn sẽ thanh toán khi người bán đồng ý.');
+      }); };
+    });
+  };
+}
+
+async function pageSell() {
+  if (needLogin()) return;
+  const cfg = await getMarketCfg();
+  view(`<div class="wrap page"><form class="card" id="sell" style="max-width:760px;margin:0 auto">
+    <h1>+ Đăng bán / chuyển nhượng vé</h1>
+    <div class="notice info small">Phí sàn <strong>${cfg.fee_percent}%</strong> trên giá trị giao dịch, chỉ thu khi bán thành công. Tin có giá bán <strong>cao hơn giá gốc</strong> cần được kiểm duyệt (chống đầu cơ).</div><br>
+    <div class="grid2"><div class="field"><label>Danh mục</label><select name="category" id="cat">${Object.keys(CAT).map((k) => `<option value="${k}">${CAT_ICON[k]} ${CAT[k]}</option>`).join('')}</select></div>
+      <div class="field"><label>Ngày sử dụng</label><input type="date" name="use_date" min="${isoDay(0)}"></div></div>
+    <div class="field"><label>Tiêu đề</label><input name="title" required minlength="8" maxlength="150" placeholder="VD: Pass vé HAN → SGN ngày 20/12, đổi tên được"></div>
+    <div class="field"><label>Địa điểm / hành trình</label><input name="location" placeholder="VD: Hà Nội → TP.HCM"></div>
+    <div id="extra" class="grid2"></div>
+    <div class="grid3"><div class="field"><label>Giá gốc (đ)</label><input type="number" name="original_price" min="0" placeholder="0"></div>
+      <div class="field"><label>Giá bán / vé (đ)</label><input type="number" name="price" required min="1000"></div>
+      <div class="field"><label>Số lượng</label><input type="number" name="quantity" value="1" min="1" max="100" required></div></div>
+    <div class="field"><label>Mô tả chi tiết</label><textarea name="description" placeholder="Điều kiện vé, đổi tên, hạn dùng, lý do pass…"></textarea></div>
+    <label class="row" style="color:var(--ink)"><input type="checkbox" name="allow_offers" checked style="width:auto"> Cho phép người mua trả giá</label><br>
+    <div class="row between"><span class="mute small" id="net"></span><button class="btn acc">Đăng tin</button></div>
+  </form></div>`);
+  const EXTRA = {
+    flight: [['airline', 'Hãng bay'], ['from', 'Mã sân bay đi (HAN)'], ['to', 'Mã sân bay đến (SGN)'], ['can_change_name', 'Đổi tên được? (có/không)']],
+    hotel: [['room', 'Loại phòng'], ['nights', 'Số đêm']], homestay: [['nights', 'Số đêm'], ['guests', 'Số khách']],
+    tour: [['people', 'Số người']], event: [['zone', 'Khu vực / hạng vé'], ['seat', 'Ghế']], service: [['kind', 'Loại dịch vụ']],
+  };
+  const renderExtra = () => { $('#extra').innerHTML = EXTRA[$('#cat').value].map(([k, t]) => `<div class="field"><label>${t}</label><input data-attr="${k}"></div>`).join(''); };
+  $('#cat').onchange = renderExtra; renderExtra();
+  const f = $('#sell');
+  f.addEventListener('input', () => {
+    const p = Number(f.price.value) || 0; const qn = Number(f.quantity.value) || 1;
+    $('#net').textContent = p ? `Bạn nhận về: ${money(Math.round(p * qn * (1 - cfg.fee_percent / 100)))} (sau phí sàn)` : '';
+  });
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = formData(f);
+    const attrs = {};
+    $$('[data-attr]', f).forEach((i) => { if (i.value.trim()) attrs[i.dataset.attr] = /^(có|co|yes)$/i.test(i.value) ? true : /^(không|khong|no)$/i.test(i.value) ? false : i.value.trim(); });
+    act(e.submitter, async () => {
+      const l = await api('/market/listings', { method: 'POST', body: {
+        ...d, original_price: Number(d.original_price) || 0, price: Number(d.price), quantity: Number(d.quantity), allow_offers: !!d.allow_offers, attrs, use_date: d.use_date || undefined,
+      } });
+      toast(l.status === 'pending_review' ? 'Tin đã gửi, đang chờ kiểm duyệt' : 'Đăng tin thành công');
+      location.hash = '#/market/l/' + l.id;
+    });
+  });
+}
+
+async function pageMarketMe(q) {
+  if (needLogin()) return;
+  const tab = q.get('tab') || 'purchases';
+  view(`<div class="wrap page"><div class="row between"><h1>🔁 Giao dịch sàn vé</h1><a class="btn acc" href="#/market/sell">+ Đăng bán</a></div>
+    <div class="tabs">${[['purchases', '🛍️ Vé đã mua'], ['sales', '💰 Đơn bán'], ['listings', '📋 Tin đăng'], ['offers', '💬 Trả giá']].map(([k, t]) =>
+      `<a href="#/market/me?tab=${k}" class="${tab === k ? 'on' : ''}">${t}</a>`).join('')}</div><div id="pane"><div class="loading">Đang tải…</div></div></div>`);
+  const pane = $('#pane');
+  const orderRow = (o, role) => `<a class="list-item" href="#/market/order/${o.id}" style="color:inherit">
+    <div class="ico t-${o.category === 'event' || o.category === 'service' ? 'event' : o.category}">${CAT_ICON[o.category]}</div>
+    <div class="grow"><strong>${esc(o.title)}</strong><div class="small mute">${esc(o.code)} · ${role === 'buyer' ? 'Người bán: ' + esc(o.seller_name) : 'Người mua: ' + esc(o.buyer_name)} · ${fmtDT(o.created_at)}</div></div>
+    <div style="text-align:right">${pill(OSTATUS, o.status)}<div class="price" style="font-size:1rem">${money(role === 'seller' ? o.amount - o.fee : o.amount)}</div></div></a>`;
+  if (tab === 'purchases' || tab === 'sales') {
+    const role = tab === 'purchases' ? 'buyer' : 'seller';
+    const list = await api('/market/orders?role=' + role);
+    pane.innerHTML = list.length ? `<div class="card">${list.map((o) => orderRow(o, role)).join('')}</div>` : empty(role === 'buyer' ? '🛍️' : '💰', role === 'buyer' ? 'Bạn chưa mua vé nào' : 'Chưa có đơn bán');
+  } else if (tab === 'listings') {
+    const list = await api('/market/my/listings');
+    pane.innerHTML = list.length ? `<div class="card table-wrap"><table><thead><tr><th>Tin đăng</th><th>Giá</th><th>Còn</th><th>Trạng thái</th><th></th></tr></thead><tbody>
+      ${list.map((l) => `<tr><td><a href="#/market/l/${l.id}">${esc(l.title)}</a><div class="small mute">${l.views} lượt xem${l.pending_offers ? ` · <strong style="color:var(--pri-d)">${l.pending_offers} trả giá mới</strong>` : ''}</div></td>
+        <td>${money(l.price)}</td><td>${l.quantity}</td><td>${pill(LSTATUS, l.status)}</td>
+        <td class="row">${['active', 'closed', 'sold_out', 'pending_review'].includes(l.status) ? `<button class="btn sm" data-edit="${l.id}">Sửa</button>` : ''}
+          ${l.status === 'active' ? `<button class="btn sm danger" data-close="${l.id}">Đóng</button>` : ''}${l.status === 'closed' ? `<button class="btn sm" data-open="${l.id}">Mở lại</button>` : ''}</td></tr>`).join('')}
+      </tbody></table></div>` : empty('📋', 'Bạn chưa có tin đăng', '<a class="btn acc" href="#/market/sell">Đăng bán vé</a>');
+    pane.onclick = (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      const id = b.dataset.edit || b.dataset.close || b.dataset.open;
+      if (b.dataset.close || b.dataset.open) return act(b, async () => { await api('/market/listings/' + id, { method: 'PATCH', body: { status: b.dataset.close ? 'closed' : 'active' } }); route(); });
+      const l = list.find((x) => String(x.id) === id);
+      modal(`<h2>Sửa tin đăng</h2><form id="ef"><div class="grid2"><div class="field"><label>Giá bán</label><input type="number" name="price" value="${l.price}" min="1000"></div>
+        <div class="field"><label>Số lượng</label><input type="number" name="quantity" value="${l.quantity}" min="0"></div></div>
+        <div class="field"><label>Mô tả</label><textarea name="description">${esc(l.description)}</textarea></div><button class="btn pri block">Lưu</button></form>`, (m, close) => {
+        $('#ef', m).onsubmit = (ev) => { ev.preventDefault(); const f = formData(ev.target); act(ev.submitter, async () => {
+          await api('/market/listings/' + id, { method: 'PATCH', body: { price: Number(f.price), quantity: Number(f.quantity), description: f.description } }); close(); toast('Đã cập nhật'); route();
+        }); };
+      });
+    };
+  } else {
+    const { sent, received } = await api('/market/offers');
+    const row = (o, mine) => `<div class="list-item"><div class="grow"><a href="#/market/l/${o.listing_id}"><strong>${esc(o.title)}</strong></a>
+      <div class="small mute">${mine ? 'Gửi tới ' + esc(o.seller_name) : 'Từ ' + esc(o.buyer_name)} · ${o.qty} vé × <strong>${money(o.price)}</strong> (niêm yết ${money(o.list_price)}) · ${fmtDT(o.created_at)}</div>
+      ${o.message ? `<div class="small">“${esc(o.message)}”</div>` : ''}</div>${pill(OFSTATUS, o.status)}
+      ${!mine && o.status === 'pending' ? `<button class="btn sm pri" data-a="accept" data-id="${o.id}">Đồng ý</button><button class="btn sm danger" data-a="reject" data-id="${o.id}">Từ chối</button>` : ''}
+      ${mine && o.status === 'pending' ? `<button class="btn sm" data-a="withdraw" data-id="${o.id}">Rút</button>` : ''}
+      ${mine && o.status === 'accepted' ? `<button class="btn sm acc" data-a="checkout" data-id="${o.id}">Thanh toán ${money(o.price * o.qty)}</button>` : ''}</div>`;
+    pane.innerHTML = `<div class="card"><h3>Đề nghị nhận được</h3>${received.map((o) => row(o, false)).join('') || '<div class="mute small">Chưa có.</div>'}</div><br>
+      <div class="card"><h3>Đề nghị đã gửi</h3>${sent.map((o) => row(o, true)).join('') || '<div class="mute small">Chưa có.</div>'}</div>`;
+    pane.onclick = (e) => {
+      const b = e.target.closest('[data-a]'); if (!b) return;
+      act(b, async () => {
+        const r = await api(`/market/offers/${b.dataset.id}/${b.dataset.a}`, { method: 'POST' });
+        if (b.dataset.a === 'checkout') { await refreshMe(); toast('Thanh toán thành công'); location.hash = '#/market/order/' + r.id; } else { toast('Đã cập nhật'); route(); }
+      });
+    };
+  }
+}
+
+async function pageOrder(id) {
+  if (needLogin()) return;
+  const [o, cfg] = await Promise.all([api('/market/orders/' + id), getMarketCfg()]);
+  const me = state.user;
+  const isBuyer = o.buyer_id === me.id;
+  const isSeller = o.seller_id === me.id;
+  const flow = ['paid_escrow', 'delivered', 'completed'];
+  const idx = flow.indexOf(o.status);
+  view(`<div class="wrap page"><div class="layout detail">
+    <section class="card stack">
+      <div class="row between"><h1 style="margin:0">Đơn ${esc(o.code)}</h1>${pill(OSTATUS, o.status)}</div>
+      <a href="#/market/l/${o.listing_id}"><strong>${esc(o.title)}</strong></a>
+      <div class="steps">${['Thanh toán ký quỹ', 'Người bán giao vé', 'Hoàn tất'].map((t, i) => `<div class="${idx >= i || (idx === -1 && i === 0) ? 'done' : ''}">${t}</div>`).join('')}</div>
+      <dl class="kv"><dt>Người mua</dt><dd>${esc(o.buyer_name)}</dd><dt>Người bán</dt><dd>${esc(o.seller_name)}</dd>
+        <dt>Số lượng</dt><dd>${o.qty} × ${money(o.unit_price)}${o.offer_id ? ' <span class="chip">giá thương lượng</span>' : ''}</dd>
+        <dt>Tổng tiền</dt><dd><strong>${money(o.amount)}</strong></dd>
+        ${isSeller ? `<dt>Phí sàn</dt><dd>-${money(o.fee)}</dd><dt>Bạn nhận</dt><dd><strong>${money(o.amount - o.fee)}</strong></dd>` : ''}
+        ${o.use_date ? `<dt>Ngày sử dụng</dt><dd>${fmtDate(o.use_date)}</dd>` : ''}</dl>
+      ${o.delivery_info ? `<div><label>🎫 Thông tin vé</label><div class="ticket">${esc(o.delivery_info)}</div></div>` : ''}
+      ${o.dispute_reason ? `<div class="notice">⚠️ <strong>Khiếu nại:</strong> ${esc(o.dispute_reason)}</div>` : ''}
+      ${o.resolution ? `<div class="notice info">📝 ${esc(o.resolution)}</div>` : ''}
+      ${isBuyer && o.status === 'paid_escrow' ? '<div class="notice info small">Tiền của bạn đang được sàn giữ an toàn. Người bán sẽ gửi thông tin vé sớm.</div>' : ''}
+      ${isBuyer && o.status === 'delivered' ? `<div class="notice small">Vui lòng kiểm tra vé. Hệ thống tự động giải ngân cho người bán sau ${cfg.auto_release_days} ngày nếu bạn không khiếu nại.</div>` : ''}
+      <div class="row">
+        ${isSeller && o.status === 'paid_escrow' ? '<button class="btn acc" id="deliver">📤 Giao vé</button><button class="btn danger" id="cancel">Huỷ đơn & hoàn tiền</button>' : ''}
+        ${isBuyer && o.status === 'delivered' ? '<button class="btn acc" id="confirm">✅ Đã nhận vé hợp lệ</button>' : ''}
+        ${isBuyer && ['paid_escrow', 'delivered'].includes(o.status) ? '<button class="btn danger" id="dispute">⚠️ Khiếu nại</button>' : ''}
+        ${isBuyer && o.status === 'completed' && !o.review ? '<button class="btn" id="review">⭐ Đánh giá người bán</button>' : ''}
+      </div>
+      ${o.review ? `<div class="small">Đánh giá của người mua: <span class="stars">${stars(o.review.rating)}</span> ${esc(o.review.comment)}</div>` : ''}
+    </section>
+    <aside class="card"><h3>💬 Trao đổi</h3><div class="chat" id="chat">
+      ${o.messages.map((m) => `<div class="msg ${m.sender_id === me.id ? 'me' : ''}"><small>${esc(m.sender_name)} · ${fmtDT(m.created_at)}</small>${esc(m.body)}</div>`).join('') || '<div class="mute small">Chưa có tin nhắn.</div>'}</div>
+      <form id="msg" class="row"><input name="body" placeholder="Nhập tin nhắn…" class="grow" style="width:auto" required><button class="btn pri">Gửi</button></form>
+      <div class="small mute" style="margin-top:8px">Không giao dịch ngoài sàn để được bảo vệ.</div></aside>
+  </div></div>`);
+  const chat = $('#chat'); chat.scrollTop = chat.scrollHeight;
+  $('#msg').addEventListener('submit', (e) => { e.preventDefault(); act(e.submitter, async () => { await api(`/market/orders/${o.id}/messages`, { method: 'POST', body: formData(e.target) }); route(); }); });
+  const on = (sel, fn) => { const el = $(sel); if (el) el.onclick = () => fn(el); };
+  on('#deliver', () => modal(`<h2>📤 Giao vé cho người mua</h2><form id="f"><div class="field"><label>Mã vé / mã đặt chỗ / link e-ticket / hướng dẫn đổi tên</label>
+    <textarea name="delivery_info" required minlength="5" placeholder="VD: PNR: ABC123 – Vietnam Airlines. Đã đổi tên sang Nguyễn Văn Khách."></textarea></div><button class="btn acc block">Xác nhận giao vé</button></form>`, (m, close) => {
+    $('#f', m).onsubmit = (e) => { e.preventDefault(); act(e.submitter, async () => { await api(`/market/orders/${o.id}/deliver`, { method: 'POST', body: formData(e.target) }); close(); toast('Đã giao vé'); route(); }); };
+  }));
+  on('#cancel', async (b) => { if (await ask('Huỷ đơn và hoàn tiền cho người mua?', { okText: 'Huỷ đơn', danger: true })) act(b, async () => { await api(`/market/orders/${o.id}/cancel`, { method: 'POST' }); toast('Đã huỷ đơn'); route(); }); });
+  on('#confirm', async (b) => { if (await ask('Xác nhận bạn đã nhận vé hợp lệ? Tiền sẽ được chuyển cho người bán.', { okText: 'Đã nhận vé' })) act(b, async () => { await api(`/market/orders/${o.id}/confirm`, { method: 'POST' }); toast('Giao dịch hoàn tất'); route(); }); });
+  on('#dispute', () => modal(`<h2>⚠️ Khiếu nại đơn hàng</h2><form id="f"><div class="field"><label>Mô tả vấn đề</label><textarea name="reason" required minlength="10" placeholder="VD: Mã đặt chỗ không tồn tại / người bán không giao vé…"></textarea></div>
+    <button class="btn danger block">Gửi khiếu nại</button></form>`, (m, close) => {
+    $('#f', m).onsubmit = (e) => { e.preventDefault(); act(e.submitter, async () => { await api(`/market/orders/${o.id}/dispute`, { method: 'POST', body: formData(e.target) }); close(); toast('Đã gửi khiếu nại, sàn sẽ xử lý trong 24h'); route(); }); };
+  }));
+  on('#review', () => modal(`<h2>⭐ Đánh giá người bán</h2><form id="f"><div class="field"><select name="rating">${[5, 4, 3, 2, 1].map((n) => `<option value="${n}">${'★'.repeat(n)}</option>`).join('')}</select></div>
+    <div class="field"><textarea name="comment" placeholder="Nhận xét"></textarea></div><button class="btn pri block">Gửi</button></form>`, (m, close) => {
+    $('#f', m).onsubmit = (e) => { e.preventDefault(); const f = formData(e.target); act(e.submitter, async () => { await api(`/market/orders/${o.id}/review`, { method: 'POST', body: { rating: Number(f.rating), comment: f.comment } }); close(); toast('Cảm ơn bạn!'); route(); }); };
+  }));
+}
+
+async function pageSeller(id) {
+  const s = await api('/market/sellers/' + id);
+  view(`<div class="wrap page"><div class="card row"><div class="ico t-hotel" style="width:72px;height:72px;font-size:2.2rem">👤</div>
+    <div class="grow"><h1 style="margin:0">${esc(s.name)}</h1><div class="mute">${s.rating ? `<span class="stars">${stars(s.rating)}</span> ${s.rating}/5 · ${s.reviews} đánh giá · ` : ''}${s.completed_sales} giao dịch thành công · Tham gia ${fmtDate(s.created_at)}</div></div></div>
+    <div class="section"><h2>Vé đang bán</h2><div class="cards">${s.listings.map((l) => listingCard({ ...l, seller_name: s.name })).join('') || empty('🎫', 'Chưa có tin đăng')}</div></div></div>`);
+}
+
+// ================= QUẢN TRỊ =================
+async function pageAdmin(q) {
+  if (needLogin()) return;
+  if (state.user.role !== 'admin') return view(`<div class="wrap page">${empty('⛔', 'Bạn không có quyền truy cập trang này')}</div>`);
+  const tab = q.get('tab') || 'stats';
+  const tabs = [['stats', '📊 Tổng quan'], ['bookings', '🧾 Đặt chỗ'], ['products', '🏨 Sản phẩm'], ['listings', '📋 Duyệt tin sàn'], ['orders', '⚖️ Đơn sàn & khiếu nại'], ['users', '👥 Người dùng']];
+  view(`<div class="wrap page"><h1>⚙️ Quản trị Hồng Phúc Booking</h1><div class="tabs">${tabs.map(([k, t]) => `<a href="#/admin?tab=${k}" class="${tab === k ? 'on' : ''}">${t}</a>`).join('')}</div>
+    <div id="pane"><div class="loading">Đang tải…</div></div></div>`);
+  const pane = $('#pane');
+  const reload = () => route();
+
+  if (tab === 'stats') {
+    const s = await api('/admin/stats');
+    const maxD = Math.max(1, ...s.revenue_daily.map((d) => d.revenue));
+    const maxT = Math.max(1, ...s.revenue_by_type.map((d) => d.revenue));
+    pane.innerHTML = `<h3>V1 – Kinh doanh dịch vụ</h3><div class="stats">
+      <div class="stat"><div class="l">Doanh thu đặt chỗ</div><div class="v">${money(s.revenue)}</div></div>
+      <div class="stat"><div class="l">Đơn đã thanh toán / tổng</div><div class="v">${s.paid_bookings} / ${s.bookings}</div></div>
+      <div class="stat"><div class="l">Đơn chờ xử lý</div><div class="v" style="color:var(--warn)">${s.pending_bookings}</div></div>
+      <div class="stat"><div class="l">Sản phẩm / Người dùng</div><div class="v">${s.products} / ${s.users}</div></div></div><br>
+      <h3>V2 – Sàn giao dịch vé</h3><div class="stats">
+      <div class="stat"><div class="l">GMV hoàn tất</div><div class="v">${money(s.market.gmv)}</div></div>
+      <div class="stat"><div class="l">Doanh thu phí sàn</div><div class="v" style="color:var(--ok)">${money(s.market.fees)}</div></div>
+      <div class="stat"><div class="l">Tiền đang ký quỹ</div><div class="v">${money(s.market.escrow_balance)}</div></div>
+      <div class="stat"><div class="l">Tin đang bán / chờ duyệt</div><div class="v">${s.market.active_listings} / <span style="color:var(--warn)">${s.market.pending_review}</span></div></div>
+      <div class="stat"><div class="l">Khiếu nại cần xử lý</div><div class="v" style="color:var(--err)">${s.market.disputes}</div></div></div><br>
+      <div class="grid2"><div class="card"><h3>Doanh thu 30 ngày</h3>${s.revenue_daily.length ? `<div class="bars">${s.revenue_daily.map((d) => `<div style="height:${(d.revenue / maxD) * 100}%" data-t="${fmtDate(d.d)}: ${money(d.revenue)}"></div>`).join('')}</div>` : '<div class="mute small">Chưa có dữ liệu</div>'}</div>
+      <div class="card"><h3>Doanh thu theo loại dịch vụ</h3>${s.revenue_by_type.map((t) => `<div style="margin:10px 0"><div class="row between small"><span>${TYPE[t.type]}</span><strong>${money(t.revenue)}</strong></div>
+        <div class="hbar"><i style="width:${(t.revenue / maxT) * 100}%"></i></div></div>`).join('') || '<div class="mute small">Chưa có dữ liệu</div>'}</div></div>`;
+  }
+
+  if (tab === 'bookings') {
+    const list = await api('/admin/bookings');
+    pane.innerHTML = `<div class="card table-wrap"><table><thead><tr><th>Mã</th><th>Khách</th><th>Dịch vụ</th><th>Tổng</th><th>Thanh toán</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody>
+      ${list.map((b) => `<tr><td><strong>${esc(b.code)}</strong><div class="small mute">${fmtDT(b.created_at)}</div></td>
+        <td>${esc(b.contact.name)}<div class="small mute">${esc(b.contact.phone)}</div></td>
+        <td class="small">${b.items.map((i) => `${esc(i.title)} ×${i.qty}${i.start_date ? ' (' + fmtDate(i.start_date) + ')' : ''}`).join('<br>')}</td>
+        <td>${money(b.total)}</td><td class="small">${PAY[b.payment_method]}</td><td>${pill(BSTATUS, b.status)}</td>
+        <td><select data-b="${b.id}" style="width:auto;padding:5px"><option value="">Chuyển…</option>
+          ${({ pending: ['paid', 'confirmed', 'cancelled'], paid: ['confirmed', 'completed', 'cancelled'], confirmed: ['paid', 'completed', 'cancelled'] }[b.status] || [])
+            .map((s) => `<option value="${s}">${BSTATUS[s][0]}</option>`).join('')}</select></td></tr>`).join('') || '<tr><td colspan="7" class="mute">Chưa có đơn</td></tr>'}
+      </tbody></table></div>`;
+    pane.onchange = (e) => { const s = e.target.closest('[data-b]'); if (!s || !s.value) return;
+      act(s, async () => { await api('/admin/bookings/' + s.dataset.b, { method: 'PATCH', body: { status: s.value } }); toast('Đã cập nhật'); reload(); }); };
+  }
+
+  if (tab === 'products') {
+    const list = await api('/admin/products');
+    pane.innerHTML = `<button class="btn pri" id="newP">+ Thêm sản phẩm</button><br><br><div class="card table-wrap"><table><thead><tr><th></th><th>Tên</th><th>Loại</th><th>Giá</th><th>Tồn</th><th>Trạng thái</th><th></th></tr></thead><tbody>
+      ${list.map((p) => `<tr><td style="font-size:1.4rem">${esc(p.icon)}</td><td><strong>${esc(p.title)}</strong><div class="small mute">${esc(p.location)}${p.featured ? ' · ⭐ Nổi bật' : ''}</div></td>
+        <td>${TYPE[p.type]}</td><td>${money(p.price)}/${esc(p.unit)}</td><td>${p.stock}</td><td>${p.active ? '<span class="pill s-ok">Đang bán</span>' : '<span class="pill s-mute">Ẩn</span>'}</td>
+        <td><button class="btn sm" data-p="${p.id}">Sửa</button></td></tr>`).join('')}</tbody></table></div>`;
+    const edit = (p = { type: 'hotel', unit: 'đêm', icon: '🏨', stock: 10, active: true, attrs: {} }) => modal(`<h2>${p.id ? 'Sửa' : 'Thêm'} sản phẩm</h2><form id="pf">
+      <div class="grid2"><div class="field"><label>Loại</label><select name="type">${Object.keys(TYPE).map((k) => `<option value="${k}" ${k === p.type ? 'selected' : ''}>${TYPE[k]}</option>`).join('')}</select></div>
+        <div class="field"><label>Biểu tượng</label><input name="icon" value="${esc(p.icon)}"></div></div>
+      <div class="field"><label>Tên</label><input name="title" value="${esc(p.title || '')}" required></div>
+      <div class="field"><label>Địa điểm</label><input name="location" value="${esc(p.location || '')}" required></div>
+      <div class="grid3"><div class="field"><label>Giá</label><input type="number" name="price" value="${p.price ?? ''}" required></div>
+        <div class="field"><label>Đơn vị</label><input name="unit" value="${esc(p.unit)}"></div><div class="field"><label>Tồn kho</label><input type="number" name="stock" value="${p.stock}"></div></div>
+      <div class="field"><label>Mô tả</label><textarea name="description">${esc(p.description || '')}</textarea></div>
+      <div class="field"><label>Thuộc tính (JSON)</label><textarea name="attrs" style="font-family:monospace;font-size:.8rem">${esc(JSON.stringify(p.attrs, null, 1))}</textarea></div>
+      <div class="row"><label class="row" style="color:var(--ink)"><input type="checkbox" name="active" ${p.active ? 'checked' : ''} style="width:auto"> Đang bán</label>
+        <label class="row" style="color:var(--ink)"><input type="checkbox" name="featured" ${p.featured ? 'checked' : ''} style="width:auto"> Nổi bật</label></div><br>
+      <button class="btn pri block">Lưu</button></form>`, (m, close) => {
+      $('#pf', m).onsubmit = (e) => { e.preventDefault(); const f = formData(e.target);
+        act(e.submitter, async () => {
+          let attrs; try { attrs = JSON.parse(f.attrs || '{}'); } catch { throw new Error('JSON thuộc tính không hợp lệ'); }
+          const body = { ...f, attrs, price: Number(f.price), stock: Number(f.stock), active: !!f.active, featured: !!f.featured };
+          await api('/admin/products' + (p.id ? '/' + p.id : ''), { method: p.id ? 'PATCH' : 'POST', body }); close(); toast('Đã lưu'); reload();
+        }); };
+    });
+    $('#newP').onclick = () => edit();
+    pane.onclick = (e) => { const b = e.target.closest('[data-p]'); if (b) edit(list.find((x) => String(x.id) === b.dataset.p)); };
+  }
+
+  if (tab === 'listings') {
+    const list = await api('/admin/listings');
+    list.sort((a, b) => (b.status === 'pending_review') - (a.status === 'pending_review'));
+    pane.innerHTML = `<div class="card table-wrap"><table><thead><tr><th>Tin đăng</th><th>Người bán</th><th>Giá gốc → bán</th><th>Trạng thái</th><th></th></tr></thead><tbody>
+      ${list.map((l) => `<tr><td><a href="#/market/l/${l.id}">${esc(l.title)}</a><div class="small mute">${CAT[l.category]} · ${fmtDT(l.created_at)}</div></td><td>${esc(l.seller_name)}</td>
+        <td>${money(l.original_price)} → <strong style="color:${l.original_price && l.price > l.original_price ? 'var(--err)' : 'inherit'}">${money(l.price)}</strong></td><td>${pill(LSTATUS, l.status)}</td>
+        <td class="row">${l.status !== 'active' && l.status !== 'sold_out' ? `<button class="btn sm pri" data-l="${l.id}" data-s="active">Duyệt</button>` : ''}
+          ${l.status !== 'rejected' ? `<button class="btn sm danger" data-l="${l.id}" data-s="rejected">Từ chối</button>` : ''}</td></tr>`).join('')}</tbody></table></div>`;
+    pane.onclick = (e) => { const b = e.target.closest('[data-l]'); if (b) act(b, async () => { await api('/admin/listings/' + b.dataset.l, { method: 'PATCH', body: { status: b.dataset.s } }); toast('Đã cập nhật'); reload(); }); };
+  }
+
+  if (tab === 'orders') {
+    const list = await api('/admin/orders');
+    list.sort((a, b) => (b.status === 'disputed') - (a.status === 'disputed'));
+    pane.innerHTML = `<div class="card table-wrap"><table><thead><tr><th>Đơn</th><th>Mua / Bán</th><th>Giá trị</th><th>Phí</th><th>Trạng thái</th><th></th></tr></thead><tbody>
+      ${list.map((o) => `<tr><td><a href="#/market/order/${o.id}"><strong>${esc(o.code)}</strong></a><div class="small mute">${esc(o.title)}</div>
+          ${o.dispute_reason ? `<div class="small" style="color:var(--err)">⚠️ ${esc(o.dispute_reason)}</div>` : ''}</td>
+        <td class="small">${esc(o.buyer_name)}<br>${esc(o.seller_name)}</td><td>${money(o.amount)}</td><td>${money(o.fee)}</td><td>${pill(OSTATUS, o.status)}</td>
+        <td>${o.status === 'disputed' ? `<div class="row"><button class="btn sm" data-o="${o.id}" data-d="refund">Hoàn tiền người mua</button><button class="btn sm pri" data-o="${o.id}" data-d="release">Giải ngân người bán</button></div>` : ''}</td></tr>`).join('') || '<tr><td colspan="6" class="mute">Chưa có đơn</td></tr>'}
+      </tbody></table></div>`;
+    pane.onclick = async (e) => { const b = e.target.closest('[data-o]'); if (!b) return;
+      const note = await ask(b.dataset.d === 'refund' ? 'Hoàn tiền cho người mua?' : 'Giải ngân cho người bán?', { input: true, okText: 'Xác nhận xử lý' }); if (note === null) return;
+      act(b, async () => { await api(`/admin/orders/${b.dataset.o}/resolve`, { method: 'POST', body: { decision: b.dataset.d, note } }); toast('Đã xử lý khiếu nại'); reload(); }); };
+  }
+
+  if (tab === 'users') {
+    const list = await api('/admin/users');
+    pane.innerHTML = `<div class="card table-wrap"><table><thead><tr><th>#</th><th>Tên</th><th>Email</th><th>Điện thoại</th><th>Vai trò</th><th>Ví</th><th>Ngày tạo</th></tr></thead><tbody>
+      ${list.map((u) => `<tr><td>${u.id}</td><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td>${esc(u.phone || '')}</td><td>${u.role === 'admin' ? '<span class="pill s-info">Admin</span>' : 'Khách'}</td>
+        <td>${money(u.wallet)}</td><td>${fmtDate(u.created_at)}</td></tr>`).join('')}</tbody></table></div>`;
+  }
+}
+
+// ================= Router =================
+const ROUTES = [
+  [/^\/$/, pageHome],
+  [/^\/search$/, pageSearch],
+  [/^\/p\/(\d+)$/, pageProduct],
+  [/^\/cart$/, pageCart],
+  [/^\/checkout$/, pageCheckout],
+  [/^\/booking\/(\d+)$/, pageBooking],
+  [/^\/account$/, pageAccount],
+  [/^\/login$/, () => pageLogin('login')],
+  [/^\/register$/, () => pageLogin('register')],
+  [/^\/profile$/, pageProfile],
+  [/^\/market$/, pageMarket],
+  [/^\/market\/l\/(\d+)$/, pageListing],
+  [/^\/market\/sell$/, pageSell],
+  [/^\/market\/me$/, pageMarketMe],
+  [/^\/market\/order\/(\d+)$/, pageOrder],
+  [/^\/market\/seller\/(\d+)$/, pageSeller],
+  [/^\/admin$/, pageAdmin],
+  [/^\/install$/, pageInstall],
+];
+
+async function route() {
+  const raw = location.hash.slice(1) || '/';
+  const [path, qs] = raw.split('?');
+  const q = new URLSearchParams(qs || '');
+  // Đánh dấu menu
+  const key = path.startsWith('/market') ? 'market' : path === '/search' ? (q.get('type') || 'search') : path === '/' ? 'home'
+    : path === '/account' || path.startsWith('/booking') ? 'account' : path === '/profile' || path === '/login' ? 'profile' : '';
+  $$('#nav a, #tabbar a').forEach((a) => a.classList.toggle('on', a.dataset.k === key || (a.dataset.k === 'search' && !!TYPE[key])));
+  for (const [re, fn] of ROUTES) {
+    const m = path.match(re);
+    if (!m) continue;
+    try {
+      const arg = m[1] !== undefined ? m[1] : q;
+      await fn(arg, q);
+    } catch (e) {
+      view(`<div class="wrap page">${empty('⚠️', e.message, '<a class="btn" href="#/">Về trang chủ</a>')}</div>`);
+    }
+    return;
+  }
+  view(`<div class="wrap page">${empty('🧭', 'Không tìm thấy trang', '<a class="btn" href="#/">Về trang chủ</a>')}</div>`);
+}
+
+// ================= PWA: cài đặt, cập nhật, ngoại tuyến =================
+let deferredInstall = null;
+const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const storeGet = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+const storeSet = (k, v) => { try { localStorage.setItem(k, v); } catch { /* bỏ qua */ } };
+
+async function promptInstall() {
+  if (!deferredInstall) return false;
+  deferredInstall.prompt();
+  const { outcome } = await deferredInstall.userChoice;
+  deferredInstall = null;
+  renderInstallBar();
+  if (outcome === 'accepted') toast('Đang cài Hồng Phúc Booking…');
+  return true;
+}
+
+function renderInstallBar() {
+  const bar = $('#installBar');
+  const hidden = isStandalone() || storeGet('hp_install_dismissed') || location.hash.startsWith('#/install') || !(deferredInstall || isIOS());
+  bar.classList.toggle('hide', !!hidden);
+  if (hidden) return;
+  bar.innerHTML = `<img src="data:image/png;base64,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" alt="" width="40" height="40">
+    <div class="grow"><strong>Cài Hồng Phúc lên điện thoại</strong><div class="small mute">Mở nhanh từ màn hình chính, dùng như ứng dụng</div></div>
+    <button class="btn sm acc" id="ibInstall">Cài đặt</button><button class="btn sm ghost" id="ibClose" aria-label="Đóng">✕</button>`;
+  $('#ibInstall').onclick = async () => { if (!(await promptInstall())) location.hash = '#/install'; };
+  $('#ibClose').onclick = () => { storeSet('hp_install_dismissed', '1'); renderInstallBar(); };
+}
+
+function pageInstall() {
+  const ios = isIOS();
+  const standalone = isStandalone();
+  const secure = window.isSecureContext;
+  view(`<div class="wrap page"><div class="card stack" style="max-width:760px;margin:0 auto">
+    <div class="row"><img src="data:image/png;base64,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" alt="" width="64" height="64" style="border-radius:16px">
+      <div class="grow"><h1 style="margin:0">Cài ứng dụng Hồng Phúc Booking</h1><div class="mute">Miễn phí · không cần kho ứng dụng · dung lượng dưới 1 MB</div></div></div>
+    ${standalone ? '<div class="notice info">✅ Bạn đang dùng Hồng Phúc Booking dưới dạng ứng dụng đã cài.</div>' : ''}
+    ${!secure ? '<div class="notice">⚠️ Trang chưa chạy qua HTTPS nên trình duyệt sẽ không cho cài. Hãy mở bằng địa chỉ https:// của website.</div>' : ''}
+    ${deferredInstall ? '<button class="btn acc block" id="doInstall">📲 Cài đặt ngay</button>' : ''}
+    <div class="grid2">
+      <div class="card" style="box-shadow:none;border:1px solid var(--line)${ios ? ';outline:2px solid var(--pri)' : ''}"><h3>🍎 iPhone / iPad (Safari)</h3>
+        <ol class="small" style="padding-left:18px;margin:0">
+          <li>Mở website bằng <strong>Safari</strong>.</li>
+          <li>Bấm nút <strong>Chia sẻ</strong> (hình vuông có mũi tên lên) ở thanh dưới.</li>
+          <li>Kéo xuống, chọn <strong>“Thêm vào MH chính”</strong>.</li>
+          <li>Bấm <strong>Thêm</strong>. Biểu tượng Hồng Phúc xuất hiện trên màn hình chính.</li></ol></div>
+      <div class="card" style="box-shadow:none;border:1px solid var(--line)${!ios ? ';outline:2px solid var(--pri)' : ''}"><h3>🤖 Android (Chrome, Samsung Internet)</h3>
+        <ol class="small" style="padding-left:18px;margin:0">
+          <li>Mở website bằng <strong>Chrome</strong>.</li>
+          <li>Bấm <strong>“Cài đặt”</strong> trên thanh gợi ý, hoặc mở menu <strong>⋮</strong>.</li>
+          <li>Chọn <strong>“Cài đặt ứng dụng”</strong> / <strong>“Thêm vào màn hình chính”</strong>.</li>
+          <li>Xác nhận <strong>Cài đặt</strong>.</li></ol></div>
+    </div>
+    <div class="small mute">Máy tính (Chrome, Edge): bấm biểu tượng cài đặt ở cuối thanh địa chỉ. Sau khi cài, ứng dụng tự cập nhật khi có phiên bản mới; danh mục đã xem vẫn mở được khi mất mạng.</div>
+  </div></div>`);
+  const b = $('#doInstall');
+  if (b) b.onclick = () => promptInstall().then(() => route());
+}
+
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstall = e; renderInstallBar(); });
+window.addEventListener('appinstalled', () => { deferredInstall = null; renderInstallBar(); toast('Đã cài Hồng Phúc Booking lên thiết bị'); });
+window.addEventListener('offline', () => toast('Mất kết nối mạng. Bạn vẫn xem được các trang đã mở trước đó.', true));
+window.addEventListener('online', () => toast('Đã kết nối mạng trở lại'));
+
+if (false) { // demo: khung artifact không cho service worker
+  navigator.serviceWorker.register('/sw.js').then((reg) => {
+    const offerUpdate = (worker) => {
+      const t = document.createElement('div');
+      t.className = 'toast';
+      t.innerHTML = 'Đã có phiên bản mới. <button class="btn sm acc" style="margin-left:8px">Cập nhật</button>';
+      t.querySelector('button').onclick = () => worker.postMessage('SKIP_WAITING');
+      $('#toast').appendChild(t);
+    };
+    if (reg.waiting && navigator.serviceWorker.controller) offerUpdate(reg.waiting);
+    reg.addEventListener('updatefound', () => {
+      const w = reg.installing;
+      w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) offerUpdate(w); });
+    });
+  }).catch(() => {});
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (!reloaded) { reloaded = true; location.reload(); } });
+}
+window.addEventListener('hashchange', renderInstallBar);
+
+window.addEventListener('hashchange', route);
+(async () => {
+  renderCartCount();
+  renderUserBox();
+  await refreshMe();
+  route();
+  renderInstallBar();
+})();
+
+</script>
+<script>
+
+{
+  for (const b of document.querySelectorAll('[data-demo]')) {
+    b.addEventListener('click', () => {
+      const [email, pw, go] = b.dataset.demo.split('|');
+      const r = HP_DEMO.login(email, pw);
+      setSession(r.token, r.user);
+      toast('Đã đăng nhập: ' + r.user.name);
+      if (location.hash === go) route(); else location.hash = go;
+    });
+  }
+  document.getElementById('demoReset').addEventListener('click', async () => {
+    if (!(await ask('Xoá mọi thao tác đã làm và khôi phục dữ liệu mẫu ban đầu?', { okText: 'Đặt lại', danger: true }))) return;
+    HP_DEMO.reset();
+    state.cart = []; saveCart();
+    setSession(null, null);
+    toast('Đã khôi phục dữ liệu mẫu');
+    if (location.hash === '#/' || !location.hash) route(); else location.hash = '#/';
+  });
+}
+</script>
+</body>
+</html>
