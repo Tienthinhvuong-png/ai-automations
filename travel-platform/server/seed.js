@@ -123,9 +123,9 @@ function seed(db) {
   if (has > 0) return false;
 
   const insUser = db.prepare('INSERT INTO users (name, email, phone, password_hash, role, wallet) VALUES (?,?,?,?,?,?)');
-  const admin = insUser.run('Quản trị viên', 'admin@viettrip.vn', '0900000000', hashPassword('admin123'), 'admin', 0);
-  const buyer = insUser.run('Nguyễn Văn Khách', 'khach@viettrip.vn', '0911111111', hashPassword('khach123'), 'customer', 20000000);
-  const seller = insUser.run('Trần Thị Bán', 'ban@viettrip.vn', '0922222222', hashPassword('ban123'), 'customer', 0);
+  const admin = insUser.run('Quản trị viên', 'admin@hongphuc.vn', '0900000000', hashPassword('admin123'), 'admin', 0);
+  const buyer = insUser.run('Nguyễn Văn Khách', 'khach@hongphuc.vn', '0911111111', hashPassword('khach123'), 'customer', 20000000);
+  const seller = insUser.run('Trần Thị Bán', 'ban@hongphuc.vn', '0922222222', hashPassword('ban123'), 'customer', 0);
   void admin;
 
   const insTx = db.prepare('INSERT INTO wallet_tx (user_id, amount, balance_after, kind, note) VALUES (?,?,?,?,?)');

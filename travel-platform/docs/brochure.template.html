@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hồng Phúc Booking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<style>
+/* VOICE: tài liệu giới thiệu sản phẩm, rõ ràng, tự tin, như brochure của một công ty du lịch.
+   IDEA: một tấm vé / thẻ lên máy bay: dải màu biển đậm, đường xé răng cưa ngăn các phần.
+   PICTURE: chính ứng dụng, ảnh chụp desktop trong khung trình duyệt, có điện thoại đặt chồng lên.
+   COLOUR and TYPE: xanh biển #0b7285 chủ đạo, cam #f76707 điểm nhấn, nền trắng; Be Vietnam Pro.
+   LAYOUT: dải đầu toàn chiều rộng, mục lục một hàng, mỗi phần gồm tiêu đề nêu ý chính rồi ảnh minh hoạ. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1d22);--ink:light-dark(#14232a,#e6eff1);--mute:light-dark(#5a6b73,#9bb0b7);
+  --sea:#0b7285;--sea-d:light-dark(#075565,#7fd3e0);--orange:#f76707;--soft:light-dark(#eef6f7,#132a31);--line:light-dark(#dde6e9,#24404a);--card:light-dark(#fff,#10262c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{line-height:1.12;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:800;margin-bottom:12px}
+h3{font-size:19px;font-weight:700;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.mute{color:var(--mute)}
+/* Dải đầu */
+.hero{background:linear-gradient(125deg,#075565 0%,#0b7285 45%,#1098ad 100%);color:#fff;padding-bottom:0;position:relative}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
+.brand b{color:#ffa94d}
+.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:end;margin-top:36px}
+.hero h1{font-size:clamp(36px,5vw,54px);font-weight:800;margin-bottom:16px}
+.hero p{font-size:18px;opacity:.94}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:24px 0 48px}
+.fact{background:rgba(255,255,255,.12);border-radius:14px;padding:12px 14px}
+.fact strong{display:block;font-size:24px;line-height:1.2}
+.fact span{font-size:14px;opacity:.9}
+.stage{position:relative;padding-bottom:28px}
+.browser{background:#fff;border-radius:14px 14px 0 0;box-shadow:0 30px 60px rgba(0,30,40,.35);overflow:hidden}
+.bar{height:30px;background:#e9eef0;display:flex;align-items:center;gap:6px;padding:0 12px}
+.bar i{width:10px;height:10px;border-radius:50%;background:#c9d3d7}
+.bar i:first-child{background:#ff6b6b}.bar i:nth-child(2){background:#fcc419}.bar i:nth-child(3){background:#51cf66}
+.phone{position:absolute;right:-8px;bottom:0;width:27%;border:7px solid #111;border-radius:30px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.4);background:#111}
+.tear{height:18px;background:radial-gradient(circle at 9px -2px,transparent 9px,var(--bg) 10px) 0 0/18px 18px repeat-x;margin-top:-18px;position:relative}
+/* Mục lục */
+.toc{display:flex;gap:6px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+.toc a{flex:none;padding:8px 14px;border-radius:99px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.toc a:hover,.toc a:focus-visible{background:var(--soft);color:var(--sea-d);outline:none}
+@media(min-width:900px){.toc{position:sticky;top:0;z-index:5}}
+html{scroll-padding-top:72px}
+.kicker{color:var(--orange);font-weight:700;font-size:15px;margin-bottom:6px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card ul{margin:8px 0 0;padding-left:20px}.card li{margin:4px 0}
+.ver{display:inline-block;background:var(--sea);color:#fff;font-weight:700;border-radius:8px;padding:2px 10px;font-size:14px;margin-bottom:10px}
+.ver.v2{background:var(--orange)}
+.shot{border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:0 10px 30px rgba(10,40,50,.12);background:#fff}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.feat{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(20px,3vw,40px);align-items:center;margin-top:36px}
+.feat.rev{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}
+.feat.rev .txt{order:2}
+.alt{background:var(--soft)}
+/* Luồng ký quỹ */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:28px 0 16px;counter-reset:s}
+.step{position:relative;padding:18px 18px 18px 18px;background:var(--card);border:1px solid var(--line);border-right:0}
+.step:first-child{border-radius:14px 0 0 14px}.step:last-child{border-radius:0 14px 14px 0;border-right:1px solid var(--line)}
+.step::before{counter-increment:s;content:counter(s);display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--sea);color:#fff;font-weight:800;margin-bottom:10px}
+.step:last-child::before{background:#2b8a3e}
+.step b{display:block;margin-bottom:4px}
+.step code{font-size:12px;background:var(--soft);padding:1px 6px;border-radius:6px}
+.step span{font-size:14px;color:var(--mute)}
+.branch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.branch div{border-left:4px solid var(--orange);background:var(--card);border-radius:10px;padding:12px 14px;font-size:15px}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,3vw,36px);max-width:900px;margin:28px auto 0}
+.phones img{border:7px solid #111;border-radius:28px;box-shadow:0 16px 36px rgba(0,0,0,.18)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td code,p code{background:var(--soft);padding:1px 6px;border-radius:6px;font-size:14px;overflow-wrap:anywhere}
+pre{background:#0f2329;color:#d7ecef;border-radius:12px;padding:16px;overflow-x:auto;font-size:14px;margin:0}
+.code{position:relative}
+.copy{position:absolute;top:8px;right:8px;min-height:36px;padding:6px 14px;border-radius:8px;border:1px solid #3b5a63;background:#16323a;color:#fff;font:600 14px "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer}
+.copy:focus-visible{outline:2px solid #ffa94d}
+.check{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.check li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 46px;position:relative}
+.check li::before{content:"";position:absolute;left:16px;top:18px;width:16px;height:16px;border:2px solid var(--orange);border-radius:4px}
+.foot{background:#0f2329;color:#b9cdd2;font-size:15px}
+.foot b{color:#fff}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+@media(max-width:900px){.hero-grid,.feat,.feat.rev{grid-template-columns:1fr}.feat.rev .txt{order:0}.three{grid-template-columns:1fr}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .step{border-right:1px solid var(--line);border-radius:0!important}.branch{grid-template-columns:1fr}}
+@media(max-width:600px){.two,.check{grid-template-columns:1fr}.facts{margin-bottom:32px}.flow{grid-template-columns:1fr}.phone{width:30%;border-width:5px;border-radius:20px}
+  table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media print{
+  :root{color-scheme:light}
+  body{font-size:11.5pt}
+  .toc,.copy{display:none}
+  .band{padding:28px 32px}
+  .hero{padding-bottom:0}
+  section{break-inside:auto}
+  .feat,.card,.flow,.phones,figure,.check li,tr,.branch div{break-inside:avoid}
+  section.band{break-before:page}
+  .hero{min-height:100vh}
+  .feat{margin-top:22px}
+  .feat figure{max-width:640px}
+  .feat{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.feat.rev{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
+  #quan-tri figure{max-width:760px;margin:16px auto 0!important}
+  #quan-tri .three{margin-top:16px!important}
+  .phones{max-width:700px}
+  .shot,.phones img,.browser,.phone{box-shadow:none}
+}
+@media(prefers-reduced-motion:no-preference){.phone{animation:rise .8s ease-out both}@keyframes rise{from{transform:translateY(24px);opacity:0}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="in">
+    <div class="brand">🧭 <span>Hồng Phúc <b>Booking</b></span></div>
+    <div class="hero-grid">
+      <div>
+        <h1>Đặt phòng, tour, vé máy bay và mua bán vé trong một ứng dụng</h1>
+        <p>Website kiêm ứng dụng điện thoại cho doanh nghiệp lưu trú và lữ hành. Phiên bản 2 thêm sàn để khách mua bán, chuyển nhượng vé với nhau, tiền được sàn giữ ký quỹ.</p>
+        <div class="facts">
+          <div class="fact"><strong>5 nhóm dịch vụ</strong><span>Khách sạn, homestay, tour, vé máy bay, dịch vụ đi kèm</span></div>
+          <div class="fact"><strong>4 cách thanh toán</strong><span>Ví, thẻ/QR, chuyển khoản, trả tại nơi ở</span></div>
+          <div class="fact"><strong>Ký quỹ 100%</strong><span>Người bán chỉ nhận tiền khi người mua xác nhận</span></div>
+          <div class="fact"><strong>Phí sàn 5%</strong><span>Chỉ thu khi giao dịch thành công</span></div>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="{{d-home}}" alt="Trang chủ Hồng Phúc Booking trên máy tính" width="1280" height="800"></div>
+        <img class="phone" src="{{m-home}}" alt="Trang chủ trên điện thoại" width="390" height="664">
+      </div>
+    </div>
+  </div>
+</header>
+<div class="tear" aria-hidden="true"></div>
+
+<nav class="toc" aria-label="Mục lục">
+  <a href="#tong-quan">Tổng quan</a><a href="#v1">V1: Đặt dịch vụ</a><a href="#v2">V2: Sàn vé</a><a href="#di-dong">Ứng dụng di động</a><a href="#quan-tri">Quản trị</a><a href="#cai-dat">Chạy thử</a><a href="#van-hanh">Trước khi vận hành</a>
+</nav>
+
+<section class="band" id="tong-quan"><div class="in">
+  <div class="kicker">Tổng quan</div>
+  <h2>Hai phiên bản trên cùng một nền tảng, dùng chung tài khoản và ví</h2>
+  <p class="mute">Khách hàng đăng ký một lần, dùng cùng một ví để đặt dịch vụ của doanh nghiệp (V1) và để mua bán vé với người dùng khác (V2).</p>
+  <div class="two" style="margin-top:24px">
+    <div class="card"><span class="ver">V1</span><h3>Kinh doanh dịch vụ du lịch</h3>
+      <ul><li>Bán phòng khách sạn và homestay theo đêm, tour theo khách, vé máy bay theo chặng</li>
+        <li>Dịch vụ đi kèm: thuê xe, đưa đón sân bay, visa, bảo hiểm, SIM, vé tham quan</li>
+        <li>Giỏ hàng gộp nhiều dịch vụ, mã giảm giá, huỷ đơn hoàn tiền tự động</li>
+        <li>Đánh giá chỉ dành cho khách đã đặt và thanh toán</li></ul></div>
+    <div class="card"><span class="ver v2">V2</span><h3>Sàn giao dịch mua bán vé</h3>
+      <ul><li>Pass lại vé máy bay, voucher khách sạn, suất tour, vé sự kiện</li>
+        <li>Mua ngay hoặc trả giá, chat trong từng đơn</li>
+        <li>Tiền giữ ký quỹ, xử lý khiếu nại, tự động giải ngân sau 3 ngày</li>
+        <li>Tin bán cao hơn giá gốc phải được duyệt, hạn chế đầu cơ</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band alt page-break" id="v1"><div class="in">
+  <div class="kicker">Phiên bản 1</div>
+  <h2>Khách tìm, chọn ngày và thanh toán trong ba bước</h2>
+  <div class="feat">
+    <div class="txt"><h3>Tìm kiếm theo đúng loại dịch vụ</h3>
+      <p>Mỗi loại có ô tìm kiếm riêng: điểm đến và ngày nhận/trả phòng cho khách sạn, mã sân bay đi và đến cho vé máy bay. Lọc theo giá, sắp xếp theo giá hoặc điểm đánh giá.</p></div>
+    <figure><div class="shot"><img src="{{d-flight}}" alt="Danh sách vé máy bay" width="1280" height="800" loading="lazy"></div><figcaption>Tìm vé máy bay, lọc theo chặng bay</figcaption></figure>
+  </div>
+  <div class="feat rev">
+    <figure><div class="shot"><img src="{{d-product}}" alt="Trang chi tiết resort" width="1280" height="800" loading="lazy"></div><figcaption>Trang chi tiết: tiện ích, đánh giá, ô đặt chỗ tự tính tiền</figcaption></figure>
+    <div class="txt"><h3>Giá tự tính theo cách bán của từng loại</h3>
+      <p>Khách sạn và homestay tính theo số đêm × số phòng; tour theo số khách; vé máy bay theo số hành khách. Tour, vé và dịch vụ trừ tồn kho ngay khi đặt, hoàn lại khi huỷ.</p></div>
+  </div>
+  <div class="feat">
+    <div class="txt"><h3>Thanh toán linh hoạt, có mã giảm giá</h3>
+      <p>Bốn cách: ví Hồng Phúc, thẻ/QR, chuyển khoản (nhân viên xác nhận khi nhận tiền) và trả tại nơi lưu trú. Đơn huỷ được hoàn tiền vào ví ngay.</p></div>
+    <figure><div class="shot"><img src="{{d-checkout}}" alt="Màn hình thanh toán" width="1280" height="800" loading="lazy"></div><figcaption>Thanh toán với mã giảm giá CHAOMUNG10</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band page-break" id="v2"><div class="in">
+  <div class="kicker">Phiên bản 2</div>
+  <h2>Sàn giữ tiền cho đến khi người mua nhận được vé thật</h2>
+  <p class="mute">Rủi ro lớn nhất khi mua vé pass lại là trả tiền mà không nhận được vé. Sàn Hồng Phúc giải quyết bằng ký quỹ:</p>
+  <div class="flow">
+    <div class="step"><b>Người mua thanh toán</b><span>Tiền chuyển vào ký quỹ của sàn, người bán chưa nhận.</span><br><code>paid_escrow</code></div>
+    <div class="step"><b>Người bán giao vé</b><span>Gửi mã đặt chỗ, e-ticket, hướng dẫn đổi tên.</span><br><code>delivered</code></div>
+    <div class="step"><b>Người mua kiểm tra</b><span>Đối chiếu với hãng bay, khách sạn hoặc ban tổ chức.</span></div>
+    <div class="step"><b>Giải ngân</b><span>Người mua bấm “Đã nhận vé”, người bán nhận tiền trừ 5% phí.</span><br><code>completed</code></div>
+  </div>
+  <div class="branch">
+    <div><b>Có vấn đề?</b> Người mua khiếu nại, quản trị viên xem xét rồi hoàn tiền hoặc giải ngân.</div>
+    <div><b>Người bán không giao được?</b> Huỷ đơn trước khi giao, tiền hoàn ngay cho người mua.</div>
+    <div><b>Người mua im lặng?</b> Sau 3 ngày kể từ khi nhận vé, hệ thống tự giải ngân.</div>
+  </div>
+  <div class="feat rev">
+    <figure><div class="shot"><img src="{{d-order}}" alt="Chi tiết đơn mua vé trên sàn" width="1280" height="800" loading="lazy"></div><figcaption>Đơn hàng đã giao vé, chờ người mua xác nhận; bên phải là khung chat</figcaption></figure>
+    <div class="txt"><h3>Mỗi đơn có tiến trình và chat riêng</h3><p>Hai bên trao đổi ngay trong đơn, nên mọi thoả thuận đều được lưu lại làm bằng chứng khi có khiếu nại.</p></div>
+  </div>
+  <div class="feat">
+    <div class="txt"><h3>Đăng bán dễ, trả giá được</h3><p>Người bán thấy ngay số tiền thực nhận sau phí. Người mua có thể trả giá; khi người bán đồng ý, người mua thanh toán theo giá đã thương lượng.</p></div>
+    <figure><div class="shot"><img src="{{d-market}}" alt="Danh sách vé trên sàn" width="1280" height="800" loading="lazy"></div><figcaption>Sàn vé: giá gốc, giá pass và mức giảm hiển thị rõ</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band alt page-break" id="di-dong"><div class="in">
+  <div class="kicker">Ứng dụng di động</div>
+  <h2>Cài lên màn hình chính điện thoại như một ứng dụng</h2>
+  <p class="mute">Không cần qua kho ứng dụng: mở website trên điện thoại, chọn “Thêm vào màn hình chính”. Ứng dụng có thanh tab dưới đáy và mở nhanh nhờ bộ nhớ đệm.</p>
+  <div class="phones">
+    <figure><img src="{{m-home}}" alt="Trang chủ trên điện thoại" width="390" height="664" loading="lazy"><figcaption>Trang chủ</figcaption></figure>
+    <figure><img src="{{m-market}}" alt="Sàn vé trên điện thoại" width="390" height="664" loading="lazy"><figcaption>Sàn vé</figcaption></figure>
+    <figure><img src="{{m-order}}" alt="Đơn mua vé trên điện thoại" width="390" height="664" loading="lazy"><figcaption>Đơn hàng ký quỹ</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band page-break" id="quan-tri"><div class="in">
+  <div class="kicker">Quản trị</div>
+  <h2>Một màn hình cho doanh thu cả hai mảng và tiền đang giữ</h2>
+  <figure style="margin-top:24px"><div class="shot"><img src="{{d-admin}}" alt="Tổng quan quản trị" width="1280" height="800" loading="lazy"></div><figcaption>Tổng quan: doanh thu đặt chỗ, GMV sàn, phí sàn, tiền ký quỹ, khiếu nại. Số liệu là dữ liệu demo.</figcaption></figure>
+  <div class="three" style="margin-top:24px">
+    <div class="card"><h3>Đơn đặt chỗ</h3><p class="mute">Xác nhận đơn chuyển khoản, đánh dấu hoàn thành, huỷ và hoàn tiền.</p></div>
+    <div class="card"><h3>Sản phẩm</h3><p class="mute">Thêm, sửa, ẩn khách sạn, tour, chuyến bay; đặt sản phẩm nổi bật.</p></div>
+    <div class="card"><h3>Sàn vé</h3><p class="mute">Duyệt tin giá cao, phân xử khiếu nại: hoàn tiền người mua hoặc giải ngân người bán.</p></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="cai-dat"><div class="in">
+  <div class="kicker">Chạy thử</div>
+  <h2>Khởi động bằng một lệnh, không cần cài thư viện</h2>
+  <p class="mute">Cần Node.js 22.13 trở lên. Dữ liệu mẫu được tạo tự động ở lần chạy đầu.</p>
+  <div class="code" style="margin:18px 0 24px"><button class="copy" type="button" id="copy">Sao chép</button><pre id="cmd">cd travel-platform
+npm start      # mở http://localhost:3000
+npm test       # 12 bài kiểm thử luồng V1 và V2</pre></div>
+  <div class="card"><table class="stack"><thead><tr><th>Vai trò</th><th>Email</th><th>Mật khẩu</th></tr></thead><tbody>
+    <tr><td>Khách hàng (ví có sẵn 20 triệu)</td><td><code>khach@hongphuc.vn</code></td><td><code>khach123</code></td></tr>
+    <tr><td>Người bán trên sàn</td><td><code>ban@hongphuc.vn</code></td><td><code>ban123</code></td></tr>
+    <tr><td>Quản trị viên</td><td><code>admin@hongphuc.vn</code></td><td><code>admin123</code></td></tr>
+  </tbody></table>
+  <p class="note">Mã giảm giá thử: <code>CHAOMUNG10</code> (giảm 10%, tối đa 500.000đ) và <code>HE2027</code> (giảm 15%).</p></div>
+</div></section>
+
+<section class="band" id="van-hanh"><div class="in">
+  <div class="kicker">Trước khi vận hành thật</div>
+  <h2>Luồng nghiệp vụ đã chạy đủ; còn năm việc trước khi nhận tiền thật</h2>
+  <ul class="check" style="margin-top:20px">
+    <li><b>Cổng thanh toán.</b> Nạp ví và trả thẻ đang giả lập; cần tích hợp VNPay, MoMo hoặc Stripe.</li>
+    <li><b>Duyệt rút tiền.</b> Thêm bước duyệt chi và chuyển khoản qua ngân hàng.</li>
+    <li><b>Kết nối nhà cung cấp.</b> Vé máy bay qua hệ thống của hãng, phòng qua phần mềm quản lý khách sạn; hiện nhập tay.</li>
+    <li><b>Giấy phép.</b> Lữ hành, đại lý vé máy bay, đăng ký sàn thương mại điện tử, xác minh người bán.</li>
+    <li><b>Hạ tầng.</b> HTTPS, sao lưu dữ liệu, email/SMS xác nhận; chuyển sang PostgreSQL khi lượng truy cập lớn.</li>
+  </ul>
+</div></section>
+
+<footer class="band foot"><div class="in">
+  <b>Hồng Phúc Booking</b> · Tài liệu giới thiệu sản phẩm, phiên bản 2.0. Ảnh chụp từ bản chạy thử với dữ liệu mẫu; tên khách hàng, mã đơn và số liệu doanh thu là dữ liệu demo.
+</div></footer>
+
+<script>
+{
+  const b = document.getElementById('copy');
+  b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(document.getElementById('cmd').textContent); b.textContent = 'Đã sao chép'; }
+    catch { b.textContent = 'Hãy bôi đen để sao chép'; }
+    setTimeout(() => { b.textContent = 'Sao chép'; }, 2000);
+  });
+}
+</script>
+</body>
+</html>

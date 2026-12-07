@@ -1,4 +1,4 @@
-/* VietTrip — SPA (website + PWA app). Không phụ thuộc thư viện ngoài. */
+/* Hồng Phúc Booking — SPA (website + PWA app). Không phụ thuộc thư viện ngoài. */
 'use strict';
 
 // ================= Tiện ích =================
@@ -16,7 +16,7 @@ const TYPE = { hotel: 'Khách sạn', homestay: 'Homestay', tour: 'Tour du lịc
 const TYPE_ICON = { hotel: '🏨', homestay: '🏡', tour: '🧳', flight: '✈️', service: '🛎️' };
 const CAT = { flight: 'Vé máy bay', hotel: 'Voucher khách sạn', homestay: 'Phòng homestay', tour: 'Suất tour', event: 'Vé sự kiện', service: 'Voucher dịch vụ' };
 const CAT_ICON = { flight: '✈️', hotel: '🏨', homestay: '🏡', tour: '🧳', event: '🎫', service: '🎟️' };
-const PAY = { wallet: 'Ví VietTrip', card: 'Thẻ / QR (cổng thanh toán)', bank_transfer: 'Chuyển khoản ngân hàng', pay_at_property: 'Thanh toán tại nơi lưu trú' };
+const PAY = { wallet: 'Ví Hồng Phúc Booking', card: 'Thẻ / QR (cổng thanh toán)', bank_transfer: 'Chuyển khoản ngân hàng', pay_at_property: 'Thanh toán tại nơi lưu trú' };
 const BSTATUS = {
   pending: ['Chờ thanh toán', 's-warn'], paid: ['Đã thanh toán', 's-info'], confirmed: ['Đã xác nhận', 's-ok'],
   completed: ['Hoàn thành', 's-ok'], cancelled: ['Đã huỷ', 's-mute'],
@@ -73,7 +73,7 @@ async function refreshMe() {
 function renderUserBox() {
   const u = state.user;
   $('#userBox').innerHTML = u
-    ? `${u.role === 'admin' ? '<a class="btn sm" href="#/admin">⚙️ Quản trị</a> ' : ''}<a class="btn sm uname" href="#/profile">👤 <span>${esc(u.name)}</span> · ${money(u.wallet)}</a>`
+    ? `${u.role === 'admin' ? '<a class="btn sm" href="#/admin">⚙️ Quản trị</a> ' : ''}<a class="btn sm uname" href="#/profile">👤 <span>${esc(u.name)}</span><em> · ${money(u.wallet)}</em></a>`
     : '<a class="btn sm pri" href="#/login">Đăng nhập</a>';
 }
 
@@ -183,9 +183,9 @@ async function pageHome() {
       <div class="cards" id="mk"></div></div>
 
     <div class="section grid3">
-      <div class="card"><h3>💳 Thanh toán linh hoạt</h3><div class="mute small">Ví VietTrip, thẻ/QR, chuyển khoản, hoặc trả tại nơi lưu trú.</div></div>
+      <div class="card"><h3>💳 Thanh toán linh hoạt</h3><div class="mute small">Ví Hồng Phúc Booking, thẻ/QR, chuyển khoản, hoặc trả tại nơi lưu trú.</div></div>
       <div class="card"><h3>🛡️ Giao dịch an toàn</h3><div class="mute small">Sàn giữ tiền ký quỹ, chỉ giải ngân khi người mua xác nhận đã nhận vé.</div></div>
-      <div class="card"><h3>📱 Cài như ứng dụng</h3><div class="mute small">Thêm VietTrip vào màn hình chính điện thoại để dùng như app.</div></div>
+      <div class="card"><h3>📱 Cài như ứng dụng</h3><div class="mute small">Thêm Hồng Phúc Booking vào màn hình chính điện thoại để dùng như app.</div></div>
     </div>
   </div>`);
 
@@ -399,7 +399,7 @@ function pageCheckout() {
       <div class="row between"><span>Giảm giá</span><span id="disc">0đ</span></div>
       <div class="row between"><strong>Tổng thanh toán</strong><strong class="price" id="tot">${money(cartTotal())}</strong></div>
       <button class="btn acc block">Xác nhận đặt chỗ</button>
-      <div class="small mute">Bằng việc đặt chỗ, bạn đồng ý với điều khoản & chính sách huỷ của VietTrip.</div>
+      <div class="small mute">Bằng việc đặt chỗ, bạn đồng ý với điều khoản & chính sách huỷ của Hồng Phúc Booking.</div>
     </aside></form></div>`);
 
   $('#applyC').onclick = (e) => act(e.target, async () => {
@@ -431,7 +431,7 @@ async function pageBooking(id) {
   view(`<div class="wrap page"><div class="card stack" style="max-width:760px;margin:0 auto">
     <div class="row between"><h1 style="margin:0">Đơn ${esc(b.code)}</h1>${pill(BSTATUS, b.status)}</div>
     <div class="mute small">Đặt lúc ${fmtDT(b.created_at)} · ${PAY[b.payment_method]}</div>
-    ${bank ? `<div class="notice">🏦 Vui lòng chuyển khoản <strong>${money(b.total)}</strong> tới STK <strong>0123456789 – Ngân hàng VCB – CTY VIETTRIP</strong>, nội dung <strong>${esc(b.code)}</strong>. Đơn sẽ được xác nhận khi nhận được tiền.</div>` : ''}
+    ${bank ? `<div class="notice">🏦 Vui lòng chuyển khoản <strong>${money(b.total)}</strong> tới STK <strong>0123456789 – Ngân hàng VCB – CTY HONG PHUC BOOKING</strong>, nội dung <strong>${esc(b.code)}</strong>. Đơn sẽ được xác nhận khi nhận được tiền.</div>` : ''}
     <div>${b.items.map((i) => `<div class="list-item"><div class="ico t-${i.type}">${TYPE_ICON[i.type]}</div><div class="grow"><strong>${esc(i.title)}</strong>
       <div class="small mute">${i.end_date ? `${fmtDate(i.start_date)} → ${fmtDate(i.end_date)} · ${i.nights} đêm` : fmtDate(i.start_date)} · SL ${i.qty} × ${money(i.unit_price)}</div></div>
       <strong>${money(i.subtotal)}</strong></div>`).join('')}</div>
@@ -504,11 +504,11 @@ function pageLogin(mode = 'login') {
   view(`<div class="wrap page"><form class="card" id="auth" style="max-width:420px;margin:0 auto">
     <h1>${reg ? 'Tạo tài khoản' : 'Đăng nhập'}</h1>
     ${reg ? '<div class="field"><label>Họ tên</label><input name="name" required minlength="2"></div><div class="field"><label>Điện thoại</label><input name="phone"></div>' : ''}
-    <div class="field"><label>Email</label><input type="email" name="email" required value="${reg ? '' : 'khach@viettrip.vn'}"></div>
+    <div class="field"><label>Email</label><input type="email" name="email" required value="${reg ? '' : 'khach@hongphuc.vn'}"></div>
     <div class="field"><label>Mật khẩu</label><input type="password" name="password" required minlength="6" value="${reg ? '' : 'khach123'}"></div>
     <button class="btn pri block">${reg ? 'Đăng ký' : 'Đăng nhập'}</button>
     <p class="small" style="text-align:center">${reg ? 'Đã có tài khoản? <a href="#/login">Đăng nhập</a>' : 'Chưa có tài khoản? <a href="#/register">Đăng ký</a>'}</p>
-    ${reg ? '' : `<div class="notice info small"><strong>Tài khoản demo</strong><br>Khách: khach@viettrip.vn / khach123<br>Người bán: ban@viettrip.vn / ban123<br>Quản trị: admin@viettrip.vn / admin123</div>`}
+    ${reg ? '' : `<div class="notice info small"><strong>Tài khoản demo</strong><br>Khách: khach@hongphuc.vn / khach123<br>Người bán: ban@hongphuc.vn / ban123<br>Quản trị: admin@hongphuc.vn / admin123</div>`}
   </form></div>`);
   $('#auth').addEventListener('submit', (e) => {
     e.preventDefault();
@@ -535,7 +535,7 @@ function pageProfile() {
       <button class="btn pri">Lưu thay đổi</button></form>
     <aside class="stack">
       <div class="stat"><div class="l">Số dư ví</div><div class="v">${money(u.wallet)}</div></div>
-      <a class="btn block" href="#/account">🧾 Đơn đặt chỗ</a><a class="btn block" href="#/account?tab=wallet">👛 Ví VietTrip</a>
+      <a class="btn block" href="#/account">🧾 Đơn đặt chỗ</a><a class="btn block" href="#/account?tab=wallet">👛 Ví Hồng Phúc Booking</a>
       <a class="btn block" href="#/market/me">🔁 Giao dịch sàn vé</a>
       ${u.role === 'admin' ? '<a class="btn block" href="#/admin">⚙️ Trang quản trị</a>' : ''}
       <button class="btn block danger" id="logout">Đăng xuất</button>
@@ -810,7 +810,7 @@ async function pageAdmin(q) {
   if (state.user.role !== 'admin') return view(`<div class="wrap page">${empty('⛔', 'Bạn không có quyền truy cập trang này')}</div>`);
   const tab = q.get('tab') || 'stats';
   const tabs = [['stats', '📊 Tổng quan'], ['bookings', '🧾 Đặt chỗ'], ['products', '🏨 Sản phẩm'], ['listings', '📋 Duyệt tin sàn'], ['orders', '⚖️ Đơn sàn & khiếu nại'], ['users', '👥 Người dùng']];
-  view(`<div class="wrap page"><h1>⚙️ Quản trị VietTrip</h1><div class="tabs">${tabs.map(([k, t]) => `<a href="#/admin?tab=${k}" class="${tab === k ? 'on' : ''}">${t}</a>`).join('')}</div>
+  view(`<div class="wrap page"><h1>⚙️ Quản trị Hồng Phúc Booking</h1><div class="tabs">${tabs.map(([k, t]) => `<a href="#/admin?tab=${k}" class="${tab === k ? 'on' : ''}">${t}</a>`).join('')}</div>
     <div id="pane"><div class="loading">Đang tải…</div></div></div>`);
   const pane = $('#pane');
   const reload = () => route();

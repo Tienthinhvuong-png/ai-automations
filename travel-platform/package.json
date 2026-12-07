@@ -1,5 +1,5 @@
 {
-  "name": "viettrip-platform",
+  "name": "hong-phuc-booking",
   "version": "2.0.0",
   "description": "Nền tảng kinh doanh lưu trú, lữ hành, vé máy bay (V1) và sàn giao dịch mua bán vé (V2)",
   "main": "server/index.js",

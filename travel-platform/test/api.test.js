@@ -23,7 +23,7 @@ before(async () => {
   ({ server } = createApp({ dbPath: ':memory:' }));
   await new Promise((r) => server.listen(0, r));
   base = `http://127.0.0.1:${server.address().port}`;
-  for (const [k, email, pw] of [['admin', 'admin@viettrip.vn', 'admin123'], ['buyer', 'khach@viettrip.vn', 'khach123'], ['seller', 'ban@viettrip.vn', 'ban123']]) {
+  for (const [k, email, pw] of [['admin', 'admin@hongphuc.vn', 'admin123'], ['buyer', 'khach@hongphuc.vn', 'khach123'], ['seller', 'ban@hongphuc.vn', 'ban123']]) {
     tokens[k] = (await ok('/auth/login', { method: 'POST', body: { email, password: pw } })).token;
   }
 });

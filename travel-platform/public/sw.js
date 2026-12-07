@@ -1,5 +1,5 @@
 // Service worker: cache vỏ ứng dụng để mở nhanh & dùng được khi mạng yếu (API luôn lấy từ mạng)
-const CACHE = 'viettrip-v2';
+const CACHE = 'hongphuc-v1';
 const SHELL = ['/', '/index.html', '/styles.css', '/app.js', '/icon.svg', '/manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {

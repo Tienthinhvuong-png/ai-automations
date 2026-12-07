@@ -116,7 +116,7 @@ module.exports = { createApp };
 if (require.main === module) {
   const { server } = createApp();
   server.listen(config.port, () => {
-    console.log(`VietTrip đang chạy tại http://localhost:${config.port}`);
-    console.log('Tài khoản demo: admin@viettrip.vn/admin123 · khach@viettrip.vn/khach123 · ban@viettrip.vn/ban123');
+    console.log(`Hồng Phúc Booking đang chạy tại http://localhost:${config.port}`);
+    console.log('Tài khoản demo: admin@hongphuc.vn/admin123 · khach@hongphuc.vn/khach123 · ban@hongphuc.vn/ban123');
   });
 }

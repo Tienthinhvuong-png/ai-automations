@@ -1,9 +1,15 @@
-# VietTrip: nền tảng du lịch và sàn giao dịch vé
+# Hồng Phúc Booking: nền tảng du lịch và sàn giao dịch vé
 
 Website kiêm ứng dụng di động (PWA) cho việc kinh doanh **khách sạn, homestay, tour lữ hành, vé máy bay và các dịch vụ du lịch đi kèm** (V1). Phiên bản 2 bổ sung **sàn giao dịch mua bán, chuyển nhượng vé** giữa người dùng, tiền được sàn giữ ký quỹ.
 
 - Backend chỉ dùng Node.js (`node:http`, `node:sqlite`, `node:crypto`) và **không cần cài thêm thư viện nào**.
 - Frontend là một trang SPA viết bằng JavaScript thuần, responsive. Trên điện thoại có thể “Thêm vào màn hình chính” để dùng như app, có thanh tab dưới và cache offline.
+
+## Tài liệu giới thiệu
+
+- [`docs/hong-phuc-booking.pdf`](docs/hong-phuc-booking.pdf): bản PDF (A4 ngang, 10 trang)
+- [`docs/hong-phuc-booking.html`](docs/hong-phuc-booking.html): bản HTML một file, nhúng sẵn ảnh, mở trực tiếp bằng trình duyệt
+- Dựng lại sau khi chụp ảnh mới vào `docs/screenshots/`: `node docs/build.js`
 
 ## Chạy thử
 
@@ -20,9 +26,9 @@ Tài khoản demo:
 
 | Vai trò | Email | Mật khẩu |
 |---|---|---|
-| Khách hàng (ví có sẵn 20 triệu) | khach@viettrip.vn | khach123 |
-| Người bán trên sàn vé | ban@viettrip.vn | ban123 |
-| Quản trị | admin@viettrip.vn | admin123 |
+| Khách hàng (ví có sẵn 20 triệu) | khach@hongphuc.vn | khach123 |
+| Người bán trên sàn vé | ban@hongphuc.vn | ban123 |
+| Quản trị | admin@hongphuc.vn | admin123 |
 
 Mã giảm giá mẫu: `CHAOMUNG10` (giảm 10%, tối đa 500k, cho đơn từ 1 triệu) và `HE2027` (giảm 15%).
 
@@ -33,7 +39,7 @@ Mã giảm giá mẫu: `CHAOMUNG10` (giảm 10%, tối đa 500k, cho đơn từ 
 - **Tìm kiếm và lọc** theo loại, điểm đến, khoảng giá, chặng bay (mã sân bay đi và đến). Sắp xếp theo giá hoặc theo đánh giá.
 - **Trang chi tiết**: tiện ích, lịch trình, đánh giá, sản phẩm liên quan. Giá được tính theo số đêm × số phòng, hoặc số khách/vé.
 - **Giỏ hàng**: một đơn có thể gộp nhiều dịch vụ, ví dụ vé máy bay + khách sạn + đưa đón.
-- **Thanh toán**: ví VietTrip, thẻ/QR (cổng giả lập), chuyển khoản (admin xác nhận khi nhận tiền), hoặc trả tại nơi lưu trú.
+- **Thanh toán**: ví Hồng Phúc Booking, thẻ/QR (cổng giả lập), chuyển khoản (admin xác nhận khi nhận tiền), hoặc trả tại nơi lưu trú.
 - **Mã giảm giá**, **huỷ đơn có hoàn tiền vào ví**, hoàn lại tồn kho vé/tour khi huỷ.
 - **Đánh giá**: chỉ khách đã đặt và thanh toán mới được viết.
 - **Ví điện tử**: nạp tiền, rút tiền, xem lịch sử giao dịch.
@@ -81,7 +87,7 @@ travel-platform/
 | Biến | Mặc định | Ý nghĩa |
 |---|---|---|
 | `PORT` | 3000 | Cổng HTTP |
-| `DB_PATH` | `data/viettrip.db` | File SQLite |
+| `DB_PATH` | `data/hongphuc.db` | File SQLite |
 | `MARKET_FEE_PERCENT` | 5 | Phí sàn (%) người bán chịu |
 | `AUTO_RELEASE_DAYS` | 3 | Số ngày tự động giải ngân |
 | `DEMO_PAYMENTS` | true | Bật nạp ví và cổng thẻ giả lập. Đặt `false` khi chạy thật |
