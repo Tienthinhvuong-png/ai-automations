@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>TEAWAY Đạo Trà</title>
+<meta name="description" content="TEAWAY – Đạo Trà. Trà xanh, trà trắng, ô long, hồng trà và hộp quà trà cao cấp. Đặt hàng online, giao toàn quốc, thanh toán chuyển khoản QR hoặc khi nhận hàng.">
+<meta name="theme-color" content="#123c2b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TEAWAY – Đạo Trà · The Way of Tea">
+<meta property="og:description" content="Đạo trong từng chén trà. Trà Việt tuyển chọn và hộp quà trà cao cấp.">
+<meta property="og:image" content="assets/img/og-image.jpg">
+<link rel="icon" href="assets/icons/favicon.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Store","name":"TEAWAY – Đạo Trà","slogan":"Đạo trong từng chén trà","logo":"assets/img/emblem.webp","image":"assets/img/og-image.jpg","priceRange":"180.000₫ – 1.490.000₫","currenciesAccepted":"VND"}
+</script>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="top-in">
+    <a class="brand" href="#top" aria-label="TEAWAY trang chủ">
+      <img src="assets/img/emblem-sm.webp" alt="" width="44" height="44">
+      <span><b>TEAWAY</b><small>Đạo Trà</small></span>
+    </a>
+    <nav class="nav" aria-label="Điều hướng chính">
+      <a href="#san-pham">Sản phẩm</a>
+      <a href="#qua-tang">Quà tặng</a>
+      <a href="#dao-tra">Đạo trà</a>
+      <a href="#pha-tra">Pha trà</a>
+      <a href="#lien-he">Liên hệ</a>
+    </nav>
+    <button class="cart-btn" id="openCart" aria-label="Mở giỏ hàng">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 7h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 7Zm4 0V6a3 3 0 0 1 6 0v1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <span>Giỏ</span><em id="cartCount">0</em>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <video class="hero-video" id="heroVideo" src="assets/img/hero.mp4" poster="assets/img/hero-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+  <div class="hero-shade"></div>
+  <div class="hero-in">
+    <img class="hero-emblem" src="assets/img/emblem.webp" alt="Biểu tượng TEAWAY: búp trà, núi, mặt trời và dòng trà trong vòng tre" width="240" height="240">
+    <div class="hero-text">
+      <h1>TEAWAY<span>Đạo Trà · The Way of Tea</span></h1>
+      <p class="lede">Đạo trong từng chén trà. Bốn vị trà Việt tuyển chọn từ búp non, đóng lon ánh kim, sẵn sàng cho chén trà mỗi sáng và món quà trang trọng.</p>
+      <div class="hero-cta">
+        <a class="btn gold" href="#san-pham">Chọn trà</a>
+        <a class="btn ghost" href="#qua-tang">Xem hộp quà</a>
+      </div>
+      <ul class="hero-facts">
+        <li><b>Giao toàn quốc</b>Miễn phí đơn từ <span data-free></span></li>
+        <li><b>Chuyển khoản QR</b>hoặc trả tiền khi nhận</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band ivory" id="san-pham">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Bốn vị trà, bốn sắc lon</h2>
+      <p>Mỗi vị một màu lon trong bảng màu TEAWAY, để nhận ra ngay trên kệ trà nhà bạn.</p>
+    </div>
+    <div class="grid-products" id="productGrid"></div>
+    <p class="note">Giá đang hiển thị là giá mẫu, chờ cập nhật giá bán chính thức.</p>
+  </div>
+</section>
+
+<section class="band green" id="qua-tang">
+  <div class="wrap gift">
+    <figure class="gift-img"><img src="assets/img/hop-qua.webp" alt="Hộp quà Đạo Trà màu xanh trà, viền hoa văn ánh kim, đặt cạnh ấm chén gốm" loading="lazy" width="435" height="400"></figure>
+    <div class="gift-text">
+      <h2>Hộp Quà Đạo Trà</h2>
+      <p>Hộp cứng phủ xanh trà, hoa văn đồi chè ép kim, gói bốn vị trà TEAWAY. Món quà Tết, quà tri ân đối tác, quà về nhà mới mang trọn tinh thần trà Việt.</p>
+      <ul class="ticks">
+        <li>Bốn lon trà xanh, trắng, ô long, hồng trà</li>
+        <li>Thiệp viết tay theo lời nhắn của bạn</li>
+        <li>Bản cao cấp kèm bộ ấm chén gốm</li>
+        <li>Nhận đặt số lượng cho doanh nghiệp, in logo theo yêu cầu</li>
+      </ul>
+      <div class="gift-cta">
+        <button class="btn gold" data-open="hop-qua-dao-tra">Đặt hộp quà</button>
+        <a class="btn ghost" id="b2bZalo" href="#lien-he">Báo giá doanh nghiệp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band brown" id="dao-tra">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Năm biểu tượng trong vòng tre</h2>
+      <p>Logo TEAWAY gói câu chuyện của trà Việt, từ vùng đất sinh ra búp trà đến chén trà trong tay người thưởng.</p>
+    </div>
+    <div class="meaning">
+      <img class="meaning-emblem" src="assets/img/emblem.webp" alt="" loading="lazy" width="320" height="320">
+      <ol class="symbols">
+        <li><b>Búp trà</b>Tinh hoa tự nhiên, sức sống và sự thuần khiết.</li>
+        <li><b>Núi</b>Vùng trà Việt Nam, đất lành sinh trà quý.</li>
+        <li><b>Dòng trà</b>Sự hài hòa, lưu chuyển và hành trình văn hóa trà.</li>
+        <li><b>Vòng tre</b>Truyền thống, bền bỉ, kết nối và phát triển bền vững.</li>
+        <li><b>Hoa sen</b>Thanh tịnh, trí tuệ, văn hóa và giá trị tinh thần.</li>
+      </ol>
+    </div>
+    <div class="journey">
+      <figure><img src="assets/img/doi-che.webp" alt="Đồi chè trải dài dưới nắng sớm" loading="lazy"><figcaption><b>Đồi chè</b>Nắng sớm, sương núi nuôi búp trà.</figcaption></figure>
+      <figure><img src="assets/img/hai-tra.webp" alt="Bàn tay hái búp trà non" loading="lazy"><figcaption><b>Hái búp</b>Chọn một tôm hai lá bằng tay.</figcaption></figure>
+      <figure><img src="assets/img/pha-tra.webp" alt="Rót trà từ ấm vào chén trên khay gỗ" loading="lazy"><figcaption><b>Pha trà</b>Đúng nhiệt, đúng lượng, đúng nhịp.</figcaption></figure>
+      <figure><img src="assets/img/chen-tra.webp" alt="Hai tay nâng chén trà nóng" loading="lazy"><figcaption><b>Thưởng trà</b>Chậm lại trong từng chén.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band ivory" id="pha-tra">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Pha đúng, trà mới ngọt</h2>
+      <p>Mức tham khảo cho ấm 150–200ml. Nước sôi để nguội bớt cho trà xanh và trà trắng, tráng ấm chén trước khi pha.</p>
+    </div>
+    <div class="scroll">
+      <table class="brew">
+        <thead><tr><th>Loại trà</th><th>Nhiệt độ</th><th>Lượng trà</th><th>Thời gian</th></tr></thead>
+        <tbody id="brewRows"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band cream" id="chinh-sach">
+  <div class="wrap policies">
+    <div><h3>Giao hàng</h3><p>Giao toàn quốc 2–5 ngày, nội thành nhanh hơn. Phí <span data-ship></span>, miễn phí đơn từ <span data-free></span>.</p></div>
+    <div><h3>Thanh toán</h3><p>Chuyển khoản qua mã VietQR hiện ngay sau khi đặt, hoặc trả tiền mặt khi nhận hàng (COD).</p></div>
+    <div><h3>Đổi trả</h3><p>Đổi mới trong 7 ngày nếu lon móp, sai sản phẩm hoặc trà có dấu hiệu ẩm mốc. Liên hệ hotline kèm ảnh.</p></div>
+    <div><h3>Bảo quản</h3><p>Đậy kín nắp, để nơi khô ráo, tránh nắng và mùi lạ. Trà xanh, trà trắng ngon nhất trong 12 tháng.</p></div>
+  </div>
+</section>
+
+<section class="band ivory" id="hoi-dap">
+  <div class="wrap faq">
+    <h2>Câu hỏi thường gặp</h2>
+    <details><summary>Bao lâu thì tôi nhận được hàng?</summary><p>Đơn đặt trước 16:00 được đóng gói trong ngày. Thời gian giao 2–5 ngày tùy khu vực.</p></details>
+    <details><summary>Tôi chuyển khoản như thế nào?</summary><p>Sau khi đặt, trang hiện mã QR đã điền sẵn số tiền và mã đơn. Mở app ngân hàng, quét mã và xác nhận. Đơn được xử lý khi tiền về tài khoản.</p></details>
+    <details><summary>Có nhận đặt quà số lượng lớn cho công ty không?</summary><p>Có. Nhắn Zalo hoặc gọi hotline để nhận báo giá theo số lượng, in thiệp và logo doanh nghiệp.</p></details>
+    <details><summary>Trà để được bao lâu?</summary><p>Hạn dùng in dưới đáy lon. Sau khi mở nắp nên dùng trong 2–3 tháng để giữ hương.</p></details>
+  </div>
+</section>
+
+<section class="band green" id="lien-he">
+  <div class="wrap contact">
+    <figure class="contact-img"><img src="assets/img/cua-hang.webp" alt="Mặt tiền cửa hàng TEAWAY Đạo Trà" loading="lazy"></figure>
+    <div>
+      <h2>Ghé TEAWAY</h2>
+      <dl class="contact-list">
+        <dt>Hotline</dt><dd><a data-tel></a></dd>
+        <dt>Zalo</dt><dd><a data-zalo target="_blank" rel="noopener"></a></dd>
+        <dt>Email</dt><dd><a data-email></a></dd>
+        <dt>Địa chỉ</dt><dd data-address></dd>
+        <dt>Mở cửa</dt><dd data-hours></dd>
+      </dl>
+      <div class="gift-cta"><a class="btn gold" data-zalo-btn target="_blank" rel="noopener">Nhắn Zalo</a><a class="btn ghost" data-tel-btn>Gọi ngay</a></div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <img src="assets/img/logo-full.webp" alt="TEAWAY The Way of Tea" width="150" loading="lazy">
+    <p>© <span id="year"></span> TEAWAY – Đạo Trà. Đạo trong từng chén trà.<br>
+    <a href="#chinh-sach">Chính sách giao hàng, thanh toán, đổi trả</a></p>
+    <p class="note">Thông tin liên hệ, tài khoản ngân hàng và giá hiện là dữ liệu mẫu.</p>
+  </div>
+</footer>
+
+<!-- Nút liên hệ nổi -->
+<div class="float">
+  <a class="fl zalo" data-zalo-btn target="_blank" rel="noopener" aria-label="Nhắn Zalo">Zalo</a>
+  <a class="fl call" data-tel-btn aria-label="Gọi hotline"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8Z" fill="currentColor"/></svg></a>
+</div>
+
+<!-- Chi tiết sản phẩm -->
+<dialog class="sheet" id="productDlg" aria-labelledby="pdName">
+  <form method="dialog" class="x-wrap"><button class="x" aria-label="Đóng">×</button></form>
+  <div class="pd" id="pdBody"></div>
+</dialog>
+
+<!-- Giỏ hàng + thanh toán -->
+<dialog class="sheet side" id="cartDlg" aria-labelledby="cartTitle">
+  <form method="dialog" class="x-wrap"><button class="x" aria-label="Đóng">×</button></form>
+  <div id="cartView">
+    <h2 id="cartTitle">Giỏ trà của bạn</h2>
+    <div id="cartItems"></div>
+    <div class="sum" id="cartSum"></div>
+    <form id="checkout" class="checkout" novalidate>
+      <h3>Thông tin nhận hàng</h3>
+      <label for="cName">Họ và tên *</label>
+      <input id="cName" name="name" autocomplete="name" required>
+      <label for="cPhone">Số điện thoại *</label>
+      <input id="cPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="09xx xxx xxx">
+      <label for="cAddr">Địa chỉ giao hàng *</label>
+      <textarea id="cAddr" name="address" rows="2" autocomplete="street-address" required placeholder="Số nhà, đường, phường/xã, tỉnh/thành"></textarea>
+      <label for="cNote">Ghi chú, lời nhắn thiệp</label>
+      <textarea id="cNote" name="note" rows="2"></textarea>
+      <fieldset class="pay">
+        <legend>Thanh toán</legend>
+        <label><input type="radio" name="pay" value="QR" checked> Chuyển khoản VietQR</label>
+        <label><input type="radio" name="pay" value="COD"> Trả tiền khi nhận hàng</label>
+      </fieldset>
+      <p class="err" id="formErr" role="alert"></p>
+      <button class="btn gold wide" type="submit">Đặt hàng</button>
+    </form>
+  </div>
+  <div id="doneView" hidden></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/vendor/qrcode.js"></script>
+<script src="js/config.js"></script>
+<script src="data/products.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
