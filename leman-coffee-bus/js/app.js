@@ -24,7 +24,7 @@
     const shadow = '<ellipse cx="60" cy="152" rx="40" ry="6" fill="#1d2a2c" opacity=".15"/>';
     if (a.type === 'hot') return `<svg viewBox="0 0 120 160" aria-hidden="true">${grad}${shadow}
       <path d="M26 40 h68 l-8 106 a6 6 0 0 1-6 5 h-40 a6 6 0 0 1-6-5z" fill="#fffaf2" stroke="#d9cbb3" stroke-width="2"/>
-      <path d="M29 78 h62 l-3 40 h-56z" fill="#0e5e6f"/><text x="60" y="103" text-anchor="middle" font-size="13" font-weight="800" fill="#fffaf2" font-family="sans-serif">LÉMAN</text>
+      <path d="M29 78 h62 l-3 40 h-56z" fill="#0c4727"/><text x="60" y="103" text-anchor="middle" font-size="13" font-weight="800" fill="#fffaf2" font-family="sans-serif">LÉMAN</text>
       <rect x="20" y="30" width="80" height="14" rx="6" fill="url(#${g})"/><rect x="34" y="20" width="52" height="12" rx="5" fill="url(#${g})" opacity=".85"/>
       <path d="M50 14 q-6 -8 0 -14 M70 14 q-6 -8 0 -14" stroke="#b9a68a" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
     if (a.type === 'pastry') return `<svg viewBox="0 0 120 160" aria-hidden="true">${shadow}
@@ -35,11 +35,11 @@
       <path d="M30 96 l10 -14 M50 90 l10 -14 M70 84 l10 -14" stroke="#f4cf96" stroke-width="5" stroke-linecap="round"/></svg>`;
     const top = a.type === 'blend'
       ? `<path d="M30 46 q30 -34 60 0z" fill="${a.top || '#fffaf2'}"/><path d="M26 46 h68" stroke="#d9e6e8" stroke-width="6" stroke-linecap="round"/>`
-      : `<rect x="24" y="40" width="72" height="8" rx="4" fill="#d9e6e8"/>`;
+      : `<rect x="24" y="40" width="72" height="8" rx="4" fill="#d6e6df"/>`;
     const ice = a.type === 'iced' ? `<g fill="#fff" opacity=".55"><rect x="38" y="62" width="16" height="16" rx="3" transform="rotate(12 46 70)"/><rect x="62" y="70" width="16" height="16" rx="3" transform="rotate(-10 70 78)"/><rect x="48" y="88" width="14" height="14" rx="3"/></g>` : '';
     const cap = a.top && a.type === 'iced' ? `<path d="M29 50 h62 l-1 14 h-60z" fill="${a.top}"/>` : '';
     return `<svg viewBox="0 0 120 160" aria-hidden="true">${grad}${shadow}
-      <path d="M74 44 l14 -40" stroke="#e4572e" stroke-width="6" stroke-linecap="round"/>
+      <path d="M74 44 l14 -40" stroke="#94b8b4" stroke-width="6" stroke-linecap="round"/>
       <path d="M28 48 h64 l-8 98 a6 6 0 0 1-6 5 h-36 a6 6 0 0 1-6-5z" fill="url(#${g})"/>${cap}${ice}
       <path d="M28 48 h64 l-8 98 a6 6 0 0 1-6 5 h-36 a6 6 0 0 1-6-5z" fill="none" stroke="#ffffff" stroke-opacity=".7" stroke-width="3"/>
       <path d="M36 56 l6 84" stroke="#fff" stroke-opacity=".45" stroke-width="4" stroke-linecap="round"/>${top}</svg>`;

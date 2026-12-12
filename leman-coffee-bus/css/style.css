@@ -1,17 +1,19 @@
 /* Léman Coffee Bus – màu xanh hồ (chủ đạo), kem (phụ), đỏ xe buýt (nhấn) */
 :root{
   color-scheme:light dark;
-  --bg:light-dark(#fffaf2,#0c2227);
-  --ink:light-dark(#1d2a2c,#f4efe6);
-  --muted:light-dark(#566265,#b9c6c4);
-  --card:light-dark(#ffffff,#12333a);
-  --line:light-dark(#eadfcd,#24484f);
-  --cream:light-dark(#f6e7cf,#102c32);
-  --lake:#0e5e6f;
-  --lake-d:#0a4a57;
-  --red:#e4572e;
-  --red-d:#c94420;
-  --on:#fffaf2;
+  /* Màu lấy từ logo: xanh rừng #0c4727, xanh xám thân xe #94b8b4, xanh than viền xe #4a5b7c */
+  --bg:light-dark(#fbfcf9,#0a1d14);
+  --ink:light-dark(#17261d,#eef3ee);
+  --muted:light-dark(#4f5f56,#b3c4b9);
+  --card:light-dark(#ffffff,#11301f);
+  --line:light-dark(#d9e4dc,#23473a);
+  --cream:light-dark(#e6efe9,#0e2719);
+  --lake:#0c4727;
+  --lake-d:#083820;
+  --sage:#94b8b4;
+  --red:#b9461c;
+  --red-d:#963814;
+  --on:#ffffff;
 }
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -35,7 +37,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* Thanh trên cùng */
 .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);background:var(--lake);color:var(--on)}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:18px;white-space:nowrap}
-.logo svg{width:40px}
+.logo img{width:44px;height:44px;border-radius:50%;background:#fff}
 .logo b{font-weight:800}
 .links{display:flex;gap:22px;margin-left:auto}
 .links a{text-decoration:none;font-weight:500;opacity:.92}
@@ -70,16 +72,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--lake);border-color:var(--lake);color:var(--on)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:16px}
 .card{display:flex;flex-direction:column;background:var(--card);border-radius:20px;overflow:hidden;border:1px solid var(--line);text-align:left;padding:0}
-.card .art{background:light-dark(#f3ead9,#0f2b31);aspect-ratio:4/3;display:grid;place-items:center;position:relative}
+.card .art{background:light-dark(#eef4f0,#0d2618);aspect-ratio:4/3;display:grid;place-items:center;position:relative}
 .card .art svg,.card .art img{height:82%;width:auto;object-fit:contain}
 .card .tag{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px}
 .card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
 .card h3{font-size:18px;margin:0}
 .card p{margin:0;font-size:14px;color:var(--muted);flex:1}
 .card .row{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
-.price{font-weight:800;font-size:18px;color:var(--lake)}
-:root[data-theme=dark] .price{color:#7fd0dc}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .price{color:#7fd0dc}}
+.price{font-weight:800;font-size:18px;color:light-dark(var(--lake),#9fd4b0)}
 .plus{width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;font-size:26px;line-height:1;display:grid;place-items:center}
 .card:hover .plus{background:var(--red-d)}
 
@@ -94,7 +94,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* Câu chuyện */
 .story{background:var(--lake);color:var(--on)}
-.story .note{color:#cfe6ea}
+.story .note{color:#cfe3d6}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
 @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:s}
@@ -110,8 +110,8 @@ summary{cursor:pointer;font-weight:600;font-size:17px;min-height:44px;display:fl
 details p{margin:0 0 14px;color:var(--muted)}
 
 /* Chân trang */
-.foot{background:#0a2f37;color:#e9f1f0}
-.foot .note{color:#a9c3c6}
+.foot{background:#06281a;color:#e9f1ec}
+.foot .note{color:#a9c4b3}
 .foot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px}
 .foot-brand{font-size:22px}
 
@@ -123,11 +123,11 @@ details p{margin:0 0 14px;color:var(--muted)}
 /* Bảng trượt (chọn món, giỏ hàng) */
 .sheet{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center}
 .sheet[hidden]{display:none}
-.scrim{position:absolute;inset:0;background:rgba(10,30,35,.55)}
+.scrim{position:absolute;inset:0;background:rgba(6,30,18,.55)}
 .panel{position:relative;width:min(560px,100%);max-height:92%;overflow:auto;background:var(--bg);border-radius:24px 24px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom))}
 @media(min-width:700px){.sheet{align-items:center}.panel{border-radius:24px;max-height:88%}}
 .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--cream);font-size:26px;line-height:1}
-.p-art{height:170px;display:grid;place-items:center;background:light-dark(#f3ead9,#0f2b31);border-radius:18px;margin-bottom:14px}
+.p-art{height:170px;display:grid;place-items:center;background:light-dark(#eef4f0,#0d2618);border-radius:18px;margin-bottom:14px}
 .p-art svg,.p-art img{height:88%;width:auto}
 fieldset{border:0;padding:0;margin:0 0 16px}
 legend{font-weight:700;margin-bottom:8px}
@@ -173,7 +173,7 @@ legend{font-weight:700;margin-bottom:8px}
 .qrbox dd{margin:0;font-weight:600;overflow-wrap:anywhere}
 .warn{background:light-dark(#fff1e6,#3a2418);border-radius:12px;padding:10px 14px;font-size:14px;text-align:left}
 
-.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);opacity:0;z-index:60;background:#1d2a2c;color:#fff;padding:12px 18px;border-radius:12px;font-weight:500;pointer-events:none;transition:.25s;max-width:calc(100% - 32px)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);opacity:0;z-index:60;background:#17261d;color:#fff;padding:12px 18px;border-radius:12px;font-weight:500;pointer-events:none;transition:.25s;max-width:calc(100% - 32px)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}}
 
@@ -186,3 +186,11 @@ legend{font-weight:700;margin-bottom:8px}
   .card .tag{top:8px;left:8px;font-size:12px;padding:1px 8px}
   .card .body{padding:12px 14px}
 }
+
+/* Logo */
+.badge{width:clamp(88px,10vw,120px);height:auto;border-radius:50%;background:#fff;margin-bottom:18px;box-shadow:0 0 0 4px rgba(255,255,255,.25)}
+.story-logo{width:96px;height:auto;border-radius:50%;background:#fff;margin-bottom:16px}
+.foot-logo{width:72px;height:auto;border-radius:50%;background:#fff;margin-bottom:10px}
+.foot-brand{display:block}
+@media(max-width:860px){.badge{display:none}}
+.tabs button[aria-selected=true]{border-color:light-dark(var(--lake),var(--sage))}
