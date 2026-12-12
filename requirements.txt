@@ -1,1 +1,5 @@
 anthropic>=2.20.0
+# Xuất Word / PDF / HTML
+python-docx>=1.1
+fpdf2>=2.8
+markdown-it-py>=3.0

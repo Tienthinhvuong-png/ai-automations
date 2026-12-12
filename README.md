@@ -34,7 +34,8 @@ Kinh doanh Marketing Kế toán Tài chính Hành chính Nhân sự Đào tạo 
 
 Mọi phòng ban làm việc trong cùng một sandbox (máy ảo trên cloud của Anthropic): chạy được Python/bash để
 tính toán, đọc hồ sơ công ty, đọc tệp của phòng khác và ghi sản phẩm ra `/mnt/session/outputs/<mã_phòng>/`.
-Sau mỗi lượt, các tệp kết quả được tải về `./outputs/<session_id>/` trên máy bạn.
+Sau mỗi lượt, các tệp kết quả được tải về `./outputs/<session_id>/` trên máy bạn và tự động xuất sang
+**Word, PDF và một trang HTML** (xem mục [Xuất Word, PDF, HTML](#xuất-word-pdf-html)).
 
 ## Cài đặt
 
@@ -91,6 +92,36 @@ Ví dụ yêu cầu:
 Bạn cũng có thể xem toàn bộ diễn biến của phiên (từng phòng ban, từng công cụ, chi phí) trên Console:
 đường link được in ra khi phiên bắt đầu.
 
+## Xuất Word, PDF, HTML
+
+Sau mỗi lượt, mọi báo cáo `.md` của các phòng ban được xuất vào `outputs/<session_id>/_xuat_ban/`:
+
+```
+_xuat_ban/
+  word/BAO_CAO_TONG_HOP.docx, word/<mã_phòng>/<tên>.docx
+  pdf/BAO_CAO_TONG_HOP.pdf,   pdf/<mã_phòng>/<tên>.pdf
+  index.html                  # một trang duy nhất: mọi báo cáo + bảng .csv, có mục lục theo phòng ban
+```
+
+- **Word**: tiêu đề, đoạn văn, chữ đậm/nghiêng, danh sách, bảng, khối mã; phông Arial.
+- **PDF**: nếu máy có LibreOffice (`soffice`), PDF được chuyển từ bản Word để giữ định dạng đẹp nhất; nếu không,
+  dùng fpdf2 với phông Unicode có sẵn trên máy (Arial trên Windows/macOS, DejaVu/Liberation trên Linux) để hiển thị
+  đúng tiếng Việt. Không tìm thấy phông thì đặt `AI_COMPANY_PDF_FONT=/đường/dẫn/phông.ttf`.
+- **HTML**: trang tự chứa (không cần Internet), hỗ trợ chế độ tối, in được (mỗi báo cáo một trang). Mở bằng trình
+  duyệt, gửi qua email/Zalo, hoặc đăng làm artifact trên Claude để chia sẻ với đồng nghiệp.
+
+Xuất lại thủ công, hoặc xuất một tệp bất kỳ:
+
+```bash
+python -m ai_company.export outputs/<session_id>
+python -m ai_company.export outputs/<session_id> --formats docx,pdf
+python -m ai_company.export docs/gioi_thieu_cong_ty_ai.md --title "Giới thiệu công ty AI"
+```
+
+Ví dụ có sẵn: [`docs/gioi_thieu_cong_ty_ai.md`](docs/gioi_thieu_cong_ty_ai.md) đã được xuất thành
+[Word](docs/_xuat_ban/word/gioi_thieu_cong_ty_ai.docx), [PDF](docs/_xuat_ban/pdf/gioi_thieu_cong_ty_ai.pdf) và
+[HTML](docs/_xuat_ban/index.html).
+
 ## Cấu hình (biến môi trường)
 
 | Biến | Mặc định | Ý nghĩa |
@@ -103,6 +134,8 @@ Bạn cũng có thể xem toàn bộ diễn biến của phiên (từng phòng b
 | `AI_COMPANY_ALLOWED_HOSTS` | (trống) | Danh sách tên miền sandbox được truy cập, cách nhau bởi dấu phẩy |
 | `AI_COMPANY_UNRESTRICTED_NETWORK` | `0` | `1` = sandbox được ra Internet tự do |
 | `AI_COMPANY_PROFILE` | `company_profile.md` | Đường dẫn hồ sơ công ty |
+| `AI_COMPANY_EXPORT` | `docx,pdf,html` | Định dạng xuất sau mỗi lượt (để trống để tắt) |
+| `AI_COMPANY_PDF_FONT` | (tự tìm) | Phông .ttf Unicode cho PDF khi không có LibreOffice |
 
 Sau khi đổi model, công cụ web hoặc mạng, chạy lại `python -m ai_company.setup`.
 
@@ -155,5 +188,7 @@ ai_company/
   ceo.py           # Tổng Giám đốc: prompt điều phối
   setup.py         # tạo/cập nhật environment + agent (chạy khi cấu hình thay đổi)
   run.py           # trò chuyện với Tổng Giám đốc, theo dõi phòng ban, tải tệp kết quả
+  export.py        # xuất báo cáo .md sang Word, PDF, trang HTML
 company_profile.md # hồ sơ công ty (bạn điền)
+docs/              # tài liệu giới thiệu hệ thống (+ bản Word/PDF/HTML)
 ```

@@ -32,6 +32,8 @@ QUY TẮC CHUNG CHO MỌI PHÒNG BAN
     2. Tệp đã tạo (đường dẫn đầy đủ)
     3. Giả định & rủi ro
     4. Việc cần phòng ban khác phối hợp (nếu có)
+- Tài liệu .md sẽ được tự động xuất sang Word và PDF cho Chủ tịch: dùng tiêu đề #/##, danh sách, bảng
+  Markdown chuẩn; không dùng HTML. Mỗi tệp .md bắt đầu bằng một tiêu đề # rõ ràng.
 - Tự kiểm tra lại số liệu và tính nhất quán trước khi báo cáo.
 """
 

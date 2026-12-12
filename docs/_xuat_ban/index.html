@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Công ty AI: cơ cấu tổ chức và cách vận hành</title><style>
+:root{--ink:#1d2433;--muted:#5b6478;--line:#e3e7ee;--bg:#f6f7fb;--card:#fff;--accent:#1f5fae;--accent-soft:#e8f0fb}
+@media (prefers-color-scheme:dark){:root{--ink:#e7eaf0;--muted:#a3abbb;--line:#2b3242;--bg:#121620;--card:#1a1f2b;--accent:#7fb0ff;--accent-soft:#1f2a3d}}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header{padding:28px 32px 20px;border-bottom:1px solid var(--line);background:var(--card)}
+header h1{margin:0 0 4px;font-size:24px}
+header p{margin:0;color:var(--muted)}
+.layout{display:grid;grid-template-columns:260px 1fr;gap:24px;max-width:1280px;margin:0 auto;padding:24px}
+nav{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto}
+nav h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:16px 0 6px}
+nav a{display:block;padding:6px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px}
+nav a:hover{background:var(--accent-soft);color:var(--accent)}
+article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px 34px;margin-bottom:24px;overflow-x:auto}
+article .tag{display:inline-block;font-size:12px;color:var(--accent);background:var(--accent-soft);padding:2px 10px;border-radius:99px;margin-bottom:6px}
+h1,h2,h3,h4{line-height:1.3}
+article h1{font-size:22px;margin-top:4px}
+article h2{font-size:18px;border-bottom:1px solid var(--line);padding-bottom:4px;margin-top:28px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft)}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+code{background:var(--accent-soft);padding:1px 5px;border-radius:4px;font-size:13px}
+pre{background:var(--bg);border:1px solid var(--line);padding:12px;border-radius:8px;overflow:auto}
+pre code{background:none;padding:0}
+blockquote{margin:12px 0;padding:6px 16px;border-left:4px solid var(--accent);color:var(--muted)}
+@media (max-width:860px){.layout{grid-template-columns:1fr}nav{position:static;max-height:none}}
+@media print{nav,header p{display:none}.layout{display:block;padding:0}article{border:none;break-after:page}}
+</style></head><body><header><h1>Công ty AI: cơ cấu tổ chức và cách vận hành</h1><p>1 tài liệu, 0 bảng số liệu · xuất lúc 12/12/2026 19:47</p></header><div class="layout"><nav><h2>Tổng hợp</h2><a href="#doc-0">Công ty AI: cơ cấu tổ chức và cách vận hành</a></nav><main><article id="doc-0"><span class="tag">Tổng hợp · gioi_thieu_cong_ty_ai.md</span><h1>Công ty AI: cơ cấu tổ chức và cách vận hành</h1>
+<p>Tài liệu giới thiệu hệ thống <strong>Công ty AI</strong> gồm 1 Tổng Giám đốc và 11 phòng ban, mỗi phòng là một AI agent chuyên môn chạy trên Claude Managed Agents.</p>
+<h2>1. Cơ cấu tổ chức</h2>
+<table>
+<thead>
+<tr>
+<th>Cấp</th>
+<th>Vai trò</th>
+<th>Model mặc định</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chủ tịch</td>
+<td>Người dùng: giao việc, ra quyết định cuối cùng</td>
+<td>(con người)</td>
+</tr>
+<tr>
+<td>Tổng Giám đốc</td>
+<td>Lập kế hoạch, giao việc, kiểm tra chéo, viết báo cáo tổng hợp</td>
+<td>claude-opus-5-5</td>
+</tr>
+<tr>
+<td>11 phòng ban</td>
+<td>Thực hiện nhiệm vụ chuyên môn, nộp sản phẩm và báo cáo</td>
+<td>claude-sonnet-5-5</td>
+</tr>
+</tbody>
+</table>
+<h2>2. Chức năng các phòng ban</h2>
+<table>
+<thead>
+<tr>
+<th>Phòng ban</th>
+<th>Phụ trách chính</th>
+<th>Sản phẩm điển hình</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kinh doanh</td>
+<td>Chỉ tiêu doanh số, khách hàng mục tiêu, quy trình bán hàng, báo giá, pipeline</td>
+<td>Kế hoạch doanh số, kịch bản chào hàng, dự báo pipeline (.csv)</td>
+</tr>
+<tr>
+<td>Marketing</td>
+<td>Thị trường, thương hiệu, kế hoạch đa kênh, nội dung, ngân sách &amp; KPI</td>
+<td>Kế hoạch marketing, lịch nội dung (.csv)</td>
+</tr>
+<tr>
+<td>Kế toán</td>
+<td>Hạch toán (TT 200/133), hóa đơn điện tử, thuế, bảo hiểm, báo cáo tài chính</td>
+<td>Bảng tính thuế, lương &amp; bảo hiểm, BCTC</td>
+</tr>
+<tr>
+<td>Tài chính</td>
+<td>Ngân sách, dòng tiền, mô hình tài chính, NPV/IRR, phương án vốn</td>
+<td>Ngân sách năm, dòng tiền 12 tháng (3 kịch bản)</td>
+</tr>
+<tr>
+<td>Hành chính</td>
+<td>Văn bản theo NĐ 30/2020, nội quy, tài sản, sự kiện, hậu cần</td>
+<td>Công văn, quyết định, tờ trình, checklist sự kiện</td>
+</tr>
+<tr>
+<td>Nhân sự</td>
+<td>Tổ chức, JD, tuyển dụng, hợp đồng lao động, lương 3P, KPI/OKR</td>
+<td>JD, kế hoạch tuyển dụng, chi phí nhân sự</td>
+</tr>
+<tr>
+<td>Đào tạo</td>
+<td>Nhu cầu đào tạo, onboarding, giáo trình, bài kiểm tra</td>
+<td>Chương trình onboarding 30-60-90, giáo trình, quiz</td>
+</tr>
+<tr>
+<td>Công nghệ</td>
+<td>Chuyển đổi số, phần mềm, lập trình, dữ liệu, an toàn thông tin</td>
+<td>Đề xuất giải pháp, mã nguồn, lộ trình số hóa</td>
+</tr>
+<tr>
+<td>Pháp chế</td>
+<td>Hợp đồng, tuân thủ, điều lệ, sở hữu trí tuệ, tranh chấp</td>
+<td>Hợp đồng mẫu, bảng rà soát rủi ro hợp đồng</td>
+</tr>
+<tr>
+<td>Mua hàng</td>
+<td>Kế hoạch mua hàng &amp; tồn kho, nhà cung cấp, báo giá, nhập khẩu</td>
+<td>Bảng so sánh nhà cung cấp, landed cost (.csv)</td>
+</tr>
+<tr>
+<td>Chăm sóc khách hàng</td>
+<td>Khiếu nại, kịch bản CSKH, bảo hành/đổi trả, CSAT/NPS</td>
+<td>Quy trình &amp; SLA, kịch bản, FAQ, khảo sát</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Quy trình xử lý một yêu cầu</h2>
+<ol>
+<li><strong>Chủ tịch</strong> giao yêu cầu cho Tổng Giám đốc (trò chuyện hoặc một lệnh).</li>
+<li><strong>Tổng Giám đốc</strong> đọc hồ sơ công ty, chia yêu cầu thành nhiệm vụ độc lập, giao cho các phòng, chạy song song khi có thể.</li>
+<li><strong>Các phòng ban</strong> làm việc trong sandbox chung, tính toán bằng Python, lưu sản phẩm vào thư mục của phòng.</li>
+<li><strong>Tổng Giám đốc</strong> kiểm tra chéo số liệu giữa các phòng; văn bản có hệ quả pháp lý được chuyển <strong>Pháp chế</strong> rà soát.</li>
+<li><strong>Báo cáo tổng hợp</strong> <code>BAO_CAO_TONG_HOP.md</code> được viết; mọi tệp được tải về máy và xuất ra <strong>Word, PDF và trang HTML</strong>.</li>
+</ol>
+<h2>4. Phối hợp liên phòng ban</h2>
+<ul>
+<li>Kinh doanh và Marketing cung cấp số liệu doanh thu, ngân sách cho <strong>Tài chính</strong> lập dòng tiền.</li>
+<li>Mua hàng lập kế hoạch mua theo dự báo của <strong>Kinh doanh</strong>; lịch thanh toán nhà cung cấp chuyển <strong>Tài chính</strong>.</li>
+<li>Nhân sự phát hiện nhu cầu đào tạo, chuyển <strong>Đào tạo</strong>; chi phí nhân sự chuyển <strong>Kế toán</strong> và <strong>Tài chính</strong>.</li>
+<li>Chăm sóc khách hàng chuyển lỗi sản phẩm cho <strong>Mua hàng</strong>, cơ hội bán thêm cho <strong>Kinh doanh</strong>, chính sách đổi trả cho <strong>Pháp chế</strong>.</li>
+</ul>
+<h2>5. Nguyên tắc vận hành</h2>
+<ul>
+<li>Mọi tài liệu bằng tiếng Việt, áp dụng pháp luật và thông lệ Việt Nam.</li>
+<li>Không bịa số liệu: giả định được ghi rõ <code>[GIẢ ĐỊNH]</code>.</li>
+<li>Quyết định quan trọng (chi tiền lớn, tuyển dụng, ký hợp đồng, nộp thuế) chỉ là <strong>đề xuất</strong>; Chủ tịch quyết định.</li>
+<li>Mỗi phiên làm việc có trần chi phí (mặc định 10 USD).</li>
+</ul>
+<h2>6. Lệnh sử dụng</h2>
+<pre><code>python -m ai_company.setup                      # tạo/cập nhật các agent
+python -m ai_company.run                        # trò chuyện với Tổng Giám đốc
+python -m ai_company.export outputs/&lt;session&gt;   # xuất lại Word, PDF, HTML
+</code></pre>
+</article></main></div></body></html>

@@ -5,7 +5,8 @@
     python -m ai_company.run --session sesn_...       # tiếp tục phiên cũ
     python -m ai_company.run --budget 20              # trần chi phí phiên (USD), mặc định 10
 
-Kết quả (các tệp phòng ban tạo ra) được tải về ./outputs/<session_id>/ sau mỗi lượt.
+Kết quả (các tệp phòng ban tạo ra) được tải về ./outputs/<session_id>/ sau mỗi lượt, và các báo cáo
+.md được xuất sang Word, PDF và một trang HTML tại ./outputs/<session_id>/_xuat_ban/.
 """
 
 from __future__ import annotations
@@ -19,6 +20,7 @@ from pathlib import Path
 
 import anthropic
 
+from .export import export
 from .setup import load_state, save_state
 
 PROFILE_FILE = Path(os.environ.get("AI_COMPANY_PROFILE", "company_profile.md"))
@@ -268,6 +270,13 @@ def download_outputs(client: anthropic.Anthropic, session_id: str) -> None:
         new += 1
     if new:
         print(f"\n{GREEN}📁 Đã tải {new} tệp kết quả về {target}/{RESET}")
+    if os.environ.get("AI_COMPANY_EXPORT", "docx,pdf,html").strip():
+        formats = tuple(f.strip() for f in os.environ.get("AI_COMPANY_EXPORT", "docx,pdf,html").split(","))
+        try:
+            out = export(target, formats, quiet=True)
+            print(f"{GREEN}📄 Bản Word / PDF / HTML: {out}/ (mở {out / 'index.html'} để xem tất cả){RESET}")
+        except Exception as e:  # không để lỗi xuất tệp làm hỏng phiên làm việc
+            print(f"{YELLOW}Không xuất được Word/PDF/HTML: {e}{RESET}")
 
 
 def main() -> None:
