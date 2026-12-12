@@ -1,6 +1,6 @@
 # Công ty AI: cơ cấu tổ chức và cách vận hành
 
-Tài liệu giới thiệu hệ thống **Công ty AI** gồm 1 Tổng Giám đốc và 11 phòng ban, mỗi phòng là một AI agent chuyên môn chạy trên Claude Managed Agents.
+Tài liệu giới thiệu hệ thống **Công ty AI** gồm 1 Tổng Giám đốc và 15 phòng ban, mỗi phòng là một AI agent chuyên môn chạy trên Claude Managed Agents.
 
 ## 1. Cơ cấu tổ chức
 
@@ -8,7 +8,7 @@ Tài liệu giới thiệu hệ thống **Công ty AI** gồm 1 Tổng Giám đ�
 |---|---|---|
 | Chủ tịch | Người dùng: giao việc, ra quyết định cuối cùng | (con người) |
 | Tổng Giám đốc | Lập kế hoạch, giao việc, kiểm tra chéo, viết báo cáo tổng hợp | claude-opus-5-5 |
-| 11 phòng ban | Thực hiện nhiệm vụ chuyên môn, nộp sản phẩm và báo cáo | claude-sonnet-5-5 |
+| 15 phòng ban | Thực hiện nhiệm vụ chuyên môn, nộp sản phẩm và báo cáo | claude-sonnet-5-5 |
 
 ## 2. Chức năng các phòng ban
 
@@ -25,6 +25,10 @@ Tài liệu giới thiệu hệ thống **Công ty AI** gồm 1 Tổng Giám đ�
 | Pháp chế | Hợp đồng, tuân thủ, điều lệ, sở hữu trí tuệ, tranh chấp | Hợp đồng mẫu, bảng rà soát rủi ro hợp đồng |
 | Mua hàng | Kế hoạch mua hàng & tồn kho, nhà cung cấp, báo giá, nhập khẩu | Bảng so sánh nhà cung cấp, landed cost (.csv) |
 | Chăm sóc khách hàng | Khiếu nại, kịch bản CSKH, bảo hành/đổi trả, CSAT/NPS | Quy trình & SLA, kịch bản, FAQ, khảo sát |
+| Sản xuất | Kế hoạch sản xuất, công suất, BOM, giá thành, SOP, OEE, Lean/5S, an toàn xưởng | Kế hoạch sản xuất (.csv), SOP, bảng giá thành |
+| R&D | Sản phẩm mới & cải tiến, thông số kỹ thuật, mẫu thử, thử nghiệm, tiêu chuẩn sản phẩm | Đề xuất sản phẩm, đặc tả kỹ thuật, kế hoạch thử nghiệm |
+| QC | Kiểm tra IQC/IPQC/OQC, AQL, hàng không phù hợp, 8D/CAPA, SPC, ISO 9001 | Kế hoạch kiểm soát chất lượng, báo cáo 8D |
+| Kho vận | Nhập/xuất/tồn kho, kiểm kê, bố trí kho, vận tải & giao hàng, OTIF | Quy trình kho, kế hoạch giao hàng, chi phí logistics (.csv) |
 
 ## 3. Quy trình xử lý một yêu cầu
 
@@ -39,6 +43,9 @@ Tài liệu giới thiệu hệ thống **Công ty AI** gồm 1 Tổng Giám đ�
 - Kinh doanh và Marketing cung cấp số liệu doanh thu, ngân sách cho **Tài chính** lập dòng tiền.
 - Mua hàng lập kế hoạch mua theo dự báo của **Kinh doanh**; lịch thanh toán nhà cung cấp chuyển **Tài chính**.
 - Nhân sự phát hiện nhu cầu đào tạo, chuyển **Đào tạo**; chi phí nhân sự chuyển **Kế toán** và **Tài chính**.
+- R&D thiết kế sản phẩm, **Sản xuất** xác nhận khả năng sản xuất, **QC** đặt tiêu chuẩn kiểm tra trước khi ra mắt.
+- Sản xuất tính nhu cầu vật tư (MRP) chuyển **Mua hàng**; thành phẩm chuyển **Kho vận** lưu kho và giao hàng.
+- QC phân tích lỗi: lỗi quá trình về **Sản xuất**, lỗi thiết kế về **R&D**, lỗi vật tư về **Mua hàng**.
 - Chăm sóc khách hàng chuyển lỗi sản phẩm cho **Mua hàng**, cơ hội bán thêm cho **Kinh doanh**, chính sách đổi trả cho **Pháp chế**.
 
 ## 5. Nguyên tắc vận hành

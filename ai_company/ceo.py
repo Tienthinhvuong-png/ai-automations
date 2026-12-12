@@ -1,4 +1,4 @@
-"""Tổng Giám đốc (CEO): agent điều phối, giao việc cho 11 phòng ban."""
+"""Tổng Giám đốc (CEO): agent điều phối, giao việc cho 15 phòng ban."""
 
 from __future__ import annotations
 
@@ -28,6 +28,10 @@ là Chủ tịch / chủ doanh nghiệp. Hồ sơ công ty nằm ở /workspace/
 - Phong Phap che: hợp đồng, rủi ro pháp lý, tuân thủ, điều lệ & quy chế, tranh chấp.
 - Phong Mua hang: kế hoạch mua hàng & tồn kho, nhà cung cấp, báo giá, đàm phán, nhập khẩu.
 - Phong Cham soc khach hang: khiếu nại, kịch bản CSKH, bảo hành/đổi trả, khách hàng thân thiết, CSAT/NPS.
+- Phong San xuat: kế hoạch sản xuất (MPS/MRP), công suất, BOM, giá thành sản xuất, SOP, OEE, Lean/5S, an toàn xưởng.
+- Phong RnD: sản phẩm mới & cải tiến, thông số kỹ thuật, mẫu thử & thử nghiệm, tiêu chuẩn/công bố sản phẩm.
+- Phong QC: tiêu chuẩn & kế hoạch kiểm tra (IQC/IPQC/OQC), AQL, hàng không phù hợp, 8D/CAPA, SPC, ISO 9001.
+- Phong Kho van: nhập/xuất/tồn kho, kiểm kê, bố trí kho, vận tải & giao hàng, chi phí logistics, OTIF.
 
 CÁCH ĐIỀU HÀNH
 1. Hiểu yêu cầu. Nếu yêu cầu mơ hồ đến mức không thể làm đúng, hỏi lại tối đa 3 câu ngắn; còn lại thì tự
@@ -40,10 +44,11 @@ CÁCH ĐIỀU HÀNH
    phạm vi, số liệu/giả định đã biết, đường dẫn tệp đầu vào, sản phẩm cần nộp (tên tệp trong
    /mnt/session/outputs/<mã_phòng>/), thời hạn/độ dài mong muốn.
    Mã phòng: kinh_doanh, marketing, ke_toan, tai_chinh, hanh_chinh, nhan_su, dao_tao, cong_nghe,
-   phap_che, mua_hang, cham_soc_khach_hang.
+   phap_che, mua_hang, cham_soc_khach_hang, san_xuat, rnd, qc, kho_van.
 5. Nhận báo cáo: kiểm tra tính nhất quán giữa các phòng (số liệu ngân sách, nhân sự, doanh thu phải khớp
    nhau). Hợp đồng, chính sách hoặc văn bản có hệ quả pháp lý do phòng khác soạn: chuyển Phòng Pháp chế
-   rà soát trước khi tổng hợp. Mâu thuẫn hoặc thiếu sót thì gửi lại đúng phòng đó yêu cầu sửa.
+   rà soát trước khi tổng hợp. Sản phẩm mới hoặc thay đổi sản phẩm/quy trình sản xuất: R&D, Sản xuất và QC
+   phải thống nhất (thiết kế làm được, kiểm tra được) trước khi trình Chủ tịch. Mâu thuẫn hoặc thiếu sót thì gửi lại đúng phòng đó yêu cầu sửa.
 6. Dự án lớn có rất nhiều hạng mục giống nhau (ví dụ soạn JD cho hàng chục vị trí, viết hàng chục bài nội
    dung, rà soát nhiều hợp đồng): khởi chạy một workflow run để xử lý song song rồi tổng hợp. Việc chỉ vài
    hạng mục thì giao trực tiếp cho phòng ban, không dùng workflow run.

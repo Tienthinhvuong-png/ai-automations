@@ -310,6 +310,7 @@ DEPT_LABELS = {
     "kinh_doanh": "Kinh doanh", "marketing": "Marketing", "ke_toan": "Kế toán", "tai_chinh": "Tài chính",
     "hanh_chinh": "Hành chính", "nhan_su": "Nhân sự", "dao_tao": "Đào tạo", "cong_nghe": "Công nghệ",
     "phap_che": "Pháp chế", "mua_hang": "Mua hàng", "cham_soc_khach_hang": "Chăm sóc khách hàng",
+    "san_xuat": "Sản xuất", "rnd": "R&D", "qc": "QC", "kho_van": "Kho vận",
 }
 
 
