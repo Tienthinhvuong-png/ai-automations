@@ -3,9 +3,11 @@
   color-scheme:light dark;
   /* Màu lấy từ logo: xanh rừng #0c4727, xanh xám thân xe #94b8b4, xanh than viền xe #4a5b7c */
   /* Nền vàng kim; chữ trên nền vàng dùng xanh rừng đậm để đủ tương phản */
-  --gold:#d8b04a;
-  --gold-l:#e6c66e;
-  --on-gold:#0c3a20;
+  /* Vàng kim sẫm (đậm hơn ~20% so với #d8b04a) + dải ánh kim chéo tạo độ bóng */
+  --gold:#c99a2a;
+  --gold-sheen:linear-gradient(118deg,#c08f1c 0%,#d2a233 28%,#f3d579 47%,#e2b649 55%,#c99a2a 72%,#bd8d1c 100%);
+  --gold-l:rgba(255,236,180,.38);
+  --on-gold:#06210f;
   --bg:light-dark(#fdf9ee,#17130a);
   --ink:light-dark(#1f2414,#f4efe0);
   --muted:light-dark(#5a5640,#c9c0a4);
@@ -39,7 +41,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .scroll{overflow-x:auto}
 
 /* Thanh trên cùng */
-.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);background:var(--gold);color:var(--on-gold)}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);background:var(--gold) var(--gold-sheen);color:var(--on-gold);box-shadow:inset 0 -1px 0 rgba(120,85,10,.45)}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:18px;white-space:nowrap}
 .logo img{width:44px;height:44px;border-radius:50%;background:#fff}
 .logo b{font-weight:800}
@@ -52,7 +54,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media(max-width:760px){.links{display:none}.cartbtn{margin-left:auto}.cartbtn span{display:none}}
 
 /* Hero */
-.hero{background:var(--gold);color:var(--on-gold);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:center;padding-top:clamp(24px,4vw,56px)}
+.hero{background:var(--gold) var(--gold-sheen);color:var(--on-gold);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:center;padding-top:clamp(24px,4vw,56px)}
 .hero p{font-size:18px;max-width:34em;opacity:.95}
 .hero-art{margin:0}
 .hero-art svg{width:100%;height:auto;border-radius:24px}
@@ -97,12 +99,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .store a{margin-top:8px;align-self:flex-start}
 
 /* Câu chuyện */
-.story{background:var(--gold);color:var(--on-gold)}
-.story .note{color:#4a3d14}
+.story{background:var(--gold) var(--gold-sheen);color:var(--on-gold)}
+.story .note{color:#2e2406}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
 @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:s}
-.steps li{counter-increment:s;display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:14px;background:var(--gold-l);border-radius:18px;padding:14px 16px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:14px;background:var(--gold-l);border-radius:18px;padding:14px 16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
 .steps li::before{content:counter(s);grid-row:span 2;width:48px;height:48px;border-radius:50%;background:var(--lake);color:#fff;font-weight:800;font-size:20px;display:grid;place-items:center}
 .steps b{font-size:18px}
 .steps span{opacity:.9}
