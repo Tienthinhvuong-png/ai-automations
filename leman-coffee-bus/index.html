@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Léman Coffee Bus</title>
+<meta name="claude:search" content="Website và web app đặt món mang đi cho một chuỗi xe cà phê. Khách xem menu, chọn size, đá, đường, topping, thêm vào giỏ, chọn điểm bán và giờ lấy, rồi thanh toán bằng mã QR chuyển khoản hoặc tiền mặt. Trang có hình minh họa chiếc xe buýt cà phê cổ màu xanh hồ nước, đỏ và kem bên hồ và núi, giống một trang đặt món kiểu ứng dụng quán cà phê.">
+<meta name="description" content="Léman Coffee Bus – chuỗi xe buýt cà phê. Xem menu, đặt trước và lấy món tại xe gần bạn, thanh toán QR chuyển khoản.">
+<meta name="theme-color" content="#0e5e6f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Léman Coffee Bus – Đặt món mang đi">
+<meta property="og:description" content="Cà phê pha phin, cold brew và trà trái cây trên những chuyến xe buýt cổ. Đặt trước, đến là lấy.">
+<meta property="og:image" content="icons/og.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"Léman Coffee Bus","servesCuisine":"Cà phê, trà, bánh","priceRange":"25.000đ – 55.000đ","url":"https://lemancoffeebus.vn","currenciesAccepted":"VND","paymentAccepted":"Tiền mặt, chuyển khoản QR"}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="#trang-chu" aria-label="Léman Coffee Bus – về đầu trang">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="10" width="42" height="26" rx="8" fill="#e4572e"/><rect x="3" y="10" width="42" height="11" rx="6" fill="#fffaf2"/><rect x="8" y="13" width="8" height="7" rx="2" fill="#0e5e6f"/><rect x="19" y="13" width="8" height="7" rx="2" fill="#0e5e6f"/><rect x="30" y="13" width="10" height="7" rx="2" fill="#0e5e6f"/><circle cx="13" cy="37" r="5" fill="#1d2a2c"/><circle cx="35" cy="37" r="5" fill="#1d2a2c"/><circle cx="13" cy="37" r="2" fill="#f6e7cf"/><circle cx="35" cy="37" r="2" fill="#f6e7cf"/></svg>
+    <span>Léman <b>Coffee Bus</b></span>
+  </a>
+  <nav class="links" aria-label="Điều hướng chính">
+    <a href="#menu">Menu</a>
+    <a href="#diem-ban">Điểm bán</a>
+    <a href="#cau-chuyen">Câu chuyện</a>
+    <a href="#hoi-dap">Hỏi đáp</a>
+  </nav>
+  <button class="cartbtn" id="openCart" type="button" aria-label="Mở giỏ hàng">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1.2 12.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 7a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    <span>Giỏ</span><b id="cartCount">0</b>
+  </button>
+</header>
+
+<main>
+<section class="hero band" id="trang-chu">
+  <div class="hero-text">
+    <h1>Cà phê trên chuyến xe buýt cổ, đặt trước rồi đến là lấy</h1>
+    <p>Chọn món, chọn xe gần bạn và giờ ghé qua. Thanh toán bằng QR hoặc tiền mặt khi nhận.</p>
+    <div class="cta">
+      <a class="btn red" href="#menu">Đặt món mang đi</a>
+      <a class="btn ghost" href="#diem-ban">Tìm xe gần bạn</a>
+    </div>
+    <button class="install" id="installBtn" type="button" hidden>Cài app lên điện thoại</button>
+  </div>
+  <figure class="hero-art" aria-label="Minh họa xe buýt cà phê Léman đỗ bên hồ, phía sau là dãy núi">
+    <svg viewBox="0 0 800 520" role="img" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9a8"/><stop offset="1" stop-color="#ffefd6"/></linearGradient>
+        <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fb7c2"/><stop offset="1" stop-color="#2d8796"/></linearGradient>
+        <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bfe6ec"/><stop offset="1" stop-color="#6fb7c2"/></linearGradient>
+        <clipPath id="bodyclip"><rect x="120" y="190" width="560" height="220" rx="44"/></clipPath>
+      </defs>
+      <rect width="800" height="520" fill="url(#sky)"/>
+      <circle cx="610" cy="120" r="54" fill="#ffb36b"/>
+      <path d="M0 270 L120 170 L200 230 L300 120 L410 225 L500 150 L620 240 L720 175 L800 225 V300 H0Z" fill="#b9c9cf"/>
+      <path d="M300 120 L330 148 L312 150 L300 140 L285 152 L272 147Z M500 150 L522 170 L500 168 L486 172Z" fill="#fffaf2"/>
+      <path d="M0 290 L90 230 L180 275 L270 215 L380 285 L470 240 L560 280 L680 230 L800 275 V320 H0Z" fill="#8fa9b1"/>
+      <rect y="300" width="800" height="90" fill="url(#lake)"/>
+      <path d="M60 330 h90 M260 350 h120 M520 335 h70 M640 360 h110" stroke="#bfe6ec" stroke-width="4" stroke-linecap="round"/>
+      <rect y="385" width="800" height="135" fill="#e9d3b4"/>
+      <ellipse cx="400" cy="470" rx="320" ry="20" fill="#1d2a2c" opacity=".18"/>
+      <!-- Biển hiệu trên nóc -->
+      <rect x="250" y="148" width="300" height="46" rx="10" fill="#1d2a2c"/>
+      <text x="400" y="179" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="800" font-size="24" fill="#fffaf2">LÉMAN COFFEE BUS</text>
+      <rect x="290" y="192" width="8" height="12" fill="#1d2a2c"/><rect x="502" y="192" width="8" height="12" fill="#1d2a2c"/>
+      <!-- Thân xe -->
+      <g clip-path="url(#bodyclip)">
+        <rect x="120" y="190" width="560" height="220" fill="#0e5e6f"/>
+        <rect x="120" y="190" width="560" height="96" fill="#fffaf2"/>
+        <rect x="120" y="286" width="560" height="16" fill="#e4572e"/>
+        <rect x="120" y="380" width="560" height="30" fill="#0a4a57"/>
+        <rect x="120" y="190" width="560" height="10" fill="#ffffff" opacity=".6"/>
+      </g>
+      <!-- Cửa sổ -->
+      <rect x="150" y="210" width="70" height="60" rx="12" fill="url(#glass)"/>
+      <rect x="236" y="210" width="70" height="60" rx="12" fill="url(#glass)"/>
+      <rect x="590" y="210" width="72" height="60" rx="12" fill="url(#glass)"/>
+      <path d="M598 218 l18 0 l-26 40z" fill="#fff" opacity=".5"/>
+      <!-- Ô cửa bán hàng + mái hiên sọc -->
+      <rect x="330" y="214" width="236" height="120" rx="10" fill="#3b2416"/>
+      <rect x="340" y="224" width="216" height="80" rx="6" fill="#ffcf8a" opacity=".85"/>
+      <g>
+        <path d="M318 206 h260 l-14 44 h-232z" fill="#fffaf2"/>
+        <path d="M318 206 h37 l-5 44 h-33z M392 206 h37 l-2 44 h-36z M466 206 h37 l1 44 h-36z M540 206 h38 l-14 44 h-29z" fill="#e4572e"/>
+        <path d="M332 250 q16 14 33 0 q16 14 33 0 q16 14 33 0 q16 14 33 0 q16 14 33 0 q16 14 33 0 q16 14 32 0" fill="#e4572e"/>
+      </g>
+      <rect x="322" y="328" width="252" height="14" rx="4" fill="#c98b5a"/>
+      <!-- Ly trên quầy -->
+      <path d="M360 296 l26 0 -4 32 -18 0z" fill="#fffaf2"/><rect x="358" y="292" width="30" height="7" rx="3" fill="#0e5e6f"/>
+      <path d="M404 300 l24 0 -3 28 -18 0z" fill="#f2a541" opacity=".9"/><path d="M418 300 l8 -22" stroke="#e4572e" stroke-width="4" stroke-linecap="round"/>
+      <path d="M448 294 l26 0 -4 34 -18 0z" fill="#fffaf2"/><rect x="446" y="290" width="30" height="7" rx="3" fill="#0e5e6f"/>
+      <path d="M496 302 l22 0 -3 26 -16 0z" fill="#b07a4f"/>
+      <!-- Bảng menu dựng bên xe -->
+      <g>
+        <path d="M70 470 l26 -120 h68 l26 120" fill="none" stroke="#3b2416" stroke-width="6"/>
+        <rect x="88" y="330" width="84" height="104" rx="6" fill="#1d2a2c"/>
+        <text x="130" y="356" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-weight="800" font-size="15" fill="#ffcf8a">MENU</text>
+        <path d="M100 372 h60 M100 388 h46 M100 404 h54 M100 420 h40" stroke="#fffaf2" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+      </g>
+      <!-- Đèn pha, cản -->
+      <circle cx="676" cy="330" r="14" fill="#ffe7a8" stroke="#1d2a2c" stroke-width="4"/>
+      <rect x="660" y="384" width="34" height="14" rx="6" fill="#9aa6a8"/>
+      <rect x="108" y="384" width="30" height="14" rx="6" fill="#9aa6a8"/>
+      <!-- Bánh xe -->
+      <g fill="#1d2a2c"><circle cx="228" cy="410" r="44"/><circle cx="574" cy="410" r="44"/></g>
+      <g fill="#f6e7cf"><circle cx="228" cy="410" r="19"/><circle cx="574" cy="410" r="19"/></g>
+      <g fill="#0e5e6f"><circle cx="228" cy="410" r="7"/><circle cx="574" cy="410" r="7"/></g>
+      <!-- Dây đèn trang trí -->
+      <path d="M130 196 q70 -36 140 -10" fill="none" stroke="#3b2416" stroke-width="2"/>
+      <g fill="#ffcf8a"><circle cx="160" cy="184" r="5"/><circle cx="196" cy="176" r="5"/><circle cx="232" cy="178" r="5"/></g>
+    </svg>
+  </figure>
+</section>
+
+<section class="menu band" id="menu">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Menu</h2>
+      <p class="note">Menu, giá và hình đang là bản mẫu để duyệt giao diện; sửa trong data/menu.js.</p>
+    </div>
+    <div class="tabs scroll" id="tabs" role="tablist" aria-label="Danh mục món"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="stores band" id="diem-ban">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Các chuyến xe đang đỗ</h2>
+      <p class="note">Địa chỉ và giờ mở cửa đang là mẫu.</p>
+    </div>
+    <div class="store-list" id="storeList"></div>
+  </div>
+</section>
+
+<section class="story band" id="cau-chuyen">
+  <div class="wrap two">
+    <div>
+      <h2>Một chiếc xe, một ly cà phê ngon, một góc phố</h2>
+      <p>Léman Coffee Bus biến những chiếc xe buýt cổ thành quầy cà phê lưu động. Mỗi xe đỗ ở một góc quen của thành phố, pha phin và espresso tại chỗ, phục vụ nhanh cho người đang trên đường.</p>
+      <p class="note">Đoạn giới thiệu mẫu; thay bằng câu chuyện thật của thương hiệu.</p>
+    </div>
+    <ol class="steps">
+      <li><b>Chọn món</b><span>Tùy chỉnh size, đá, đường, topping.</span></li>
+      <li><b>Chọn xe và giờ lấy</b><span>Quán bắt đầu pha trước giờ hẹn.</span></li>
+      <li><b>Thanh toán</b><span>Quét QR chuyển khoản hoặc trả tiền mặt.</span></li>
+      <li><b>Đến lấy</b><span>Đọc mã đơn tại quầy, nhận món ngay.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="faq band" id="hoi-dap">
+  <div class="wrap">
+    <h2>Hỏi đáp và chính sách</h2>
+    <details><summary>Bao lâu thì món sẵn sàng?</summary><p>Khoảng 10 phút sau khi đặt. Bạn có thể chọn giờ lấy muộn hơn khi thanh toán.</p></details>
+    <details><summary>Thanh toán thế nào?</summary><p>Quét mã VietQR bằng app ngân hàng bất kỳ (số tiền và nội dung điền sẵn), hoặc trả tiền mặt khi nhận món. Quán không thu thông tin thẻ.</p></details>
+    <details><summary>Muốn đổi hoặc hủy đơn?</summary><p>Gọi hoặc nhắn Zalo cho quán trước giờ lấy. Đơn đã chuyển khoản mà hủy trước khi pha sẽ được hoàn tiền trong 24 giờ.</p></details>
+    <details><summary>Món làm sai hoặc không đúng yêu cầu?</summary><p>Báo nhân viên tại xe, quán làm lại ly mới miễn phí.</p></details>
+    <details><summary>Có giao hàng không?</summary><p>Hiện chỉ nhận đặt trước và lấy tại xe.</p></details>
+    <details><summary>Thông tin cá nhân của tôi được dùng thế nào?</summary><p>Tên và số điện thoại chỉ dùng để xác nhận và liên hệ về đơn hàng, không chia sẻ cho bên thứ ba.</p></details>
+    <p class="note">Chính sách đang là bản nháp; chủ quán cần xác nhận trước khi ra mắt.</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot band">
+  <div class="wrap foot-grid">
+    <div>
+      <b class="foot-brand">Léman Coffee Bus</b>
+      <p>Hotline: <a id="hotlineLink" href="#"><span id="hotlineText"></span></a><br>Zalo: <a id="zaloLink" href="#"><span id="zaloText"></span></a></p>
+      <p class="note">Số điện thoại, Zalo đang là số mẫu.</p>
+    </div>
+    <div>
+      <p>Tên doanh nghiệp, mã số thuế, địa chỉ đăng ký kinh doanh: <i>điền thông tin thật</i>.</p>
+      <p><a href="#hoi-dap">Chính sách đổi trả và bảo mật</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- Thanh giỏ hàng nổi trên điện thoại -->
+<button class="dock" id="dock" type="button" hidden><span id="dockCount"></span><b id="dockTotal"></b><span>Xem giỏ</span></button>
+
+<!-- Bảng chọn món -->
+<div class="sheet" id="pSheet" hidden>
+  <div class="scrim" data-close></div>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="pName">
+    <button class="x" type="button" data-close aria-label="Đóng">×</button>
+    <div class="p-art" id="pArt"></div>
+    <h3 id="pName"></h3>
+    <p id="pDesc" class="muted"></p>
+    <form id="pForm"></form>
+    <div class="p-foot">
+      <div class="qty"><button type="button" id="qMinus" aria-label="Giảm số lượng">−</button><output id="qVal">1</output><button type="button" id="qPlus" aria-label="Tăng số lượng">+</button></div>
+      <button class="btn red grow" type="button" id="addBtn">Thêm vào giỏ</button>
+    </div>
+  </div>
+</div>
+
+<!-- Giỏ hàng + thanh toán -->
+<div class="sheet" id="cSheet" hidden>
+  <div class="scrim" data-close></div>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="cTitle">
+    <button class="x" type="button" data-close aria-label="Đóng">×</button>
+    <h3 id="cTitle">Giỏ hàng</h3>
+    <div id="cBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="data/menu.js"></script>
+<script src="js/vendor/qrcode.js"></script>
+<script src="js/vietqr.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
