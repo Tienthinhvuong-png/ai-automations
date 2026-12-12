@@ -17,7 +17,7 @@ Web app (PWA) cho chuỗi xe cà phê **LÉMAN COFFEE BUS**: giới thiệu thư
 
 ```
 index.html            Trang chính
-css/style.css         Giao diện theo logo (xanh rừng #0c4727, xanh xám #94b8b4, nhấn đất nung #b9461c; font Be Vietnam Pro)
+css/style.css         Giao diện: nền vàng kim #d8b04a, xanh rừng #0c4727 theo logo, xanh xám #94b8b4; font Be Vietnam Pro
 config.js             ← SỬA: hotline, Zalo, tài khoản ngân hàng, link nhận đơn
 data/menu.js          ← SỬA: món, giá, topping, điểm bán, giờ mở cửa
 js/app.js             Logic giỏ hàng, đặt món

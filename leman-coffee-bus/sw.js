@@ -1,6 +1,6 @@
 /* Service worker: lưu sẵn giao diện để app mở nhanh và vẫn xem được menu khi mạng yếu.
    Mỗi lần sửa menu/giao diện, tăng số phiên bản VERSION để khách nhận bản mới. */
-const VERSION = 'leman-v2';
+const VERSION = 'leman-v3';
 const ASSETS = ['./', 'index.html', 'css/style.css', 'config.js', 'data/menu.js', 'js/app.js', 'js/vietqr.js', 'js/vendor/qrcode.js', 'manifest.webmanifest', 'icons/logo-256.webp', 'icons/favicon-32.png', 'icons/icon-192.png'];
 
 self.addEventListener('install', e => {
