@@ -1,6 +1,6 @@
 # Công ty AI: cơ cấu tổ chức và cách vận hành
 
-Tài liệu giới thiệu hệ thống **Công ty AI** gồm 1 Tổng Giám đốc và 15 phòng ban, mỗi phòng là một AI agent chuyên môn chạy trên Claude Managed Agents.
+Tài liệu giới thiệu hệ thống **Công ty AI** gồm 1 Tổng Giám đốc và 16 phòng ban, mỗi phòng là một AI agent chuyên môn chạy trên Claude Managed Agents.
 
 ## 1. Cơ cấu tổ chức
 
@@ -8,7 +8,7 @@ Tài liệu giới thiệu hệ thống **Công ty AI** gồm 1 Tổng Giám đ�
 |---|---|---|
 | Chủ tịch | Người dùng: giao việc, ra quyết định cuối cùng | (con người) |
 | Tổng Giám đốc | Lập kế hoạch, giao việc, kiểm tra chéo, viết báo cáo tổng hợp | claude-opus-5-5 |
-| 15 phòng ban | Thực hiện nhiệm vụ chuyên môn, nộp sản phẩm và báo cáo | claude-sonnet-5-5 |
+| 16 phòng ban | Thực hiện nhiệm vụ chuyên môn, nộp sản phẩm và báo cáo | claude-sonnet-5-5 |
 
 ## 2. Chức năng các phòng ban
 
@@ -29,6 +29,7 @@ Tài liệu giới thiệu hệ thống **Công ty AI** gồm 1 Tổng Giám đ�
 | R&D | Sản phẩm mới & cải tiến, thông số kỹ thuật, mẫu thử, thử nghiệm, tiêu chuẩn sản phẩm | Đề xuất sản phẩm, đặc tả kỹ thuật, kế hoạch thử nghiệm |
 | QC | Kiểm tra IQC/IPQC/OQC, AQL, hàng không phù hợp, 8D/CAPA, SPC, ISO 9001 | Kế hoạch kiểm soát chất lượng, báo cáo 8D |
 | Kho vận | Nhập/xuất/tồn kho, kiểm kê, bố trí kho, vận tải & giao hàng, OTIF | Quy trình kho, kế hoạch giao hàng, chi phí logistics (.csv) |
+| Xuất nhập khẩu | Hải quan, mã HS & thuế, chứng từ, C/O & FTA, Incoterms, thanh toán quốc tế | Checklist chứng từ, quy trình thông quan, giá FOB/CIF, landed cost (.csv) |
 
 ## 3. Quy trình xử lý một yêu cầu
 
@@ -45,6 +46,7 @@ Tài liệu giới thiệu hệ thống **Công ty AI** gồm 1 Tổng Giám đ�
 - Nhân sự phát hiện nhu cầu đào tạo, chuyển **Đào tạo**; chi phí nhân sự chuyển **Kế toán** và **Tài chính**.
 - R&D thiết kế sản phẩm, **Sản xuất** xác nhận khả năng sản xuất, **QC** đặt tiêu chuẩn kiểm tra trước khi ra mắt.
 - Sản xuất tính nhu cầu vật tư (MRP) chuyển **Mua hàng**; thành phẩm chuyển **Kho vận** lưu kho và giao hàng.
+- Mua hàng chọn nhà cung cấp nước ngoài, **Xuất nhập khẩu** lo thủ tục hải quan, thuế, chứng từ, rồi bàn giao hàng cho **Kho vận**.
 - QC phân tích lỗi: lỗi quá trình về **Sản xuất**, lỗi thiết kế về **R&D**, lỗi vật tư về **Mua hàng**.
 - Chăm sóc khách hàng chuyển lỗi sản phẩm cho **Mua hàng**, cơ hội bán thêm cho **Kinh doanh**, chính sách đổi trả cho **Pháp chế**.
 
