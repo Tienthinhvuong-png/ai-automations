@@ -275,10 +275,12 @@ def to_pdf_fpdf(md_text: str, out: Path, title: str) -> bool:
 # ---------------------------------------------------------------------------
 
 PAGE_CSS = """
-:root{--ink:#1d2433;--muted:#5b6478;--line:#e3e7ee;--bg:#f6f7fb;--card:#fff;--accent:#1f5fae;--accent-soft:#e8f0fb}
-@media (prefers-color-scheme:dark){:root{--ink:#e7eaf0;--muted:#a3abbb;--line:#2b3242;--bg:#121620;--card:#1a1f2b;--accent:#7fb0ff;--accent-soft:#1f2a3d}}
-*{box-sizing:border-box}
-body{margin:0;font:15px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+:root{color-scheme:light dark;--ink:light-dark(#1d2433,#e7eaf0);--muted:light-dark(#5b6478,#a3abbb);
+--line:light-dark(#e3e7ee,#2b3242);--bg:light-dark(#f6f7fb,#121620);--card:light-dark(#fff,#1a1f2b);
+--accent:light-dark(#1f5fae,#7fb0ff);--accent-soft:light-dark(#e8f0fb,#1f2a3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;overflow-x:clip;font:15px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
 header{padding:28px 32px 20px;border-bottom:1px solid var(--line);background:var(--card)}
 header h1{margin:0 0 4px;font-size:24px}
 header p{margin:0;color:var(--muted)}
@@ -363,7 +365,11 @@ def build_html(root: Path, md_files: list[Path], csv_files: list[Path], title: s
     return (
         '<!DOCTYPE html>\n<html lang="vi"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
-        f"<title>{html.escape(title)}</title><style>{PAGE_CSS}</style></head><body>"
+        f"<title>{html.escape(title)}</title>"
+        '<meta name="claude:search" content="Trang báo cáo tổng hợp của công ty AI: các tài liệu và bảng số liệu '
+        'do các phòng ban AI soạn, xếp theo phòng ban với mục lục bên trái. Đọc, tra cứu và in báo cáo; '
+        'giống một bộ hồ sơ báo cáo nội bộ doanh nghiệp.">'
+        f"<style>{PAGE_CSS}</style></head><body>"
         f"<header><h1>{html.escape(title)}</h1><p>{len(md_files)} tài liệu, {len(csv_files)} bảng số liệu · "
         f"xuất lúc {stamp}</p></header>"
         f'<div class="layout"><nav>{"".join(nav)}</nav><main>{"".join(arts)}</main></div></body></html>'
