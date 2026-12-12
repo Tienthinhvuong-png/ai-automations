@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nhạc Sĩ AI</title>
+<meta name="claude:search" content="Nhạc Sĩ AI là ứng dụng sáng tác ca khúc tiếng Việt: nhập chủ đề, cảm xúc, thể loại, giọng hát và tempo, AI viết lời có vần, đặt hợp âm, viết giai điệu ABC, gợi ý phối khí và prompt Suno/Udio. Có chế độ phổ nhạc cho lời có sẵn, bản nhạc hiển thị và nghe thử ngay, tải MIDI. Giống một trợ lý songwriting, máy tạo lời bài hát và hợp âm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#170d0f);--ink:light-dark(#1b1214,#f6ecec);--mute:light-dark(#6b5a5d,#bfaeb1);
+--red:light-dark(#c8321f,#e2533d);--band:light-dark(#c8321f,#5a1712);--bandink:#fff6f2;
+--lotus:light-dark(#f7d3df,#3a1d27);--line:light-dark(#ead9dc,#3d2a2e);--card:light-dark(#fff,#21151a);--chord:light-dark(#c8321f,#ff8a73)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.1;margin:0}
+header{background:var(--band);color:var(--bandink);position:relative;overflow:hidden}
+.hd{max-width:1240px;margin:auto;padding:22px 20px 20px;display:flex;gap:16px;align-items:end;flex-wrap:wrap;position:relative}
+header h1{font-size:clamp(32px,5vw,48px);font-weight:800;letter-spacing:-.02em}
+header p{margin:4px 0 0;max-width:60ch;opacity:.92}
+header svg.staff{position:absolute;inset:0;width:100%;height:100%;opacity:.18;pointer-events:none}
+main{max-width:1240px;margin:auto;padding:20px;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+aside{position:sticky;top:12px;background:var(--lotus);border-radius:14px;padding:16px}
+@media(max-width:860px){aside{position:static}}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{flex:1}
+label{display:block;font-weight:700;font-size:14px;margin:10px 0 4px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
+textarea{resize:vertical;min-height:90px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+button{font:inherit;font-weight:700;min-height:44px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--red);background:transparent;color:var(--red);cursor:pointer}
+button.on,button.go{background:var(--red);color:#fff}
+button.go{width:100%;margin-top:14px;font-size:17px}
+button:disabled{opacity:.5;cursor:wait}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chips button{min-height:36px;padding:4px 10px;font-size:13px;font-weight:500;border-color:var(--line);color:var(--ink);background:var(--card)}
+.small{font-size:13px;color:var(--mute);margin:8px 0 0}
+#status{margin-top:10px;font-size:14px;min-height:1.4em}
+.song{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.meta span{background:var(--lotus);border-radius:999px;padding:4px 12px;font-size:14px}
+.meta b{color:var(--red)}
+#title{font-size:clamp(28px,4vw,42px);font-weight:800;letter-spacing:-.02em}
+#summary{color:var(--mute);margin:6px 0 0;max-width:70ch}
+nav.scroll{display:flex;gap:6px;margin:16px 0 0;padding-bottom:4px}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line)}
+section{margin-top:26px}
+section>h2{font-size:22px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+section>h2 .acts{display:flex;gap:6px;flex-wrap:wrap}
+section>h2 button{min-height:38px;font-size:14px;padding:4px 12px}
+.part{margin-top:16px}
+.part h3{font-size:15px;color:var(--red);font-weight:800;margin-bottom:4px}
+.ln{display:flex;flex-wrap:wrap;align-items:flex-end;margin:2px 0;font-size:17px}
+.sg{display:inline-flex;flex-direction:column;white-space:pre}
+.sg i{font-style:normal;font-weight:700;color:var(--chord);font-size:14px;min-height:1.3em;padding-right:6px}
+.cholo{font-weight:700;color:var(--chord);font-size:15px;word-spacing:.4em}
+#score{background:#fff;color:#111;border-radius:10px;padding:8px;overflow-x:auto}
+#score svg{max-width:100%}
+.abcsel{fill:#c8321f!important}
+.player{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+ul.tones{margin:8px 0 0;padding-left:20px}
+.arr{display:grid;gap:8px;margin-top:8px}
+.arr div{display:grid;grid-template-columns:minmax(0,140px) minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding-top:8px}
+@media(max-width:520px){.arr div{grid-template-columns:minmax(0,1fr);gap:2px}}
+.arr b{color:var(--red)}
+pre{background:var(--lotus);border-radius:10px;padding:12px;white-space:pre-wrap;font:14px/1.6 "Be Vietnam Pro",system-ui,sans-serif;margin:8px 0 0}
+.refine{margin-top:26px;border-top:2px solid var(--red);padding-top:16px}
+.refine .row2{display:flex;gap:8px;flex-wrap:wrap}
+.refine textarea{min-height:60px;flex:1 1 260px}
+#hist{margin-top:14px}
+#hist button{display:block;width:100%;text-align:left;margin-top:6px;border-color:var(--line);color:var(--ink);background:var(--card);font-weight:500;font-size:14px}
+.note{font-size:13px;color:var(--mute)}
+.hide{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/abcjs@6.4.4/dist/abcjs-basic-min.js"></script>
+</head>
+<body>
+<header>
+<svg class="staff" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true"><g stroke="#fff" stroke-width="2"><line x1="0" y1="40" x2="1200" y2="40"/><line x1="0" y1="60" x2="1200" y2="60"/><line x1="0" y1="80" x2="1200" y2="80"/><line x1="0" y1="100" x2="1200" y2="100"/><line x1="0" y1="120" x2="1200" y2="120"/></g><g fill="#fff"><ellipse cx="640" cy="90" rx="11" ry="8"/><ellipse cx="720" cy="70" rx="11" ry="8"/><ellipse cx="800" cy="50" rx="11" ry="8"/><ellipse cx="880" cy="80" rx="11" ry="8"/><ellipse cx="960" cy="60" rx="11" ry="8"/><ellipse cx="1040" cy="100" rx="11" ry="8"/><ellipse cx="1120" cy="70" rx="11" ry="8"/></g><g stroke="#fff" stroke-width="3"><line x1="650" y1="90" x2="650" y2="30"/><line x1="730" y1="70" x2="730" y2="10"/><line x1="810" y1="50" x2="810" y2="0"/><line x1="890" y1="80" x2="890" y2="20"/><line x1="970" y1="60" x2="970" y2="0"/><line x1="1050" y1="100" x2="1050" y2="40"/><line x1="1130" y1="70" x2="1130" y2="10"/></g></svg>
+<div class="hd"><div><h1>Nhạc Sĩ AI</h1><p>Sáng tác ca khúc gốc tiếng Việt: lời đúng thanh điệu, hợp âm từng câu, giai điệu nghe thử được, phối khí và prompt cho Suno/Udio.</p></div></div>
+</header>
+
+<main>
+<aside>
+<div class="tabs" role="tablist">
+<button id="tNew" class="on" role="tab" aria-selected="true">Sáng tác mới</button>
+<button id="tSet" role="tab" aria-selected="false">Phổ nhạc lời có sẵn</button>
+</div>
+<form id="f">
+<div id="newBox">
+<label for="topic">Chủ đề</label>
+<input id="topic" placeholder="Ví dụ: tình mẹ, chia tay ở sân ga, tuổi 18">
+</div>
+<div id="lyBox" class="hide">
+<label for="lyrics">Lời của bạn</label>
+<textarea id="lyrics" rows="8" placeholder="Dán lời bài hát của bạn. AI chỉ phổ nhạc và chia đoạn, không đổi ý nghĩa."></textarea>
+<label><input type="checkbox" id="allowEdit" style="width:auto;min-height:0"> Cho phép sửa nhẹ từ ngữ cho khớp giai điệu</label>
+</div>
+<label for="mood">Cảm xúc</label>
+<input id="mood" placeholder="Ví dụ: da diết, ấm áp, hy vọng">
+<div class="chips" id="moodChips"></div>
+<div class="row">
+<div><label for="genre">Thể loại</label>
+<select id="genre"></select></div>
+<div><label for="voice">Giọng hát</label>
+<select id="voice"><option>Nữ cao</option><option>Nữ trầm</option><option>Nam cao</option><option>Nam trầm</option><option>Song ca nam nữ</option><option>Thiếu nhi</option><option>Hợp xướng</option></select></div>
+</div>
+<div class="row">
+<div><label for="tempo">Tempo: <span id="tempoV">72</span> BPM</label>
+<input id="tempo" type="range" min="50" max="160" value="72" style="padding:0"></div>
+<div><label for="key">Tông</label>
+<select id="key"><option value="">AI tự chọn</option><option>C</option><option>G</option><option>D</option><option>A</option><option>E</option><option>F</option><option>Bb</option><option>Eb</option><option>Am</option><option>Em</option><option>Dm</option><option>Bm</option><option>Cm</option></select></div>
+</div>
+<label for="extra">Yêu cầu thêm</label>
+<textarea id="extra" rows="2" placeholder="Hình ảnh muốn có, câu hook, độ dài, nhạc cụ..."></textarea>
+<button class="go" id="go" type="submit">Sáng tác</button>
+<div id="status" role="status"></div>
+<p class="small" id="aiNote">AI chỉ viết nội dung gốc, không chép lời bài hát có bản quyền.</p>
+</form>
+<div id="hist"></div>
+</aside>
+
+<div class="song" id="song">
+<h2 id="title"></h2>
+<p id="summary"></p>
+<div class="meta" id="meta"></div>
+<nav class="scroll"><a href="#loi">Lời &amp; hợp âm</a><a href="#giaidieu">Giai điệu</a><a href="#thanhdieu">Thanh điệu</a><a href="#phoikhi">Phối khí</a><a href="#suno">Prompt Suno/Udio</a></nav>
+
+<section id="loi"><h2>Lời &amp; hợp âm <span class="acts"><button data-copy="chordpro">Chép ChordPro</button></span></h2>
+<div id="sheet"></div></section>
+
+<section id="giaidieu"><h2>Giai điệu <span class="acts"><button data-copy="abc">Chép ABC</button><button id="dlAbc" class="hide">Tải .abc</button><button id="dlMid" class="hide">Tải MIDI</button></span></h2>
+<div class="player"><button id="play" class="on">▶ Nghe thử</button><button id="stop">■ Dừng</button><label style="margin:0;display:flex;align-items:center;gap:6px;font-weight:500"><input type="checkbox" id="withChords" checked style="width:auto;min-height:0"> Kèm hợp âm</label></div>
+<div id="score"></div>
+<p class="note" id="abcErr"></p>
+<details><summary class="note">Xem / sửa mã ABC</summary><textarea id="abcSrc" rows="10" style="font-size:14px"></textarea></details>
+</section>
+
+<section id="thanhdieu"><h2>Khớp thanh điệu với cao độ</h2><ul class="tones" id="tones"></ul></section>
+
+<section id="phoikhi"><h2>Phối khí</h2><div class="arr" id="arr"></div></section>
+
+<section id="suno"><h2>Prompt Suno/Udio <span class="acts"><button data-copy="style">Chép Style</button><button data-copy="sl">Chép Lyrics</button></span></h2>
+<label>Style of music (tiếng Anh)</label><pre id="style"></pre>
+<label>Lyrics (có thẻ cấu trúc)</label><pre id="sl"></pre></section>
+
+<div class="refine" id="refineBox">
+<h2 style="font-size:20px;font-weight:800">Chỉnh sửa bài này</h2>
+<p class="note">Ví dụ: "điệp khúc bắt tai hơn", "đổi sang bolero 6/8", "hạ tông cho giọng nam", "thêm bridge buồn hơn".</p>
+<div class="row2"><textarea id="ask" placeholder="Bạn muốn sửa gì?"></textarea><button id="refine" class="on" style="align-self:flex-end">Sửa bài</button></div>
+<div class="chips" id="refChips"></div>
+</div>
+<p class="note" id="sampleNote" style="margin-top:20px">Bài mẫu do Nhạc Sĩ AI viết để minh hoạ.</p>
+</div>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const GENRES=['Ballad','Bolero','Dân ca','Nhạc trẻ / V-Pop','Thiếu nhi','Pop ballad','Acoustic','Indie','R&B','Rap / Hip-hop','Nhạc tiền chiến','Rock','EDM','Lofi chill','Nhạc Trịnh-style (tự sự, triết lý)','Nhạc cách mạng / hành khúc'];
+const MOODS=['da diết','ấm áp','hy vọng','tiếc nuối','vui tươi','hào hùng','bình yên','cô đơn'];
+const REFS=['Điệp khúc bắt tai hơn','Lời bớt sáo rỗng','Đổi sang bolero 4/4','Hạ tông cho giọng nam','Thêm bridge cao trào','Rút gọn còn 3 phút'];
+$('genre').innerHTML=GENRES.map(g=>`<option>${esc(g)}</option>`).join('');
+$('moodChips').innerHTML=MOODS.map(m=>`<button type="button" data-m="${esc(m)}">${esc(m)}</button>`).join('');
+$('refChips').innerHTML=REFS.map(m=>`<button type="button" data-r="${esc(m)}">${esc(m)}</button>`).join('');
+
+const SAMPLE={title:"Hiên Nhà Ngày Mưa",summary:"Ballad tự sự về người con xa quê nhớ hiên nhà và bàn tay mẹ trong những ngày mưa.",key:"C",timeSignature:"4/4",tempo:72,genre:"Ballad",voice:"Nam cao",mood:"da diết, ấm áp",
+sections:[
+{name:"Intro",chords:"| C | Am | F | G |"},
+{name:"Verse 1",lines:["[C]Mưa rơi lộp độp [Am]trên hiên gạch","[F]Mẹ ngồi vá áo [G]cạnh bếp than","[C]Ngọn đèn khuya [Am]nghiêng theo tiếng gió","[F]Con đi xa, [G]nhà vẫn chờ [C]sang"]},
+{name:"Pre-chorus",lines:["[Dm]Bao nhiêu phố lạ [Em]con đã qua","[F]Chẳng nơi nào thơm [G]mùi khói nhà"]},
+{name:"Chorus",lines:["[C]Về thôi, về với [Am]hiên nhà ngày mưa","[F]Nơi có bàn tay mẹ [G]hong khô áo xưa","[C]Về thôi, dù đời [Am]ngoài kia còn xa","[F]Vẫn còn một ô cửa sáng [G]chờ [C]ta"]},
+{name:"Verse 2",lines:["[C]Năm nay mái ngói [Am]rêu thêm lớp","[F]Mẹ cười bảo: [G]\"Nhà vẫn như xưa\"","[C]Con nhìn tay mẹ [Am]nhiều nếp gấp","[F]Như tấm bản đồ [G]những tháng năm [C]mưa"]},
+{name:"Bridge",lines:["[Am]Nếu một mai con [Em]lạc giữa phố đông","[F]Chỉ cần nhớ tiếng mưa [G]trên ngói hồng"]},
+{name:"Outro",lines:["[F]Về thôi… [G]hiên nhà ngày [C]mưa"]}],
+melodyAbc:`X:1
+T:Hiên Nhà Ngày Mưa (Điệp khúc)
+M:4/4
+L:1/8
+Q:1/4=72
+K:C
+"C"E2 G4 E A | "Am"G2 E2 D E3 |
+w: Về thôi, về với hiên nhà ngày mưa
+"F"G c G A F3 z | "G"G2 G2 c2 B2 |
+w: Nơi có bàn tay mẹ hong khô áo xưa
+"C"E2 G4 E D | "Am"D G E G4 z |
+w: Về thôi, dù đời ngoài kia còn xa
+"F"A F E G F2 c2 | "G"G4 "C"c4 |]
+w: Vẫn còn một ô cửa sáng chờ ta`,
+toneNotes:["Chữ thanh huyền (về, nhà, ngày, bàn, chờ) đặt ở nốt thấp hơn chữ đứng trước để không bị nghe thành thanh ngang.","Chữ thanh sắc (với, có, áo, sáng) nhảy lên nốt cao, giữ đúng nghĩa khi hát.","Thanh nặng (mẹ, một) đặt ở nốt thấp, ngắn, rơi xuống ngay.","Câu kết dừng trên nốt chủ C với chữ thanh ngang \"ta\" cho cảm giác về nhà, khép bài."],
+arrangement:[{part:"Intro",instruments:"Piano solo, mưa nền (field recording)",notes:"Rải hợp âm nốt đen, pedal giữ, rất nhẹ."},{part:"Verse",instruments:"Piano + guitar mộc",notes:"Guitar quạt chả nhẹ, bass vào từ câu 3."},{part:"Pre-chorus",instruments:"Thêm đàn dây (strings pad)",notes:"Crescendo 2 ô nhịp, trống tom dồn ở ô cuối."},{part:"Chorus",instruments:"Full band: piano, strings, trống, bass",notes:"Trống nhịp ballad 1-3, sáo trúc đáp lời sau mỗi câu."},{part:"Bridge",instruments:"Strings + sáo trúc",notes:"Rút trống, nâng tông nửa cung cho điệp khúc cuối."},{part:"Outro",instruments:"Piano solo + tiếng mưa",notes:"Ritardando, kết trên C sus2."}],
+sunoStyle:"Vietnamese emotional ballad, male tenor vocals, 72 BPM, C major, piano and acoustic guitar, warm strings, bamboo flute (sao truc) fills, soft rain ambience, nostalgic, heartfelt",
+sunoLyrics:""};
+
+let song=null,mode='new',busy=false,history=[];
+try{history=JSON.parse(localStorage.getItem('nsai-hist')||'[]')}catch(e){}
+
+const segs=line=>{const out=[];const re=/\[([^\]]+)\]/g;let last=0,ch='',m;while((m=re.exec(line))){if(m.index>last||ch)out.push([ch,line.slice(last,m.index)]);ch=m[1];last=re.lastIndex}out.push([ch,line.slice(last)]);return out.filter(s=>s[0]||s[1])};
+const sunoLy=s=>(s.sections||[]).map(p=>`[${p.name}]\n`+(p.lines?p.lines.map(l=>l.replace(/\[[^\]]*\]/g,'')).join('\n'):'(instrumental)')).join('\n\n');
+const chordpro=s=>`{title: ${s.title}}\n{key: ${s.key}}\n{time: ${s.timeSignature}}\n{tempo: ${s.tempo}}\n\n`+(s.sections||[]).map(p=>`{comment: ${p.name}}\n`+(p.lines?p.lines.join('\n'):p.chords||'')).join('\n\n');
+
+function render(s){
+  song=s;stop();
+  $('title').textContent=s.title||'Bài hát';
+  $('summary').textContent=s.summary||'';
+  $('meta').innerHTML=[['Tông',s.key],['Nhịp',s.timeSignature],['Tempo',s.tempo&&s.tempo+' BPM'],['Thể loại',s.genre],['Giọng',s.voice],['Cảm xúc',s.mood]].filter(x=>x[1]).map(([a,b])=>`<span>${a}: <b>${esc(b)}</b></span>`).join('');
+  $('sheet').innerHTML=(s.sections||[]).map(p=>`<div class="part"><h3>${esc(p.name)}</h3>`+(p.lines&&p.lines.length?p.lines.map(l=>`<div class="ln">${segs(l).map(([c,t])=>`<span class="sg"><i>${esc(c)}</i>${esc(t)||' '}</span>`).join('')}</div>`).join(''):`<div class="cholo">${esc(p.chords||'')}</div>`)+`</div>`).join('');
+  $('abcSrc').value=s.melodyAbc||'';drawAbc();
+  $('tones').innerHTML=(s.toneNotes||[]).map(t=>`<li>${esc(t)}</li>`).join('');
+  $('arr').innerHTML=(s.arrangement||[]).map(a=>`<div><b>${esc(a.part)}</b><span><strong>${esc(a.instruments)}</strong><br>${esc(a.notes)}</span></div>`).join('');
+  $('style').textContent=s.sunoStyle||'';
+  $('sl').textContent=s.sunoLyrics||sunoLy(s);
+}
+
+let visual=null;
+function drawAbc(){
+  const abc=$('abcSrc').value;$('abcErr').textContent='';
+  if(!window.ABCJS){$('score').textContent='Không tải được thư viện bản nhạc.';return}
+  try{visual=ABCJS.renderAbc('score',abc,{responsive:'resize',add_classes:true,paddingleft:4,paddingright:4})[0];
+    if(visual&&visual.warnings&&visual.warnings.length)$('abcErr').textContent='Lưu ý mã ABC: '+visual.warnings.length+' cảnh báo nhỏ.';
+  }catch(e){$('abcErr').textContent='Mã ABC lỗi: '+e.message}
+}
+$('abcSrc').addEventListener('input',()=>{if(song)song.melodyAbc=$('abcSrc').value;drawAbc()});
+
+/* simple WebAudio player */
+let ac=null,nodes=[],endT=null;
+function stop(){nodes.forEach(n=>{try{n.stop()}catch(e){}});nodes=[];clearTimeout(endT);document.querySelectorAll('.abcsel').forEach(e=>e.classList.remove('abcsel'));$('play').textContent='▶ Nghe thử'}
+function tone(f,t,d,v,type){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(v*.35,t+Math.min(d,.6));g.gain.linearRampToValueAtTime(0.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.05);nodes.push(o)}
+$('play').addEventListener('click',()=>{
+  stop();if(!visual)return;
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+    const a=visual.setUpAudio({chordsOff:!$('withChords').checked});
+    const qpm=visual.getBpm?visual.getBpm():(song&&song.tempo)||80;const beat=visual.getBeatLength?visual.getBeatLength():.25;
+    const sec=w=>w/beat*60/qpm;const t0=ac.currentTime+.15;let end=0;
+    a.tracks.forEach((tr,ti)=>tr.forEach(ev=>{if(ev.cmd!=='note'||ev.pitch==null)return;const f=440*2**((ev.pitch-69)/12);const st=sec(ev.start),du=Math.max(.08,sec(ev.duration));end=Math.max(end,st+du);
+      tone(f,t0+st,du,ti===0?.22:.06,ti===0?'triangle':'sine')}));
+    $('play').textContent='♪ Đang phát';endT=setTimeout(stop,(end+.5)*1000);
+  }catch(e){$('abcErr').textContent='Không phát được: '+e.message}
+});
+$('stop').addEventListener('click',stop);
+
+/* copy */
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-copy]');if(!b||!song)return;
+  const k=b.dataset.copy;const txt=k==='chordpro'?chordpro(song):k==='abc'?$('abcSrc').value:$(k).textContent;
+  try{await navigator.clipboard.writeText(txt);flash(b,'Đã chép')}catch(err){flash(b,'Không chép được')}
+});
+function flash(b,t){const o=b.textContent;b.textContent=t;setTimeout(()=>b.textContent=o,1400)}
+
+/* downloads */
+const fname=()=>(song&&song.title||'bai-hat').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').replace(/[^\w]+/g,'-').toLowerCase();
+window.claude&&claude.use('downloads').then(d=>{if(!d)return;
+  $('dlAbc').classList.remove('hide');$('dlMid').classList.remove('hide');
+  $('dlAbc').onclick=()=>d.save({filename:fname()+'.abc',data:new Blob([$('abcSrc').value],{type:'text/plain'})}).catch(()=>{});
+  $('dlMid').onclick=()=>{try{const m=ABCJS.synth.getMidiFile($('abcSrc').value,{midiOutputType:'binary'});d.save({filename:fname()+'.mid',data:new Blob([m[0]],{type:'audio/midi'})}).catch(()=>{})}catch(e){$('abcErr').textContent='Không tạo được MIDI: '+e.message}};
+}).catch(()=>{});
+
+/* history */
+function saveHist(s){history=[{t:Date.now(),s},...history.filter(h=>h.s.title!==s.title)].slice(0,15);try{localStorage.setItem('nsai-hist',JSON.stringify(history))}catch(e){}drawHist()}
+function drawHist(){$('hist').innerHTML=history.length?`<label>Bài đã viết</label>`+history.map((h,i)=>`<button data-h="${i}">${esc(h.s.title)} · ${esc(h.s.genre||'')}</button>`).join(''):''}
+$('hist').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(b){render(history[+b.dataset.h].s);$('sampleNote').classList.add('hide');$('song').scrollIntoView({behavior:'smooth'})}});
+
+/* form */
+function setMode(m){mode=m;$('tNew').classList.toggle('on',m==='new');$('tSet').classList.toggle('on',m==='set');$('tNew').setAttribute('aria-selected',m==='new');$('tSet').setAttribute('aria-selected',m==='set');$('newBox').classList.toggle('hide',m!=='new');$('lyBox').classList.toggle('hide',m!=='set');$('go').textContent=m==='new'?'Sáng tác':'Phổ nhạc'}
+$('tNew').onclick=()=>setMode('new');$('tSet').onclick=()=>setMode('set');
+$('tempo').oninput=()=>$('tempoV').textContent=$('tempo').value;
+$('moodChips').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const v=$('mood').value.trim();$('mood').value=v?v+', '+b.dataset.m:b.dataset.m};
+$('refChips').onclick=e=>{const b=e.target.closest('[data-r]');if(b)$('ask').value=b.dataset.r};
+
+const RULES=`Bạn là "Nhạc Sĩ AI", nhạc sĩ chuyên sáng tác ca khúc gốc bằng tiếng Việt.
+Quy tắc:
+- Chỉ sáng tác nội dung gốc. Tuyệt đối không chép hay phỏng lời bài hát có bản quyền; nếu được yêu cầu, hãy viết bài gốc cùng tinh thần.
+- Lời: vần điệu chuẩn (vần chân, vần lưng), hình ảnh cụ thể, tránh sáo rỗng ("trái tim tan vỡ", "nước mắt rơi" kiểu chung chung).
+- Đúng 6 thanh: thanh huyền/nặng/hỏi đặt nốt thấp hoặc đi xuống; sắc/ngã đặt nốt cao hoặc đi lên; ngang ở nốt trung. Giai điệu phải khớp dấu thanh để hát không bị "lệch nghĩa".
+- Cấu trúc: Intro, Verse 1, Pre-chorus, Chorus, Verse 2, (Pre-chorus), Chorus, Bridge, Chorus cuối, Outro (tuỳ thể loại).
+- Hợp âm đặt trong ngoặc vuông ngay trước âm tiết đổi hợp âm, kiểu ChordPro: "[Am]Mưa rơi trên [F]phố".
+- melodyAbc: ABC notation hợp lệ cho abcjs (X:, T:, M:, L:, Q:, K:), giai điệu cho ÍT NHẤT Verse 1 và Chorus, có hợp âm "C" trong ngoặc kép, mỗi dòng nhạc theo sau bởi dòng w: lời tương ứng, MỖI ÂM TIẾT ĐÚNG MỘT NỐT (dùng - hoặc _ nếu luyến), tổng trường độ mỗi ô nhịp phải đúng số chỉ nhịp. Không dùng ký tự % trong lời.
+- sunoStyle: tiếng Anh, dưới 200 ký tự, gồm thể loại, giọng, tempo, nhạc cụ, cảm xúc; không nhắc tên nghệ sĩ thật.
+- sunoLyrics: lời đầy đủ không có hợp âm, có thẻ [Intro] [Verse 1] [Pre-Chorus] [Chorus] [Bridge] [Outro].
+Trả về DUY NHẤT một đối tượng JSON (không markdown, không giải thích) theo dạng:
+{"title":"","summary":"1 câu tiếng Việt","key":"","timeSignature":"","tempo":0,"genre":"","voice":"","mood":"",
+"sections":[{"name":"Intro","chords":"| C | Am | F | G |"},{"name":"Verse 1","lines":["[C]...","..."]}],
+"melodyAbc":"","toneNotes":["3-5 ghi chú ngắn: chữ nào đặt nốt nào, vì sao"],
+"arrangement":[{"part":"Intro","instruments":"","notes":""}],
+"sunoStyle":"","sunoLyrics":""}`;
+
+function brief(){
+  const b=[`Thể loại: ${$('genre').value}`,`Giọng hát: ${$('voice').value}`,`Tempo: khoảng ${$('tempo').value} BPM`,`Tông: ${$('key').value||'tự chọn hợp giọng'}`];
+  if($('mood').value.trim())b.push('Cảm xúc: '+$('mood').value.trim());
+  if($('extra').value.trim())b.push('Yêu cầu thêm: '+$('extra').value.trim());
+  return b.join('\n');
+}
+
+let sampleFn=null;
+const ready=window.claude?claude.use('sample').then(s=>{sampleFn=s;return s}).catch(()=>null):Promise.resolve(null);
+
+function parseJSON(t){const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)throw new Error('AI không trả về JSON');return JSON.parse(t.slice(a,b+1))}
+
+async function ask(prompt){
+  if(busy)return;
+  const s=sampleFn||await ready;
+  if(!s){$('status').textContent='AI chưa sẵn sàng ở chế độ xem này. Hãy mở trang trên claude.ai khi đã đăng nhập.';return}
+  busy=true;['go','refine'].forEach(i=>$(i).disabled=true);$('status').textContent='Nhạc sĩ đang suy nghĩ…';
+  try{
+    const r=await s(RULES+'\n\n'+prompt,{modelTier:'complex',cache:false,onText:({text})=>{$('status').textContent=`Đang viết… ${text.length} ký tự`}});
+    const out=parseJSON(r.text);out.tempo=+out.tempo||+$('tempo').value;
+    render(out);saveHist(out);$('sampleNote').classList.add('hide');
+    $('status').textContent=r.truncated?'Xong (bị cắt bớt, thử yêu cầu ngắn hơn).':'Xong! Kéo xuống để xem.';
+    if(innerWidth<860)$('song').scrollIntoView({behavior:'smooth'});
+  }catch(e){
+    $('status').textContent=e.code==='rate_limited'?'Đang quá tải, hãy thử lại sau ít phút.':e.code==='not_granted'?'Bạn chưa cho phép trang dùng AI.':'Có lỗi: '+(e.message||e);
+  }finally{busy=false;['go','refine'].forEach(i=>$(i).disabled=false)}
+}
+
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(mode==='new'){
+    const t=$('topic').value.trim();if(!t){$('status').textContent='Hãy nhập chủ đề.';$('topic').focus();return}
+    ask(`NHIỆM VỤ: Sáng tác một ca khúc gốc hoàn chỉnh.\nChủ đề: ${t}\n${brief()}`);
+  }else{
+    const l=$('lyrics').value.trim();if(!l){$('status').textContent='Hãy dán lời bài hát.';$('lyrics').focus();return}
+    ask(`NHIỆM VỤ: Phổ nhạc cho lời có sẵn của người dùng. Giữ nguyên ý nghĩa. ${$('allowEdit').checked?'Được sửa nhẹ từ ngữ để khớp thanh điệu, ghi rõ chỗ sửa trong toneNotes.':'KHÔNG thay đổi chữ nào của lời; chỉ chia đoạn, đặt hợp âm, viết giai điệu. Nếu chữ nào khó khớp thanh, nêu gợi ý trong toneNotes nhưng không tự sửa.'}\n${brief()}\n\nLỜI:\n"""\n${l}\n"""`);
+  }
+});
+$('refine').addEventListener('click',()=>{
+  const q=$('ask').value.trim();if(!q){$('ask').focus();return}
+  const cur={...song};delete cur.sunoLyrics;
+  ask(`NHIỆM VỤ: Chỉnh sửa bài hát dưới đây theo yêu cầu, giữ những phần không được yêu cầu đổi. Trả về bài hoàn chỉnh mới theo đúng dạng JSON.\nYÊU CẦU: ${q}\n\nBÀI HIỆN TẠI:\n${JSON.stringify(cur)}`);
+});
+
+render(SAMPLE);drawHist();
+}
+</script>
+</body>
+</html>
