@@ -1,4 +1,4 @@
-# ai-automations: Công ty AI với 8 phòng ban
+# ai-automations: Công ty AI với 11 phòng ban
 
 Một "công ty" gồm các AI agent chạy trên **Claude Managed Agents**. Bạn (Chủ tịch) giao việc cho
 **Tổng Giám đốc AI**. Tổng Giám đốc lập kế hoạch, chia việc cho các **phòng ban AI** (chạy song song nếu
@@ -13,7 +13,9 @@ Một "công ty" gồm các AI agent chạy trên **Claude Managed Agents**. B�
                      │   hợp, kiểm tra)  │  viết BAO_CAO_TONG_HOP.md
                      └─────────┬─────────┘
    ┌────────┬────────┬────────┬┴───────┬────────┬────────┬────────┐
-Kinh doanh Marketing Kế toán Tài chính Hành chính Nhân sự Đào tạo Công nghệ   claude-sonnet-5-5
+Kinh doanh Marketing Kế toán Tài chính Hành chính Nhân sự Đào tạo Công nghệ
+          ┌──────────────┬──────────────┐
+       Pháp chế      Mua hàng    Chăm sóc khách hàng        (các phòng: claude-sonnet-5-5)
 ```
 
 | Phòng ban | Phụ trách |
@@ -26,6 +28,9 @@ Kinh doanh Marketing Kế toán Tài chính Hành chính Nhân sự Đào tạo 
 | **Nhân sự** | Sơ đồ tổ chức, JD, tuyển dụng, hợp đồng lao động (BLLĐ 2019), lương 3P, KPI/OKR, văn hóa |
 | **Đào tạo** | Phân tích nhu cầu đào tạo, onboarding 30-60-90, giáo trình, bài kiểm tra, đánh giá Kirkpatrick |
 | **Công nghệ** | Chuyển đổi số, chọn phần mềm (ERP/CRM/HRM), viết mã và script tự động hóa, dữ liệu, an toàn thông tin, AI |
+| **Pháp chế** | Soạn & rà soát hợp đồng (BLDS 2015, Luật Thương mại), điều lệ, tuân thủ (quảng cáo, người tiêu dùng, dữ liệu cá nhân, SHTT), rủi ro & tranh chấp |
+| **Mua hàng** | Kế hoạch mua hàng & tồn kho (EOQ, ABC), đánh giá nhà cung cấp, RFQ & so sánh báo giá, đàm phán, nhập khẩu (Incoterms, landed cost) |
+| **Chăm sóc khách hàng** | Quy trình xử lý khiếu nại & SLA, kịch bản hotline/Zalo/Facebook, FAQ, bảo hành/đổi trả, khách hàng thân thiết, CSAT/NPS |
 
 Mọi phòng ban làm việc trong cùng một sandbox (máy ảo trên cloud của Anthropic): chạy được Python/bash để
 tính toán, đọc hồ sơ công ty, đọc tệp của phòng khác và ghi sản phẩm ra `/mnt/session/outputs/<mã_phòng>/`.
@@ -54,7 +59,7 @@ hỏi bạn: khi đó cuộc trò chuyện được gửi tới tổ chức Cons
    ```bash
    python -m ai_company.setup
    ```
-   Script tạo 1 environment, 8 agent phòng ban và 1 agent Tổng Giám đốc, rồi lưu ID vào
+   Script tạo 1 environment, 11 agent phòng ban và 1 agent Tổng Giám đốc, rồi lưu ID vào
    `.ai_company_state.json`. Chạy lại thì agent được **cập nhật thành version mới**, không tạo agent mới.
 
 ## Sử dụng
@@ -94,7 +99,7 @@ Bạn cũng có thể xem toàn bộ diễn biến của phiên (từng phòng b
 | `AI_COMPANY_CEO_EFFORT` | `high` | Mức suy luận của Tổng Giám đốc (`low`…`max`) |
 | `AI_COMPANY_DEPT_MODEL` | `claude-sonnet-5-5` | Model của các phòng ban (đặt `claude-opus-5-5` để có chất lượng cao nhất) |
 | `AI_COMPANY_BUDGET_USD` | `10` | Trần chi phí mặc định cho mỗi phiên |
-| `AI_COMPANY_ENABLE_WEB` | `0` | `1` = bật web search/fetch cho CEO, Kinh doanh, Marketing, Đào tạo, Công nghệ |
+| `AI_COMPANY_ENABLE_WEB` | `0` | `1` = bật web search/fetch cho CEO, Kinh doanh, Marketing, Đào tạo, Công nghệ, Mua hàng |
 | `AI_COMPANY_ALLOWED_HOSTS` | (trống) | Danh sách tên miền sandbox được truy cập, cách nhau bởi dấu phẩy |
 | `AI_COMPANY_UNRESTRICTED_NETWORK` | `0` | `1` = sandbox được ra Internet tự do |
 | `AI_COMPANY_PROFILE` | `company_profile.md` | Đường dẫn hồ sơ công ty |
@@ -104,7 +109,7 @@ Sau khi đổi model, công cụ web hoặc mạng, chạy lại `python -m ai_c
 ### Cho phép truy cập web
 
 Mặc định sandbox chỉ được tải thư viện Python/npm, **không** ra Internet, và các công cụ web bị tắt.
-Muốn phòng Marketing/Kinh doanh tra cứu thị trường, đối thủ:
+Muốn phòng Marketing/Kinh doanh/Mua hàng tra cứu thị trường, đối thủ:
 
 ```bash
 export AI_COMPANY_ENABLE_WEB=1
@@ -136,8 +141,8 @@ python -m ai_company.setup
 ## Tùy biến
 
 - **Sửa chuyên môn một phòng:** sửa `system` trong [`ai_company/departments.py`](ai_company/departments.py).
-- **Thêm phòng ban** (ví dụ Pháp chế, Mua hàng, Chăm sóc khách hàng): thêm một `Department(...)` vào danh sách
-  `DEPARTMENTS` và thêm dòng mô tả vào `CEO_SYSTEM` trong [`ai_company/ceo.py`](ai_company/ceo.py). Tối đa 20 phòng.
+- **Thêm phòng ban** (ví dụ Xuất nhập khẩu, Sản xuất, Kho vận): thêm một `Department(...)` vào danh sách
+  `DEPARTMENTS` và thêm dòng mô tả vào `CEO_SYSTEM` trong [`ai_company/ceo.py`](ai_company/ceo.py). Tối đa 20 phòng (hiện có 11).
 - **Cách điều hành của CEO:** sửa `CEO_SYSTEM` trong `ai_company/ceo.py`.
 
 Sau mỗi thay đổi: `python -m ai_company.setup`.
@@ -146,7 +151,7 @@ Sau mỗi thay đổi: `python -m ai_company.setup`.
 
 ```
 ai_company/
-  departments.py   # 8 phòng ban: mô tả, prompt chuyên môn, công cụ
+  departments.py   # 11 phòng ban: mô tả, prompt chuyên môn, công cụ
   ceo.py           # Tổng Giám đốc: prompt điều phối
   setup.py         # tạo/cập nhật environment + agent (chạy khi cấu hình thay đổi)
   run.py           # trò chuyện với Tổng Giám đốc, theo dõi phòng ban, tải tệp kết quả

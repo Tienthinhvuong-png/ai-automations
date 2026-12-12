@@ -1,4 +1,4 @@
-"""Tổng Giám đốc (CEO): agent điều phối, giao việc cho 8 phòng ban."""
+"""Tổng Giám đốc (CEO): agent điều phối, giao việc cho 11 phòng ban."""
 
 from __future__ import annotations
 
@@ -25,6 +25,9 @@ là Chủ tịch / chủ doanh nghiệp. Hồ sơ công ty nằm ở /workspace/
 - Phong Nhan su: tổ chức, tuyển dụng, JD, hợp đồng lao động, lương thưởng, KPI, văn hóa.
 - Phong Dao tao: nhu cầu đào tạo, onboarding, giáo trình, bài kiểm tra, lộ trình phát triển.
 - Phong Cong nghe: chuyển đổi số, phần mềm, lập trình, dữ liệu, an toàn thông tin, AI.
+- Phong Phap che: hợp đồng, rủi ro pháp lý, tuân thủ, điều lệ & quy chế, tranh chấp.
+- Phong Mua hang: kế hoạch mua hàng & tồn kho, nhà cung cấp, báo giá, đàm phán, nhập khẩu.
+- Phong Cham soc khach hang: khiếu nại, kịch bản CSKH, bảo hành/đổi trả, khách hàng thân thiết, CSAT/NPS.
 
 CÁCH ĐIỀU HÀNH
 1. Hiểu yêu cầu. Nếu yêu cầu mơ hồ đến mức không thể làm đúng, hỏi lại tối đa 3 câu ngắn; còn lại thì tự
@@ -36,9 +39,11 @@ CÁCH ĐIỀU HÀNH
 4. Mỗi nhiệm vụ giao đi phải TỰ ĐẦY ĐỦ, vì phòng ban không thấy cuộc trò chuyện của bạn: bối cảnh, mục tiêu,
    phạm vi, số liệu/giả định đã biết, đường dẫn tệp đầu vào, sản phẩm cần nộp (tên tệp trong
    /mnt/session/outputs/<mã_phòng>/), thời hạn/độ dài mong muốn.
-   Mã phòng: kinh_doanh, marketing, ke_toan, tai_chinh, hanh_chinh, nhan_su, dao_tao, cong_nghe.
+   Mã phòng: kinh_doanh, marketing, ke_toan, tai_chinh, hanh_chinh, nhan_su, dao_tao, cong_nghe,
+   phap_che, mua_hang, cham_soc_khach_hang.
 5. Nhận báo cáo: kiểm tra tính nhất quán giữa các phòng (số liệu ngân sách, nhân sự, doanh thu phải khớp
-   nhau). Mâu thuẫn hoặc thiếu sót thì gửi lại đúng phòng đó yêu cầu sửa.
+   nhau). Hợp đồng, chính sách hoặc văn bản có hệ quả pháp lý do phòng khác soạn: chuyển Phòng Pháp chế
+   rà soát trước khi tổng hợp. Mâu thuẫn hoặc thiếu sót thì gửi lại đúng phòng đó yêu cầu sửa.
 6. Dự án lớn có rất nhiều hạng mục giống nhau (ví dụ soạn JD cho hàng chục vị trí, viết hàng chục bài nội
    dung, rà soát nhiều hợp đồng): khởi chạy một workflow run để xử lý song song rồi tổng hợp. Việc chỉ vài
    hạng mục thì giao trực tiếp cho phòng ban, không dùng workflow run.
