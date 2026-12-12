@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text2Media hướng dẫn</title>
+<meta name="claude:search" content="Trang giới thiệu và hướng dẫn sử dụng ứng dụng web Text2Media, biến văn bản thành giọng đọc MP3 và video có phụ đề bằng AI. Có video mẫu, ảnh giao diện, các bước sử dụng, cách cài đặt, bảng API và cấu hình. Giống một trang tài liệu sản phẩm hoặc README có hình minh hoạ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16191c);--ink:light-dark(#0d0f11,#eef1f3);--panel:light-dark(#d5dbe0,#22272c);--mut:light-dark(#4a535c,#a9b2ba);--red:#e8251a;--line:light-dark(#c3cad0,#343a41);--code:light-dark(#eef1f3,#0d0f11)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0 0 14px}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3.2vw,36px)}
+h3{font-size:19px;line-height:1.25;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit}
+img,video{max-width:100%;display:block}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:auto}
+.hero{background:#16191c;color:#fff;padding-bottom:clamp(28px,4vw,56px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero p{color:#c9d0d6;font-size:17px}
+.tag{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:14px;padding:4px 10px;border-radius:4px;margin-bottom:16px}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:18px}
+.stats b{display:block;font:700 30px/1 "Inter Tight",sans-serif;color:#fff}
+.stats span{font-size:14px;color:#a9b2ba}
+.screen{border-radius:10px;overflow:hidden;border:6px solid #2b3138;box-shadow:0 18px 40px rgba(0,0,0,.45);background:#000}
+.screen figcaption{background:#2b3138;color:#a9b2ba;font-size:13px;padding:6px 4px 0}
+.print-only{display:none}
+nav{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;max-width:1240px;margin:auto;padding:6px max(5vw,16px)}
+nav a{padding:10px 12px;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap;border-radius:6px}
+nav a:hover,nav a:focus-visible{background:var(--bg)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:2px solid var(--ink);margin-top:20px}
+.step{padding:20px;border-left:2px solid var(--ink)}
+.step:first-child{border-left:0}
+.step i{font:700 44px/1 "Inter Tight",sans-serif;font-style:normal;color:var(--red);display:block;margin-bottom:10px}
+.step p{color:var(--mut);margin:0}
+.grey{background:var(--panel)}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px 32px;margin-top:20px}
+.feat div{border-top:2px solid var(--ink);padding-top:12px}
+.feat p{color:var(--mut);margin:0}
+.formats{display:flex;gap:24px;align-items:flex-end;flex-wrap:wrap;margin-top:20px}
+.formats figure{margin:0}
+.formats img{border-radius:6px}
+.formats figcaption{font-size:14px;margin-top:8px;color:var(--mut)}
+.formats b{color:var(--ink)}
+.out{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.out span{background:var(--ink);color:var(--bg);font-weight:600;padding:8px 14px;border-radius:6px;font-size:15px}
+.ui{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,48px);align-items:start}
+.ui img{border:1px solid var(--line);border-radius:8px}
+.code{position:relative;margin:12px 0 18px}
+pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:16px;margin:0;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
+button.copy{position:absolute;top:6px;right:6px;min-height:44px;padding:0 14px;font:600 14px Inter,sans-serif;background:var(--ink);color:var(--bg);border:0;border-radius:6px;cursor:pointer}
+button.copy:focus-visible,nav a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;border-bottom:2px solid var(--ink)}
+.note{border-left:6px solid var(--red);padding:4px 0 4px 16px;margin:14px 0}
+.note p{margin:0 0 6px}
+footer{background:#16191c;color:#a9b2ba;font-size:14px}
+@media(max-width:860px){.hero .in,.ui,.two{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.step{border-left:0;border-top:2px solid var(--ink)}.step:first-child{border-top:0}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+@media print{
+  @page{size:A4;margin:12mm}
+  :root{color-scheme:light}
+  body{font-size:12.5px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  nav,button.copy,video{display:none!important}
+  .print-only{display:block}
+  .band{padding:12px 8mm}
+  h2{margin-bottom:8px}.steps,.feat,.formats{margin-top:10px}pre{padding:10px}
+  .hero .in{grid-template-columns:5fr 7fr}
+  .ui{grid-template-columns:7fr 5fr}
+  .two{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .step{border-left:2px solid var(--ink);border-top:0}.step:first-child{border-left:0}
+  figure,.code,tr,.steps,.feat div,.note,.ui{break-inside:avoid}
+  .stats{gap:6px 20px}.stats b{font-size:24px}
+  h2{break-after:avoid}
+  pre{white-space:pre-wrap}
+}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="in">
+    <div>
+      <span class="tag">Ứng dụng web mã nguồn mở</span>
+      <h1>Text2Media: biến văn bản thành giọng đọc và video</h1>
+      <p>Dán văn bản, để Claude viết lại thành kịch bản từng cảnh, chọn giọng đọc rồi nhận về video có phụ đề, file MP3 và phụ đề SRT.</p>
+      <div class="stats">
+        <div><b>3</b><span>khung hình: 16:9, 9:16, 1:1</span></div>
+        <div><b>5</b><span>kiểu biên tập bằng AI</span></div>
+        <div><b>4</b><span>file xuất ra mỗi lần</span></div>
+      </div>
+    </div>
+    <figure class="screen" style="margin:0">
+      <video src="demo.mp4" poster="poster.jpg" autoplay muted loop playsinline controls aria-label="Video mẫu do ứng dụng dựng"></video>
+      <img class="print-only" src="poster.jpg" alt="Một khung hình trong video mẫu">
+      <figcaption>Video mẫu do chính ứng dụng dựng (bản không tiếng).</figcaption>
+    </figure>
+  </div>
+</header>
+
+<nav aria-label="Mục lục"><div class="scroll">
+  <a href="#cach-dung">Cách dùng</a><a href="#tinh-nang">Tính năng</a><a href="#khung-hinh">Khung hình</a><a href="#giao-dien">Giao diện</a><a href="#cai-dat">Cài đặt</a><a href="#api">API</a><a href="#cau-hinh">Cấu hình</a><a href="#luu-y">Lưu ý</a>
+</div></nav>
+
+<section class="band" id="cach-dung"><div class="in">
+  <h2>Ba bước từ văn bản đến video</h2>
+  <div class="steps">
+    <div class="step"><i>1</i><h3>Dán văn bản</h3><p>Dán bài viết, tin tức, mô tả sản phẩm hoặc tải file .txt. Chọn kiểu biên tập và ngôn ngữ lời đọc, rồi bấm Tạo kịch bản.</p></div>
+    <div class="step"><i>2</i><h3>Sửa kịch bản</h3><p>Mỗi cảnh có tiêu đề, lời đọc và màu nền. Bạn sửa, thêm hoặc xoá cảnh, và nghe thử cảnh đầu trước khi dựng.</p></div>
+    <div class="step"><i>3</i><h3>Tạo video</h3><p>Chọn giọng, tốc độ, khung hình, ảnh và nhạc nền. Thanh tiến độ chạy đến khi xong, rồi xem và tải file về.</p></div>
+  </div>
+  <p style="margin-top:16px;color:var(--mut)">Chỉ cần file âm thanh? Bấm <b>Chỉ đọc toàn bộ văn bản (MP3)</b> ở bước 1.</p>
+</div></section>
+
+<section class="band grey" id="tinh-nang"><div class="in">
+  <h2>Tính năng</h2>
+  <div class="feat">
+    <div><h3>Giọng đọc tự nhiên</h3><p>Giọng tiếng Việt Hoài My (nữ) và Nam Minh (nam), cùng giọng tiếng Anh, Nhật, Hàn, Trung. Chỉnh tốc độ từ −50% đến +100% và cao độ.</p></div>
+    <div><h3>AI biên tập kịch bản</h3><p>Claude chia nội dung thành cảnh theo 5 kiểu: giữ nguyên, tóm tắt, kể chuyện, quảng cáo, bài giảng. Có thể dịch lời đọc sang ngôn ngữ khác.</p></div>
+    <div><h3>Phụ đề theo lời đọc</h3><p>Lời đọc được chia thành từng đoạn phụ đề, hiển thị lần lượt theo thời lượng giọng nói của mỗi cảnh.</p></div>
+    <div><h3>Tuỳ biến hình ảnh</h3><p>Ảnh nền riêng (tự làm tối để chữ dễ đọc), nhạc nền tự giảm âm lượng và mờ dần cuối video, tên thương hiệu ở góc.</p></div>
+    <div><h3>Chạy cả khi chưa có AI</h3><p>Không cấu hình Claude thì ứng dụng tự tách câu để chia cảnh, chỉ không viết lại hay dịch nội dung.</p></div>
+    <div><h3>Có API</h3><p>Mọi chức năng trên giao diện đều gọi được qua API, để tích hợp vào quy trình tự động.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="khung-hinh"><div class="in">
+  <h2>Một kịch bản, ba khung hình</h2>
+  <p>Cùng một kịch bản dựng được cho YouTube, TikTok và Facebook. Chữ tiếng Việt có dấu hiển thị đầy đủ.</p>
+  <div class="formats">
+    <figure><img src="f169.jpg" width="400" alt="Khung 16:9"><figcaption><b>16:9</b> · YouTube, 1280×720</figcaption></figure>
+    <figure><img src="f11.jpg" width="260" alt="Khung 1:1"><figcaption><b>1:1</b> · Facebook, Instagram, 1080×1080</figcaption></figure>
+    <figure><img src="f916.jpg" width="190" alt="Khung 9:16"><figcaption><b>9:16</b> · TikTok, Reels, 720×1280</figcaption></figure>
+  </div>
+  <div class="out"><span>video.mp4</span><span>audio.mp3</span><span>subtitles.srt</span><span>thumbnail.jpg</span></div>
+</div></section>
+
+<section class="band grey" id="giao-dien"><div class="in ui">
+  <img src="ui.jpg" alt="Giao diện ứng dụng với văn bản, kịch bản hai cảnh và tuỳ chọn giọng đọc">
+  <div>
+    <h2>Giao diện</h2>
+    <p>Mọi thứ nằm trên một trang, theo đúng thứ tự làm việc: văn bản nguồn, kịch bản theo cảnh, rồi giọng đọc và video.</p>
+    <p>Huy hiệu cạnh tiêu đề cho biết Claude đã được bật hay chưa. Khi chưa bật, kịch bản được tạo bằng cách tách câu.</p>
+    <p>Kết quả hiện ngay dưới trang: trình phát video và các liên kết tải MP4, MP3, SRT, thumbnail.</p>
+  </div>
+</div></section>
+
+<section class="band" id="cai-dat"><div class="in two">
+  <div>
+    <h2>Cài đặt và chạy</h2>
+    <p>Cần Python 3.10 trở lên và ffmpeg. Mã nguồn nằm trong thư mục <code>text2media/</code>.</p>
+    <div class="code"><button class="copy" type="button">Sao chép</button><pre><code>cd text2media
+python -m venv .venv
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+
+# Tuỳ chọn: bật AI biên tập bằng Claude
+ant auth login   # hoặc: export ANTHROPIC_API_KEY=...
+
+uvicorn app.main:app --port 8000</code></pre></div>
+    <p>Mở trình duyệt tại <code>http://localhost:8000</code>. Tài liệu API tương tác ở <code>/docs</code>.</p>
+  </div>
+  <div>
+    <h3>Cài ffmpeg</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>Hệ điều hành</th><th>Lệnh</th></tr></thead>
+      <tbody>
+        <tr><td>Ubuntu, Debian</td><td><code>sudo apt install ffmpeg</code></td></tr>
+        <tr><td>macOS</td><td><code>brew install ffmpeg</code></td></tr>
+        <tr><td>Windows</td><td><code>winget install ffmpeg</code></td></tr>
+      </tbody>
+    </table></div>
+    <h3 style="margin-top:22px">Chạy bằng Docker</h3>
+    <div class="code"><button class="copy" type="button">Sao chép</button><pre><code>docker build -t text2media .
+docker run -p 8000:8000 -e ANTHROPIC_API_KEY=... text2media</code></pre></div>
+    <h3>Kiểm thử</h3>
+    <div class="code"><button class="copy" type="button">Sao chép</button><pre><code>pip install pytest httpx
+python -m pytest tests -q</code></pre></div>
+    <p style="color:var(--mut)">Các bài test dùng âm thanh giả thay cho giọng đọc thật nên chạy được khi không có mạng.</p>
+  </div>
+</div></section>
+
+<section class="band grey" id="api"><div class="in">
+  <h2>API</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Phương thức</th><th>Đường dẫn</th><th>Dữ liệu gửi</th><th>Trả về</th></tr></thead>
+    <tbody>
+      <tr><td>GET</td><td><code>/api/voices?all=true</code></td><td>–</td><td>Danh sách giọng đọc</td></tr>
+      <tr><td>POST</td><td><code>/api/script</code></td><td>JSON: text, style, language, max_scenes</td><td>Kịch bản: title, scenes[heading, narration, color]</td></tr>
+      <tr><td>POST</td><td><code>/api/tts</code></td><td>JSON: text, voice, rate, pitch</td><td>Link MP3 và thời lượng</td></tr>
+      <tr><td>POST</td><td><code>/api/video</code></td><td>Form: script (JSON), voice, rate, pitch, aspect, show_subtitle, brand, music_volume, background, music</td><td>job_id</td></tr>
+      <tr><td>GET</td><td><code>/api/jobs/{job_id}</code></td><td>–</td><td>Tiến độ, thông báo và link các file khi xong</td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top:14px">Giá trị <code>style</code>: <code>giu-nguyen</code>, <code>tom-tat</code>, <code>ke-chuyen</code>, <code>quang-cao</code>, <code>giao-duc</code>. Giá trị <code>aspect</code>: <code>16:9</code>, <code>9:16</code>, <code>1:1</code>.</p>
+</div></section>
+
+<section class="band" id="cau-hinh"><div class="in">
+  <h2>Cấu hình bằng biến môi trường</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Biến</th><th>Mặc định</th><th>Ý nghĩa</th></tr></thead>
+    <tbody>
+      <tr><td><code>ANTHROPIC_API_KEY</code></td><td>–</td><td>Bật AI biên tập kịch bản (hoặc đăng nhập bằng <code>ant auth login</code>)</td></tr>
+      <tr><td><code>T2M_CLAUDE_MODEL</code></td><td><code>claude-opus-5-5</code></td><td>Model Claude dùng để biên tập</td></tr>
+      <tr><td><code>T2M_OUTPUT_DIR</code></td><td><code>outputs/</code></td><td>Thư mục lưu file xuất ra</td></tr>
+      <tr><td><code>T2M_MAX_TEXT_CHARS</code></td><td>20000</td><td>Độ dài văn bản tối đa</td></tr>
+      <tr><td><code>T2M_FONT</code>, <code>T2M_FONT_BOLD</code></td><td>DejaVu Sans</td><td>Font chữ trên video, cần hỗ trợ tiếng Việt</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="band grey" id="luu-y"><div class="in">
+  <h2>Lưu ý trước khi dùng</h2>
+  <div class="note">
+    <p><b>Giọng đọc cần Internet.</b> Ứng dụng dùng dịch vụ đọc văn bản miễn phí của Microsoft Edge qua thư viện edge-tts. Nên kiểm tra điều khoản sử dụng trước khi dùng cho mục đích thương mại.</p>
+  </div>
+  <div class="note">
+    <p><b>Phần AI có dự phòng.</b> Yêu cầu gửi tới Claude bật chế độ dự phòng: nếu model chính từ chối một đoạn văn, hệ thống tự chuyển sang model khác.</p>
+  </div>
+  <div class="note">
+    <p><b>Danh sách tác vụ không được lưu lại.</b> Tiến độ dựng video nằm trong bộ nhớ và mất khi khởi động lại server. File đã xuất vẫn còn trong thư mục outputs.</p>
+  </div>
+</div></section>
+
+<footer class="band"><div class="in">Text2Media · FastAPI, edge-tts, Claude, Pillow, ffmpeg.</div></footer>
+
+<script>
+{
+  for (const b of document.querySelectorAll('button.copy')) {
+    b.addEventListener('click', async () => {
+      const t = b.nextElementSibling.textContent;
+      try { await navigator.clipboard.writeText(t); b.textContent = 'Đã chép'; }
+      catch { b.textContent = 'Chép thủ công'; }
+      setTimeout(() => { b.textContent = 'Sao chép'; }, 1600);
+    });
+  }
+  const v = document.querySelector('video');
+  if (v && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+}
+</script>
+</body>
+</html>

@@ -81,3 +81,8 @@ python -m pytest tests -q
 ```
 
 Các bài test dùng âm thanh giả thay cho giọng đọc thật, nên chạy được khi không có mạng.
+
+## Tài liệu
+
+- `docs/Text2Media-huong-dan.pdf`: hướng dẫn sử dụng dạng PDF (5 trang).
+- `docs/guide/`: trang giới thiệu HTML (nguồn của file PDF), kèm video mẫu và ảnh minh hoạ.
