@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Văn bản → Giọng đọc & Video</title>
+<style>
+  :root { --bg:#0f172a; --card:#111c33; --line:#24324f; --text:#e2e8f0; --muted:#94a3b8; --acc:#facc15; --acc2:#38bdf8; --err:#f87171; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); }
+  header { padding:24px 20px 8px; max-width:1100px; margin:auto; }
+  header h1 { margin:0; font-size:26px; } header h1 span { color:var(--acc); }
+  header p { color:var(--muted); margin:6px 0 0; }
+  main { max-width:1100px; margin:auto; padding:12px 20px 60px; display:grid; gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; }
+  .card h2 { margin:0 0 12px; font-size:17px; display:flex; align-items:center; gap:8px; }
+  .step { background:var(--acc); color:#111; border-radius:50%; width:24px; height:24px; display:inline-grid; place-items:center; font-size:13px; font-weight:700; }
+  textarea, input, select { width:100%; background:#0b1325; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:9px 10px; font:inherit; }
+  textarea { min-height:170px; resize:vertical; line-height:1.5; }
+  label { font-size:13px; color:var(--muted); display:block; margin-bottom:4px; }
+  .grid { display:grid; gap:12px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:12px; }
+  button { background:var(--acc); color:#111; border:0; border-radius:9px; padding:10px 16px; font-weight:600; cursor:pointer; font:inherit; font-weight:600; }
+  button.secondary { background:transparent; color:var(--text); border:1px solid var(--line); }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  .muted { color:var(--muted); font-size:13px; }
+  .scene { display:grid; grid-template-columns: 34px 1fr 90px 34px; gap:8px; align-items:start; padding:10px 0; border-top:1px solid var(--line); }
+  .scene:first-child { border-top:0; }
+  .scene .num { color:var(--acc); font-weight:700; padding-top:8px; text-align:center; }
+  .scene textarea { min-height:64px; margin-top:6px; }
+  .scene input[type=color] { height:38px; padding:2px; }
+  .scene .del { background:transparent; color:var(--err); border:1px solid var(--line); padding:6px; }
+  progress { width:100%; height:12px; accent-color:var(--acc); }
+  .result { display:grid; gap:14px; grid-template-columns: 2fr 1fr; }
+  @media (max-width:760px){ .result { grid-template-columns:1fr; } .scene { grid-template-columns: 26px 1fr 34px; } .scene .color { display:none; } }
+  video { width:100%; max-height:520px; background:#000; border-radius:10px; }
+  .links a { display:block; color:var(--acc2); margin:6px 0; text-decoration:none; }
+  .msg { padding:10px 12px; border-radius:8px; background:#3b1d1d; color:#fecaca; display:none; margin-top:10px; }
+  .msg.info { background:#1e293b; color:#cbd5e1; }
+  .badge { font-size:12px; padding:2px 8px; border-radius:99px; border:1px solid var(--line); color:var(--muted); font-weight:400; }
+</style>
+</head>
+<body>
+<header>
+  <h1>AI <span>Văn bản → Giọng đọc & Video</span></h1>
+  <p>Dán văn bản, để AI biên tập thành kịch bản, chọn giọng đọc và xuất video có phụ đề trong vài phút.</p>
+</header>
+<main>
+  <section class="card">
+    <h2><span class="step">1</span> Văn bản nguồn <span id="aiBadge" class="badge"></span></h2>
+    <textarea id="text" placeholder="Dán bài viết, tin tức, mô tả sản phẩm, bài giảng…"></textarea>
+    <div class="row">
+      <input type="file" id="txtFile" accept=".txt,.md" style="max-width:260px">
+      <span class="muted" id="count">0 ký tự</span>
+    </div>
+    <div class="grid" style="margin-top:12px">
+      <div><label>Cách AI biên tập</label>
+        <select id="style">
+          <option value="giu-nguyen">Giữ nguyên văn bản (chỉ chia cảnh)</option>
+          <option value="tom-tat">Tóm tắt ngắn gọn</option>
+          <option value="ke-chuyen">Kể chuyện cuốn hút</option>
+          <option value="quang-cao">Video quảng cáo</option>
+          <option value="giao-duc">Bài giảng / giải thích</option>
+        </select></div>
+      <div><label>Ngôn ngữ lời đọc</label>
+        <select id="language">
+          <option value="auto">Giống văn bản gốc</option>
+          <option value="Tiếng Việt">Tiếng Việt</option>
+          <option value="English">English (dịch)</option>
+          <option value="日本語">日本語 (dịch)</option>
+          <option value="한국어">한국어 (dịch)</option>
+          <option value="中文">中文 (dịch)</option>
+        </select></div>
+      <div><label>Số cảnh tối đa</label><input type="number" id="maxScenes" value="12" min="1" max="40"></div>
+    </div>
+    <div class="row">
+      <button id="btnScript">✨ Tạo kịch bản</button>
+      <button class="secondary" id="btnQuickTts">🔊 Chỉ đọc toàn bộ văn bản (MP3)</button>
+    </div>
+    <div class="msg" id="msg1"></div>
+    <div id="quickAudio" style="margin-top:12px"></div>
+  </section>
+
+  <section class="card">
+    <h2><span class="step">2</span> Kịch bản theo cảnh <span class="muted" id="engine"></span></h2>
+    <div><label>Tiêu đề video</label><input id="title" placeholder="Tiêu đề"></div>
+    <div id="scenes" style="margin-top:10px"><p class="muted">Chưa có kịch bản. Bấm “Tạo kịch bản” ở bước 1.</p></div>
+    <div class="row"><button class="secondary" id="btnAddScene">+ Thêm cảnh</button></div>
+  </section>
+
+  <section class="card">
+    <h2><span class="step">3</span> Giọng đọc & video</h2>
+    <div class="grid">
+      <div><label>Giọng đọc</label><select id="voice"></select></div>
+      <div><label>Tốc độ đọc: <b id="rateV">0%</b></label><input type="range" id="rate" min="-50" max="100" value="0"></div>
+      <div><label>Cao độ: <b id="pitchV">0Hz</b></label><input type="range" id="pitch" min="-50" max="50" value="0"></div>
+      <div><label>Khung hình</label>
+        <select id="aspect"><option value="16:9">16:9 – YouTube</option><option value="9:16">9:16 – TikTok/Reels</option><option value="1:1">1:1 – Facebook/Instagram</option></select></div>
+      <div><label>Ảnh nền (tuỳ chọn)</label><input type="file" id="bg" accept="image/*"></div>
+      <div><label>Nhạc nền (tuỳ chọn)</label><input type="file" id="music" accept="audio/*"></div>
+      <div><label>Âm lượng nhạc nền: <b id="mvV">12%</b></label><input type="range" id="musicVol" min="0" max="60" value="12"></div>
+      <div><label>Tên thương hiệu / watermark</label><input id="brand" maxlength="40" placeholder="VD: Kênh của tôi"></div>
+    </div>
+    <div class="row">
+      <label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="subs" checked style="width:auto"> Hiện phụ đề trên video</label>
+      <button class="secondary" id="btnPreview">▶ Nghe thử cảnh 1</button>
+      <button id="btnVideo">🎬 Tạo video</button>
+    </div>
+    <div id="previewAudio" style="margin-top:10px"></div>
+    <div id="progressBox" style="display:none;margin-top:14px">
+      <progress id="prog" max="1" value="0"></progress>
+      <div class="muted" id="progMsg"></div>
+    </div>
+    <div class="msg" id="msg3"></div>
+  </section>
+
+  <section class="card" id="resultCard" style="display:none">
+    <h2>🎉 Kết quả</h2>
+    <div class="result">
+      <video id="player" controls></video>
+      <div class="links" id="links"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+let script = null;
+
+function showMsg(id, text, info=false) { const m=$(id); m.textContent=text; m.className='msg'+(info?' info':''); m.style.display=text?'block':'none'; }
+async function api(url, opts={}) {
+  const r = await fetch(url, opts);
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(data.detail || ('Lỗi ' + r.status));
+  return data;
+}
+function busy(btn, on, label) { btn.disabled = on; if (label) { btn.dataset.l ??= btn.textContent; btn.textContent = on ? label : btn.dataset.l; } }
+
+// --- khởi tạo ---
+(async () => {
+  const h = await api('/api/health').catch(()=>({}));
+  $('aiBadge').textContent = h.ai ? 'Claude AI: bật' : 'AI chưa cấu hình – dùng tách câu';
+  const v = await api('/api/voices');
+  $('voice').innerHTML = v.voices.map(x => `<option value="${x.id}">${x.label}</option>`).join('');
+})();
+$('text').oninput = () => $('count').textContent = $('text').value.length.toLocaleString('vi') + ' ký tự';
+$('txtFile').onchange = async e => { const f=e.target.files[0]; if (f) { $('text').value = await f.text(); $('text').oninput(); } };
+$('rate').oninput = () => $('rateV').textContent = $('rate').value + '%';
+$('pitch').oninput = () => $('pitchV').textContent = $('pitch').value + 'Hz';
+$('musicVol').oninput = () => $('mvV').textContent = $('musicVol').value + '%';
+$('language').onchange = () => { const v=$('language').value; const map={'Tiếng Việt':'vi-VN','English':'en-US','日本語':'ja-JP','한국어':'ko-KR','中文':'zh-CN'};
+  const p = map[v]; if (p) { const o=[...$('voice').options].find(o=>o.value.startsWith(p)); if (o) $('voice').value=o.value; } };
+
+// --- kịch bản ---
+function renderScenes() {
+  const box = $('scenes');
+  if (!script || !script.scenes.length) { box.innerHTML = '<p class="muted">Chưa có cảnh nào.</p>'; return; }
+  box.innerHTML = '';
+  script.scenes.forEach((s, i) => {
+    const el = document.createElement('div'); el.className = 'scene';
+    el.innerHTML = `<div class="num">${i+1}</div>
+      <div><input placeholder="Tiêu đề trên màn hình (tuỳ chọn)"><textarea placeholder="Lời đọc"></textarea></div>
+      <div class="color"><label>Màu nền</label><input type="color"></div>
+      <button class="del" title="Xoá cảnh">✕</button>`;
+    const [hd, col] = el.querySelectorAll('input'); const ta = el.querySelector('textarea');
+    hd.value = s.heading || ''; ta.value = s.narration || ''; col.value = /^#[0-9a-f]{6}$/i.test(s.color) ? s.color : '#1e3a8a';
+    hd.oninput = () => s.heading = hd.value; ta.oninput = () => s.narration = ta.value; col.oninput = () => s.color = col.value;
+    el.querySelector('.del').onclick = () => { script.scenes.splice(i,1); renderScenes(); };
+    box.appendChild(el);
+  });
+  $('title').value = script.title || '';
+}
+$('title').oninput = () => { if (script) script.title = $('title').value; };
+$('btnAddScene').onclick = () => { script ??= {title:'', scenes:[]}; script.scenes.push({heading:'', narration:'', color:'#1e3a8a'}); renderScenes(); };
+
+$('btnScript').onclick = async () => {
+  const btn = $('btnScript'); showMsg('msg1','');
+  busy(btn, true, '⏳ AI đang biên tập…');
+  try {
+    script = await api('/api/script', {method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({text:$('text').value, style:$('style').value, language:$('language').value, max_scenes:+$('maxScenes').value})});
+    $('engine').textContent = script.engine === 'claude' ? '· biên tập bởi Claude' : '· tách câu tự động';
+    if (script.warning) showMsg('msg1', script.warning, true);
+    renderScenes();
+  } catch (e) { showMsg('msg1', e.message); }
+  busy(btn, false, '✨ Tạo kịch bản');
+};
+
+async function speak(text, target, btn, label) {
+  busy(btn, true, '⏳ Đang tạo giọng…');
+  try {
+    const r = await api('/api/tts', {method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({text, voice:$('voice').value, rate:+$('rate').value, pitch:+$('pitch').value})});
+    $(target).innerHTML = `<audio controls autoplay src="${r.audio}" style="width:100%"></audio>
+      <a href="${r.audio}" download="giong-doc.mp3" style="color:var(--acc2)">⬇ Tải MP3 (${r.duration.toFixed(1)} giây)</a>`;
+  } catch (e) { showMsg(target === 'quickAudio' ? 'msg1' : 'msg3', e.message); }
+  busy(btn, false, label);
+}
+$('btnQuickTts').onclick = () => { showMsg('msg1',''); speak($('text').value, 'quickAudio', $('btnQuickTts'), '🔊 Chỉ đọc toàn bộ văn bản (MP3)'); };
+$('btnPreview').onclick = () => {
+  showMsg('msg3','');
+  const s = script?.scenes?.find(s => s.narration?.trim());
+  if (!s) return showMsg('msg3', 'Chưa có kịch bản để nghe thử.');
+  speak(s.narration, 'previewAudio', $('btnPreview'), '▶ Nghe thử cảnh 1');
+};
+
+// --- video ---
+$('btnVideo').onclick = async () => {
+  showMsg('msg3','');
+  if (!script?.scenes?.some(s => s.narration?.trim())) return showMsg('msg3', 'Hãy tạo kịch bản ở bước 1 trước.');
+  const fd = new FormData();
+  fd.append('script', JSON.stringify(script));
+  fd.append('voice', $('voice').value); fd.append('rate', $('rate').value); fd.append('pitch', $('pitch').value);
+  fd.append('aspect', $('aspect').value); fd.append('show_subtitle', $('subs').checked);
+  fd.append('brand', $('brand').value); fd.append('music_volume', $('musicVol').value / 100);
+  if ($('bg').files[0]) fd.append('background', $('bg').files[0]);
+  if ($('music').files[0]) fd.append('music', $('music').files[0]);
+  const btn = $('btnVideo'); busy(btn, true, '⏳ Đang dựng video…');
+  $('progressBox').style.display = 'block'; $('prog').value = 0; $('progMsg').textContent = 'Đang gửi…';
+  try {
+    const { job_id } = await api('/api/video', {method:'POST', body: fd});
+    while (true) {
+      await new Promise(r => setTimeout(r, 1200));
+      const j = await api('/api/jobs/' + job_id);
+      $('prog').value = j.progress; $('progMsg').textContent = j.message;
+      if (j.status === 'error') throw new Error(j.message);
+      if (j.status === 'done') { showResult(j.result); break; }
+    }
+  } catch (e) { showMsg('msg3', e.message); }
+  busy(btn, false, '🎬 Tạo video');
+};
+function showResult(r) {
+  $('resultCard').style.display = 'block';
+  $('player').src = r.video; $('player').poster = r.thumbnail;
+  $('links').innerHTML = `<div class="muted">Thời lượng: ${r.duration.toFixed(1)} giây</div>
+    <a href="${r.video}" download="video.mp4">⬇ Tải video MP4</a>
+    <a href="${r.audio}" download="giong-doc.mp3">⬇ Tải giọng đọc MP3</a>
+    <a href="${r.srt}" download="phu-de.srt">⬇ Tải phụ đề SRT</a>
+    <a href="${r.thumbnail}" download="thumbnail.jpg">⬇ Tải ảnh thumbnail</a>`;
+  $('resultCard').scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
