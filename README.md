@@ -1,4 +1,4 @@
-# ai-automations: Công ty AI với 19 phòng ban
+# ai-automations: Công ty AI với 20 phòng ban
 
 Một "công ty" gồm các AI agent chạy trên **Claude Managed Agents**. Bạn (Chủ tịch) giao việc cho
 **Tổng Giám đốc AI**. Tổng Giám đốc lập kế hoạch, chia việc cho các **phòng ban AI** (chạy song song nếu
@@ -15,7 +15,7 @@ Một "công ty" gồm các AI agent chạy trên **Claude Managed Agents**. B�
    ┌────────┬────────┬────────┬┴───────┬────────┬────────┬────────┐
 Kinh doanh Marketing Kế toán Tài chính Hành chính Nhân sự Đào tạo Công nghệ
   Pháp chế   Mua hàng   Chăm sóc khách hàng   Sản xuất   R&D   QC   Kho vận   Xuất nhập khẩu
-  Dự án   Đầu tư   Thương mại điện tử
+  Dự án   Đầu tư   Thương mại điện tử   Quan hệ cổ đông
                                                      (các phòng: claude-sonnet-5-5)
 ```
 
@@ -40,6 +40,7 @@ Kinh doanh Marketing Kế toán Tài chính Hành chính Nhân sự Đào tạo 
 | **Dự án** | Điều lệ dự án, WBS, tiến độ Gantt & đường găng, nguồn lực, ngân sách dự án, RACI, sổ rủi ro, báo cáo tiến độ EVM, đấu thầu (nghiệp vụ), nghiệm thu & đóng dự án |
 | **Đầu tư** | Chiến lược đầu tư, sàng lọc cơ hội, nghiên cứu khả thi, M&A & định giá (DCF, bội số), thẩm định, Luật Đầu tư 2020 & ưu đãi, quản lý danh mục sau đầu tư |
 | **Thương mại điện tử** | Gian hàng Shopee/TikTok Shop/Lazada/Tiki & website, trang sản phẩm & từ khóa sàn, giá sau phí sàn, voucher & mega sale, quảng cáo sàn, livestream/affiliate, GMV & lãi lỗ theo kênh |
+| **Quan hệ cổ đông** | Đại hội đồng cổ đông/họp thành viên (tờ trình, nghị quyết, biên bản), công bố thông tin, báo cáo thường niên & quản trị, truyền thông nhà đầu tư, cổ tức, phát hành/gọi vốn, sổ cổ đông, ESG |
 
 Mọi phòng ban làm việc trong cùng một sandbox (máy ảo trên cloud của Anthropic): chạy được Python/bash để
 tính toán, đọc hồ sơ công ty, đọc tệp của phòng khác và ghi sản phẩm ra `/mnt/session/outputs/<mã_phòng>/`.
@@ -69,7 +70,7 @@ hỏi bạn: khi đó cuộc trò chuyện được gửi tới tổ chức Cons
    ```bash
    python -m ai_company.setup
    ```
-   Script tạo 1 environment, 19 agent phòng ban và 1 agent Tổng Giám đốc, rồi lưu ID vào
+   Script tạo 1 environment, 20 agent phòng ban và 1 agent Tổng Giám đốc, rồi lưu ID vào
    `.ai_company_state.json`. Chạy lại thì agent được **cập nhật thành version mới**, không tạo agent mới.
 
 ## Sử dụng
@@ -139,7 +140,7 @@ Ví dụ có sẵn: [`docs/gioi_thieu_cong_ty_ai.md`](docs/gioi_thieu_cong_ty_ai
 | `AI_COMPANY_CEO_EFFORT` | `high` | Mức suy luận của Tổng Giám đốc (`low`…`max`) |
 | `AI_COMPANY_DEPT_MODEL` | `claude-sonnet-5-5` | Model của các phòng ban (đặt `claude-opus-5-5` để có chất lượng cao nhất) |
 | `AI_COMPANY_BUDGET_USD` | `10` | Trần chi phí mặc định cho mỗi phiên |
-| `AI_COMPANY_ENABLE_WEB` | `0` | `1` = bật web search/fetch cho CEO, Kinh doanh, Marketing, Đào tạo, Công nghệ, Mua hàng, R&D, Xuất nhập khẩu, Đầu tư, Thương mại điện tử |
+| `AI_COMPANY_ENABLE_WEB` | `0` | `1` = bật web search/fetch cho CEO, Kinh doanh, Marketing, Đào tạo, Công nghệ, Mua hàng, R&D, Xuất nhập khẩu, Đầu tư, Thương mại điện tử, Quan hệ cổ đông |
 | `AI_COMPANY_ALLOWED_HOSTS` | (trống) | Danh sách tên miền sandbox được truy cập, cách nhau bởi dấu phẩy |
 | `AI_COMPANY_UNRESTRICTED_NETWORK` | `0` | `1` = sandbox được ra Internet tự do |
 | `AI_COMPANY_PROFILE` | `company_profile.md` | Đường dẫn hồ sơ công ty |
@@ -183,8 +184,9 @@ python -m ai_company.setup
 ## Tùy biến
 
 - **Sửa chuyên môn một phòng:** sửa `system` trong [`ai_company/departments.py`](ai_company/departments.py).
-- **Thêm phòng ban** (ví dụ Quan hệ cổ đông): thêm một `Department(...)` vào danh sách
-  `DEPARTMENTS` và thêm dòng mô tả vào `CEO_SYSTEM` trong [`ai_company/ceo.py`](ai_company/ceo.py). Tối đa 20 phòng (hiện có 19).
+- **Thêm phòng ban:** hệ thống đã đủ **20 phòng**, mức tối đa một Tổng Giám đốc điều phối được. Muốn thêm phòng
+  mới, gộp hai phòng gần nhau (ví dụ Kế toán + Tài chính, Dự án + Đầu tư) hoặc bỏ phòng ít dùng trong
+  `DEPARTMENTS`, rồi thêm `Department(...)` mới và dòng mô tả trong `CEO_SYSTEM` ([`ai_company/ceo.py`](ai_company/ceo.py)).
 - **Cách điều hành của CEO:** sửa `CEO_SYSTEM` trong `ai_company/ceo.py`.
 
 Sau mỗi thay đổi: `python -m ai_company.setup`.
@@ -193,7 +195,7 @@ Sau mỗi thay đổi: `python -m ai_company.setup`.
 
 ```
 ai_company/
-  departments.py   # 19 phòng ban: mô tả, prompt chuyên môn, công cụ
+  departments.py   # 20 phòng ban: mô tả, prompt chuyên môn, công cụ
   ceo.py           # Tổng Giám đốc: prompt điều phối
   setup.py         # tạo/cập nhật environment + agent (chạy khi cấu hình thay đổi)
   run.py           # trò chuyện với Tổng Giám đốc, theo dõi phòng ban, tải tệp kết quả

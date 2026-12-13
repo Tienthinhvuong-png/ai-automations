@@ -4,8 +4,8 @@
 
 Tạo hoặc cập nhật trên Claude Managed Agents:
   - 1 environment (sandbox cloud nơi các agent chạy bash, đọc/ghi tệp)
-  - 19 agent phòng ban
-  - 1 agent Tổng Giám đốc với danh sách 19 phòng ban (multiagent) và dynamic workflows
+  - 20 agent phòng ban
+  - 1 agent Tổng Giám đốc với danh sách 20 phòng ban (multiagent) và dynamic workflows
 ID được lưu vào .ai_company_state.json; lần chạy sau sẽ cập nhật (tạo version mới) thay vì tạo mới.
 """
 
