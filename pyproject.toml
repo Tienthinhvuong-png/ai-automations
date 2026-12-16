@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-agents-system"
+version = "0.1.0"
+description = "Hệ thống AI Agents: điều phối đa agent, router, tạo agent mới và dashboard — chạy trên Claude API"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "anthropic>=2.21.0",
+  "fastapi>=0.110",
+  "uvicorn>=0.29",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27"]
+
+[project.scripts]
+agents = "agents_system.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["agents_system*"]
+
+[tool.setuptools.package-data]
+agents_system = ["web/static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
