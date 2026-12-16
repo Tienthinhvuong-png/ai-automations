@@ -1,0 +1,6 @@
+ma,nganh,gia,eps_tang_truong,dt_tang_truong,eps_du_phong_tang,roe,no_vay_vcsh,cfo_lnst,pe,pe_nganh,pb,co_tuc_tien,la_ngan_hang,npl,bao_phu_no_xau
+VD_CONGNGHE,Công nghệ,120000,22,18,1,27,0.4,0.9,20,18,5.2,2000,0,,
+VD_THEP,Thép,27000,35,12,1,12,0.6,0.6,11,12,1.4,500,0,,
+VD_BANLE,Bán lẻ,65000,40,9,1,18,0.9,1.1,16,18,2.9,1000,0,,
+VD_NGANHANG,Ngân hàng,25000,15,12,1,19,,,7,8,1.3,1000,1,1.4,95
+VD_BDS,Bất động sản,18000,-10,-5,0,6,1.6,0.2,25,15,1.5,,0,,

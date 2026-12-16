@@ -1,0 +1,6 @@
+{
+  "name": "tro-ly-phan-tich-chung-khoan",
+  "version": "1.0.0",
+  "description": "Agent phân tích tình hình thị trường chứng khoán Việt Nam và thế giới, lập báo cáo nhận định, sàng lọc và gợi ý mã cổ phiếu, xây dựng chiến lược đầu tư và quản trị rủi ro cho nhà đầu tư tại Việt Nam.",
+  "keywords": ["chung khoan", "co phieu", "VN-Index", "phan tich ky thuat", "phan tich co ban", "dau tu"]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "ai-automations",
+  "owner": {
+    "name": "ai-automations"
+  },
+  "plugins": [
+    {
+      "name": "tro-ly-phan-tich-chung-khoan",
+      "source": "./tro-ly-phan-tich-chung-khoan",
+      "description": "Agent phân tích thị trường chứng khoán Việt Nam và thế giới, gợi ý mã cổ phiếu và chiến lược đầu tư tại Việt Nam."
+    }
+  ]
+}
