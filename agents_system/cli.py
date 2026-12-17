@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import getpass
 import json
 import sys
 
@@ -38,6 +39,17 @@ def main(argv: list[str] | None = None) -> int:
 
     s = sub.add_parser("delete", help="Xoá agent tuỳ chỉnh"); s.add_argument("name")
     s = sub.add_parser("runs", help="Lịch sử chạy"); s.add_argument("--id")
+    s = sub.add_parser("user", help="Quản lý tài khoản đăng nhập dashboard")
+    us = s.add_subparsers(dest="ucmd", required=True)
+    u = us.add_parser("add", help="Thêm người dùng"); u.add_argument("username")
+    u.add_argument("--role", choices=["admin", "member"], default="member")
+    u.add_argument("--password-stdin", action="store_true", help="Đọc mật khẩu từ stdin (cho script)")
+    us.add_parser("list", help="Liệt kê người dùng")
+    u = us.add_parser("passwd", help="Đặt lại mật khẩu (đăng xuất mọi phiên)"); u.add_argument("username")
+    u.add_argument("--password-stdin", action="store_true")
+    u = us.add_parser("role", help="Đổi vai trò"); u.add_argument("username"); u.add_argument("role", choices=["admin", "member"])
+    u = us.add_parser("delete", help="Xoá người dùng"); u.add_argument("username")
+
     s = sub.add_parser("serve", help="Chạy dashboard web")
     s.add_argument("--host", default="127.0.0.1"); s.add_argument("--port", type=int, default=8000)
 
@@ -50,8 +62,18 @@ def main(argv: list[str] | None = None) -> int:
 
         if args.offline:
             os.environ["AGENTS_OFFLINE"] = "1"
+        from .auth import AuthStore
+
+        settings = Settings()
+        if AuthStore(settings.db_path).count_users() == 0 and not (settings.admin_username and settings.admin_password):
+            print("⚠ Chưa có tài khoản nào. Tạo admin trước: agents user add admin --role admin", file=sys.stderr)
+        if args.host not in ("127.0.0.1", "localhost", "::1") and not settings.cookie_secure:
+            print("⚠ Đang mở ra mạng ngoài mà chưa bật AGENTS_COOKIE_SECURE=1 — hãy chạy sau HTTPS.", file=sys.stderr)
         uvicorn.run("agents_system.web.app:create_app", factory=True, host=args.host, port=args.port)
         return 0
+
+    if args.cmd == "user":
+        return _user_cmd(args)
 
     system = _system(args)
     if args.cmd == "list":
@@ -93,6 +115,41 @@ def main(argv: list[str] | None = None) -> int:
         else:
             for r in system.store.list_runs():
                 print(f"{r['id']}  {r['status']:14} {r['agent']:20} {r['task'][:60]}")
+    return 0
+
+
+def _read_password(from_stdin: bool) -> str:
+    if from_stdin:
+        return sys.stdin.readline().rstrip("\n")
+    pw = getpass.getpass("Mật khẩu: ")
+    if getpass.getpass("Nhập lại mật khẩu: ") != pw:
+        raise SystemExit("Mật khẩu nhập lại không khớp.")
+    return pw
+
+
+def _user_cmd(args) -> int:
+    from .auth import AuthError, AuthStore
+
+    auth = AuthStore(Settings().db_path)
+    try:
+        if args.ucmd == "add":
+            user = auth.create_user(args.username, _read_password(args.password_stdin), args.role)
+            print(f"Đã tạo '{user.username}' ({user.role}).")
+        elif args.ucmd == "list":
+            for u in auth.list_users():
+                print(f"{u.username:24} {u.role}")
+        elif args.ucmd == "passwd":
+            auth.set_password(args.username, _read_password(args.password_stdin))
+            print("Đã đặt lại mật khẩu; mọi phiên cũ đã bị đăng xuất.")
+        elif args.ucmd == "role":
+            auth.set_role(args.username, args.role)
+            print(f"'{args.username}' giờ là {args.role}.")
+        elif args.ucmd == "delete":
+            auth.delete_user(args.username)
+            print(f"Đã xoá '{args.username}'.")
+    except AuthError as e:
+        print(f"Lỗi: {e}", file=sys.stderr)
+        return 1
     return 0
 
 

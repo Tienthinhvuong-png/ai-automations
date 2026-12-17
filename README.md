@@ -9,7 +9,7 @@ Hệ thống nhiều AI agent chạy trên **Claude API** (model mặc định `
 | **5 trợ lý chuyên ngành** | Video quảng cáo · App tử vi & phong thủy · Quản trị chuỗi nhà sách · App bán hàng · Xuất bản sách. |
 | **Đội lõi** | Nhà nghiên cứu (web search), Biên tập viên, Kiểm duyệt chất lượng. |
 | **Tạo AI Agent** | Mô tả bằng lời → Claude thiết kế system prompt, công cụ, từ khoá → xem lại, sửa, lưu. Hoặc tự viết từ đầu. |
-| **Dashboard web** | Giao việc, theo dõi từng bước (gọi model, công cụ, giao việc), lịch sử, thống kê token, quản lý agent. |
+| **Dashboard web** | Có đăng nhập. Giao việc, theo dõi từng bước (gọi model, công cụ, giao việc), lịch sử, thống kê token, quản lý agent và người dùng. |
 | **CLI** | `agents list / ask / route / create / runs / serve`. |
 
 Kiến trúc chi tiết: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
@@ -35,10 +35,36 @@ export ANTHROPIC_API_KEY=sk-ant-...
 
 ### Dashboard
 
+Tạo tài khoản admin đầu tiên (chỉ làm một lần), rồi chạy dashboard:
+
 ```bash
-agents serve                # http://127.0.0.1:8000
-agents --offline serve      # thử giao diện, không gọi API
+agents user add admin --role admin   # nhập mật khẩu (≥ 8 ký tự)
+agents serve                         # http://127.0.0.1:8000 → trang đăng nhập
+agents --offline serve               # thử giao diện, không gọi API
 ```
+
+Có thể tạo admin đầu tiên bằng biến môi trường thay cho lệnh trên (hợp với Docker):
+`AGENTS_ADMIN_USER=admin AGENTS_ADMIN_PASSWORD=... agents serve`. Biến này chỉ có tác dụng khi chưa có tài khoản nào.
+
+**Phân quyền**
+
+| Vai trò | Được làm |
+|---|---|
+| `member` | Xem agent, giao việc, xem lịch sử chạy, đổi mật khẩu của mình. |
+| `admin` | Thêm: tạo / sửa / xoá agent, thêm / xoá người dùng, đổi vai trò, đặt lại mật khẩu. |
+
+**Quản lý người dùng** — trong tab *Người dùng* của dashboard (admin), hoặc dòng lệnh:
+
+```bash
+agents user list
+agents user add lan                  # member
+agents user role lan admin
+agents user passwd lan               # đặt lại mật khẩu, đăng xuất mọi phiên của lan
+agents user delete lan
+```
+
+**Đưa dashboard lên mạng**: chạy sau reverse proxy có HTTPS (Caddy, Nginx…) và đặt
+`AGENTS_COOKIE_SECURE=1` để cookie đăng nhập chỉ gửi qua HTTPS.
 
 ### Dòng lệnh
 
@@ -105,6 +131,8 @@ Thêm công cụ mới trong `agents_system/tools.py` → `build_tools()`.
 | `AGENTS_OFFLINE` | `0` | `1` = không gọi API. |
 | `AGENTS_FALLBACKS` | `1` | Bật server-side fallback khi model từ chối yêu cầu. |
 | `AGENTS_MAX_ITERATIONS` | `20` | Số vòng gọi model tối đa cho một agent. |
+| `AGENTS_COOKIE_SECURE` | `0` | `1` = cookie đăng nhập chỉ gửi qua HTTPS (bật khi chạy sau HTTPS). |
+| `AGENTS_ADMIN_USER` / `AGENTS_ADMIN_PASSWORD` | — | Tạo admin đầu tiên lúc khởi động nếu chưa có tài khoản nào. |
 | `AGENTS_DIR` / `AGENTS_DATA_DIR` / `AGENTS_WORKSPACE_DIR` | `agents/` / `data/` / `workspace/` | Thư mục. |
 
 ## Kiểm thử

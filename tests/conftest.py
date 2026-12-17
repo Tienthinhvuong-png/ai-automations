@@ -7,6 +7,7 @@ from types import SimpleNamespace as NS
 
 import pytest
 
+from agents_system.auth import AuthStore
 from agents_system.config import ROOT, Settings
 from agents_system.store import RunStore
 from agents_system.system import AgentSystem
@@ -62,5 +63,5 @@ def make_system(settings):
     def _make(client=None, offline=False):
         if offline:
             settings.offline = True
-        return AgentSystem(settings, client=client, store=RunStore(":memory:"))
+        return AgentSystem(settings, client=client, store=RunStore(":memory:"), auth=AuthStore(":memory:"))
     return _make

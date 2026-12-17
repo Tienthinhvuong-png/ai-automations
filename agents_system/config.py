@@ -35,6 +35,10 @@ class Settings:
     max_delegation_depth: int = 2
     use_fallbacks: bool = field(default_factory=lambda: _bool("AGENTS_FALLBACKS", True))
     offline: bool = field(default_factory=lambda: _bool("AGENTS_OFFLINE", False))
+    # Đăng nhập dashboard
+    cookie_secure: bool = field(default_factory=lambda: _bool("AGENTS_COOKIE_SECURE", False))
+    admin_username: str | None = field(default_factory=lambda: os.environ.get("AGENTS_ADMIN_USER"))
+    admin_password: str | None = field(default_factory=lambda: os.environ.get("AGENTS_ADMIN_PASSWORD"))
 
     @property
     def db_path(self) -> Path:

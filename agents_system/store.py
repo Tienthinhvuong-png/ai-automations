@@ -17,6 +17,7 @@ CREATE TABLE IF NOT EXISTS runs (
   agent TEXT NOT NULL,
   mode TEXT NOT NULL,
   task TEXT NOT NULL,
+  created_by TEXT,
   status TEXT NOT NULL,
   output TEXT,
   error TEXT,
@@ -46,6 +47,9 @@ class RunStore:
         self._lock = threading.Lock()
         with self._lock:
             self._conn.executescript(SCHEMA)
+            cols = {r[1] for r in self._conn.execute("PRAGMA table_info(runs)")}
+            if "created_by" not in cols:  # nâng cấp CSDL từ phiên bản trước
+                self._conn.execute("ALTER TABLE runs ADD COLUMN created_by TEXT")
             # Lần chạy bị bỏ dở khi tiến trình tắt giữa chừng
             self._conn.execute(
                 "UPDATE runs SET status='failed', error='interrupted', finished_at=? WHERE status='running'",
@@ -53,12 +57,14 @@ class RunStore:
             )
             self._conn.commit()
 
-    def create_run(self, agent: str, task: str, mode: str, parent_id: str | None = None) -> str:
+    def create_run(self, agent: str, task: str, mode: str, parent_id: str | None = None,
+                   created_by: str | None = None) -> str:
         run_id = uuid.uuid4().hex[:12]
         with self._lock:
             self._conn.execute(
-                "INSERT INTO runs (id, parent_id, agent, mode, task, status, started_at) VALUES (?,?,?,?,?,?,?)",
-                (run_id, parent_id, agent, mode, task, "running", time.time()),
+                "INSERT INTO runs (id, parent_id, agent, mode, task, created_by, status, started_at)"
+                " VALUES (?,?,?,?,?,?,?,?)",
+                (run_id, parent_id, agent, mode, task, created_by, "running", time.time()),
             )
             self._conn.commit()
         return run_id

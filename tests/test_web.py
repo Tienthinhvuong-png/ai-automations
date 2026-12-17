@@ -7,7 +7,9 @@ from agents_system.web.app import create_app
 
 def test_dashboard_api(make_system):
     sys = make_system(offline=True)
+    sys.auth.create_user("admin", "matkhau-123", "admin")
     c = TestClient(create_app(sys))
+    assert c.post("/api/login", json={"username": "admin", "password": "matkhau-123"}).status_code == 200
     assert "AI Agents System" in c.get("/").text
     assert c.get("/api/status").json()["offline"] is True
     assert len(c.get("/api/agents").json()) >= 9
@@ -30,3 +32,4 @@ def test_dashboard_api(make_system):
     assert run["status"] == "completed" and run["agent"] == "app-ban-hang"
     assert c.post("/api/runs", json={"task": "x", "mode": "agent", "agent": "khong-co"}).status_code == 400
     assert c.get("/api/runs").json()[0]["id"] == run_id
+    assert c.get("/api/runs").json()[0]["created_by"] == "admin"

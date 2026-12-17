@@ -80,7 +80,23 @@ Toàn bộ `response.content` (kể cả thinking block) được gửi lại ng
 
 - Công cụ local không chạy shell; `calculator` dùng AST an toàn, giới hạn số mũ.
 - File chỉ trong `workspace/`, tối đa 2MB/file.
-- Dashboard mặc định chỉ nghe `127.0.0.1`. Chưa có xác thực — **đừng mở ra Internet** khi chưa thêm đăng nhập.
+- Dashboard mặc định chỉ nghe `127.0.0.1`. Khi mở ra mạng, chạy sau HTTPS và đặt `AGENTS_COOKIE_SECURE=1`.
+
+### Đăng nhập (`auth.py`, `web/app.py`)
+
+| Cơ chế | Chi tiết |
+|---|---|
+| Mật khẩu | `hashlib.scrypt` (N=2^14, r=8, p=1, salt 16 byte), so sánh thời gian hằng; tối thiểu 8 ký tự. Tên không tồn tại vẫn băm thử để không lộ tên có thật qua thời gian phản hồi. |
+| Phiên | Token ngẫu nhiên 256 bit trong cookie `agents_session` (HttpOnly, SameSite=Strict, Secure khi bật), hạn 7 ngày. CSDL chỉ lưu SHA-256 của token. |
+| Thu hồi phiên | Đổi / đặt lại mật khẩu hoặc xoá người dùng → mọi phiên của người đó mất hiệu lực. |
+| Chống dò mật khẩu | 5 lần sai trong 15 phút (theo IP hoặc theo tên) → khoá 15 phút. Bộ đếm nằm trong bộ nhớ, reset khi khởi động lại. Sau reverse proxy, mọi request có cùng IP của proxy nên khoá theo tên là chính. |
+| CSRF | Cookie SameSite=Strict; POST tới `/api/*` phải là `application/json`; nếu có header `Origin` thì phải cùng host. |
+| Phân quyền | `member`: đọc, giao việc. `admin`: thêm quản lý agent và người dùng. Không xoá hoặc hạ quyền được admin cuối cùng, không tự xoá hoặc tự hạ quyền mình. |
+| Tạo admin đầu tiên | Chỉ qua CLI (`agents user add`) hoặc biến môi trường — không có trang tự đăng ký. |
+| Khác | Tắt `/docs`, `/openapi.json`; header `X-Frame-Options: DENY`, `nosniff`; API trả `Cache-Control: no-store`. |
+
+Bảng thêm trong `data/runs.sqlite3`: `users(username, password_hash, role, created_at, last_login)`,
+`sessions(token_hash, username, created_at, expires_at)`; `runs.created_by` ghi ai đã giao việc.
 - Chi phí: mỗi run lưu số token; chế độ cả đội nhân chi phí theo số agent con.
 
 ## 6. Mở rộng
@@ -95,7 +111,7 @@ Toàn bộ `response.content` (kể cả thinking block) được gửi lại ng
 
 ## 7. Lộ trình đề xuất
 
-1. Đăng nhập/phân quyền cho dashboard; triển khai sau reverse proxy.
+1. Triển khai sau reverse proxy HTTPS; tuỳ chọn đăng nhập qua SSO (Google / Microsoft).
 2. Streaming câu trả lời lên dashboard (SSE) thay vì polling.
 3. Bộ đánh giá (eval) cho router và từng agent chuyên ngành.
 4. Công cụ chuyên ngành thật: đổi âm-dương lịch đầy đủ, kết nối POS/kho, tạo ảnh/video.
